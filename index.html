@@ -478,6 +478,12 @@ html:not(.pink) .bd.l,html.pink .bd.r{filter:brightness(1.08) saturate(1.15) dro
 .tube{z-index:0!important}.spill{z-index:0}
 .props{z-index:1!important}
 .ped,.glow,.stage{z-index:2!important}
+.price.wm{display:grid!important;grid-template-columns:auto auto 1fr;grid-template-areas:"now now m" "stock stock m" "old off m";column-gap:8px;align-items:center}
+.price.wm .now{grid-area:now;width:auto!important}.price.wm .stock{grid-area:stock}.price.wm s{grid-area:old}.price.wm .off{grid-area:off;justify-self:start}
+.price.wm .model{grid-area:m;position:static!important;max-width:none!important;background:none!important;box-shadow:none!important;backdrop-filter:none!important;padding:0 0 0 10px!important;margin-left:4px;border-left:1px solid var(--lime);align-self:stretch;display:flex;flex-direction:column;justify-content:center;min-width:0}
+.price.wm .model .blogo{height:22px!important;padding:2px 7px!important;align-self:flex-start}.price.wm .model .blogo img{max-height:15px!important}
+.price.wm .model h1,.price.wm .model h1.long{font-size:clamp(14px,4.3cqw,18px)!important;line-height:1.08;margin:3px 0 0;overflow-wrap:anywhere}
+.price.wm .model .cnt{margin-top:2px;font-size:11px}
 .scene{position:absolute;inset:0;pointer-events:none}
 .scene svg{width:100%;height:100%;display:block}
 .sc-h{--off:-1}.sc-p{--off:1}
@@ -668,14 +674,14 @@ html.light .menuBtn{border-color:#b9bcc0}
  .ftog{display:none!important}
  .mcat{display:block;order:2;flex:1;text-align:center;font-size:18px;color:var(--acc);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
  .panel{transition:box-shadow .25s}
- .panel:not(.open) .sbox,.panel:not(.open) .ctrl select,.panel:not(.open) .cats,.panel:not(.open) .thm,.panel:not(.open) .prow .lang,.panel:not(.open) .mus{display:none!important}
+ .panel:not(.open) .sbox,.panel:not(.open) .ctrl select,.panel:not(.open) .thm,.panel:not(.open) .prow .lang,.panel:not(.open) .mus{display:none!important}
  .panel.open{box-shadow:0 20px 50px rgba(0,0,0,.35)}
  .panel.open .mcat{display:none}
  .panel.open .homelogo{margin-right:auto}
  .panel.open .ctrl select{display:block}
  .panel.open .thm{order:7}.panel.open .prow .lang{order:8}
  .panel.open .sbox{order:10}.panel.open .ctrl select{order:11}
- .panel.open .cats{animation:drop .25s ease-out}
+ .panel .cats{order:20}.panel:not(.open) .cats{margin-top:6px}
  .panel.open .prow{animation:drop .2s ease-out}
 }
 @keyframes drop{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
@@ -1358,17 +1364,21 @@ $("ftog").onclick=()=>{const o=document.querySelector(".panel").classList.toggle
 const LAY=[".ped",".glow",".stage",".model",".side.l",".side.r"].map(s=>document.querySelector(s));
 function layout(){
  const W=AW(),H=AH(),small=W<=900||H<=520;
- LAY.forEach(e=>e.removeAttribute("style"));
+ LAY.forEach(e=>e.removeAttribute("style"));$("garage").style.removeProperty("--wt");
+ {const md=LAY[3];if(layout.home&&md.parentNode!==layout.home[0]&&!(W<=600&&H>520&&(W<=900||H<=520))){layout.home[0].insertBefore(md,layout.home[1]);document.querySelector(".price").classList.remove("wm");}}
  const bot=document.querySelector(".bottom");bot.removeAttribute("style");
  if(!small)return;
  const short=H<=520&&W>600, scroll=W<=600&&H>520;
+ {const md=LAY[3],pr=bot.querySelector(".price");if(!layout.home)layout.home=[md.parentNode,md.nextSibling];
+  if(scroll&&md.parentNode!==pr){pr.appendChild(md);pr.classList.add("wm");}}
  const pB=(panel.classList.contains("open")&&closedPB?closedPB:panel.getBoundingClientRect().bottom-AY)*ZF;
  let bT;
  if(scroll){const pr=bot.querySelector(".price"),mo=bot.querySelector(".more");bT=H-pr.offsetHeight-(mo?mo.offsetHeight+6:0)-14;bot.style.top=bT+"px";}
  else bT=ZF*(Math.min(...[...bot.children].filter(c=>c.offsetParent).map(c=>c.getBoundingClientRect().top))-AY);
  const [ped,glow,stage,model,sl,sr]=LAY;
- model.style.top=(pB+6)+"px";
- const mH=model.offsetHeight;
+ if(scroll){const g=$("garage");g.style.setProperty("--wt",(pB+8)+"px");}
+ const inP=model.parentNode.classList.contains("price");if(!inP)model.style.top=(pB+6)+"px";
+ const mH=inP?-8:model.offsetHeight;
  const sceneTop=short?pB+4:pB+6+mH+2, sceneBot=bT-4;
  const pedW=short?Math.min(W*.7,700):Math.min(W*1.2,860), pedH=pedW*.3;
  // wheels sit on the disc centre, which lands just above the bottom panels
