@@ -552,7 +552,7 @@ html.lite .gcrown{filter:drop-shadow(0 0 8px var(--neonc))!important}
 .splash{position:absolute;inset:-20%;pointer-events:none}
 .splash i{position:absolute;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--neonc) 75%,transparent) 0,color-mix(in srgb,var(--neonc) 35%,transparent) 40%,transparent 70%);filter:blur(6px);opacity:0;animation:splat .9s ease-out forwards}
 @keyframes splat{0%{opacity:.95;transform:scale(.1)}60%{opacity:.85}100%{opacity:0;transform:scale(1.3)}}
-#garage.flip .tube,#garage.flip .gcrown{animation:tubeflick .9s steps(1) 1}
+#garage.flip .tube,#garage.flip .gcrown,#garage.flip .scene [style*="--neonc"],#garage.flip .scene polygon{animation:tubeflick .9s steps(1) 1}
 @keyframes tubeflick{0%{opacity:1}10%{opacity:.1}20%{opacity:1}30%{opacity:.2}45%{opacity:1}55%{opacity:.35}70%{opacity:1}}
 /* ---- graffiti tags in ♂ / ♀ style ---- */
 .gtag{position:absolute;height:auto;pointer-events:none;overflow:visible}
@@ -858,7 +858,7 @@ html.light .menuBtn{border-color:#b9bcc0}
 <linearGradient id="scCol" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#15171a"/><stop offset=".35" stop-color="#5a5f66"/><stop offset=".55" stop-color="#2b2f34"/><stop offset="1" stop-color="#0d0f11"/></linearGradient>
 <linearGradient id="scSpot" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
 <linearGradient id="scWood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a5a32"/><stop offset="1" stop-color="#5b3a1f"/></linearGradient>
-<linearGradient id="scBox" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9a06a"/><stop offset="1" stop-color="#a27c4a"/></linearGradient><pattern id="peg" width="24" height="24" patternUnits="userSpaceOnUse"><rect width="24" height="24" fill="#3a3f44"/><circle cx="12" cy="12" r="3.2" fill="#15181a"/></pattern></defs><rect class="scW" width="1800" height="610"/><g class="scBr" stroke-width="2"><path d="M0 120H1800M0 240H1800M0 360H1800M0 480H1800"/></g>
+<linearGradient id="scBox" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9a06a"/><stop offset="1" stop-color="#a27c4a"/></linearGradient></defs><rect class="scW" width="1800" height="610"/><g class="scBr" stroke-width="2"><path d="M0 120H1800M0 240H1800M0 360H1800M0 480H1800"/></g>
 <rect y="600" width="1800" height="340" fill="url(#scFl)"/><g stroke="rgba(0,0,0,.35)" stroke-width="2"><path d="M0 660H1800M0 735H1800M0 830H1800"/><path d="M900 600V940M700 600L560 940M500 600L220 940M300 600L-120 940M1100 600L1240 940M1300 600L1580 940M1500 600L1920 940"/></g>
 <rect y="596" width="1800" height="6" style="fill:var(--neonc)" opacity=".8"/><g transform="translate(110 0)"><rect x="0" y="250" width="14" height="470" fill="#2a2e33"/><rect x="436" y="250" width="14" height="470" fill="#2a2e33"/><rect x="-6" y="360" width="462" height="16" fill="#4a5058"/><rect x="-6" y="376" width="462" height="5" fill="#15181b"/><rect x="0" y="379" width="450" height="3" style="fill:var(--neonc)" opacity=".7"/><rect x="-6" y="490" width="462" height="16" fill="#4a5058"/><rect x="-6" y="506" width="462" height="5" fill="#15181b"/><rect x="0" y="509" width="450" height="3" style="fill:var(--neonc)" opacity=".7"/><rect x="-6" y="620" width="462" height="16" fill="#4a5058"/><rect x="-6" y="636" width="462" height="5" fill="#15181b"/><rect x="0" y="639" width="450" height="3" style="fill:var(--neonc)" opacity=".7"/></g><g transform="translate(1240 0)"><rect x="0" y="250" width="14" height="470" fill="#2a2e33"/><rect x="436" y="250" width="14" height="470" fill="#2a2e33"/><rect x="-6" y="360" width="462" height="16" fill="#4a5058"/><rect x="-6" y="376" width="462" height="5" fill="#15181b"/><rect x="0" y="379" width="450" height="3" style="fill:var(--neonc)" opacity=".7"/><rect x="-6" y="490" width="462" height="16" fill="#4a5058"/><rect x="-6" y="506" width="462" height="5" fill="#15181b"/><rect x="0" y="509" width="450" height="3" style="fill:var(--neonc)" opacity=".7"/><rect x="-6" y="620" width="462" height="16" fill="#4a5058"/><rect x="-6" y="636" width="462" height="5" fill="#15181b"/><rect x="0" y="639" width="450" height="3" style="fill:var(--neonc)" opacity=".7"/></g>
 <g id="shelfImgs"></g>
@@ -872,10 +872,10 @@ html.light .menuBtn{border-color:#b9bcc0}
 <linearGradient id="spCol" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#15171a"/><stop offset=".35" stop-color="#5a5f66"/><stop offset=".55" stop-color="#2b2f34"/><stop offset="1" stop-color="#0d0f11"/></linearGradient>
 <linearGradient id="spSpot" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
 <linearGradient id="spWood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a5a32"/><stop offset="1" stop-color="#5b3a1f"/></linearGradient>
-<linearGradient id="spBox" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9a06a"/><stop offset="1" stop-color="#a27c4a"/></linearGradient><pattern id="peg" width="24" height="24" patternUnits="userSpaceOnUse"><rect width="24" height="24" fill="#3a3f44"/><circle cx="12" cy="12" r="3.2" fill="#15181a"/></pattern></defs><rect class="scW" width="1800" height="610"/><g class="scBr" stroke-width="2"><path d="M0 120H1800M0 240H1800M0 360H1800M0 480H1800"/></g>
+<linearGradient id="spBox" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9a06a"/><stop offset="1" stop-color="#a27c4a"/></linearGradient><pattern id="spPeg" width="24" height="24" patternUnits="userSpaceOnUse"><rect width="24" height="24" fill="#3a3f44"/><circle cx="12" cy="12" r="3.2" fill="#15181a"/></pattern></defs><rect class="scW" width="1800" height="610"/><g class="scBr" stroke-width="2"><path d="M0 120H1800M0 240H1800M0 360H1800M0 480H1800"/></g>
 <rect y="600" width="1800" height="340" fill="url(#spFl)"/><g stroke="rgba(0,0,0,.35)" stroke-width="2"><path d="M0 660H1800M0 735H1800M0 830H1800"/><path d="M900 600V940M700 600L560 940M500 600L220 940M300 600L-120 940M1100 600L1240 940M1300 600L1580 940M1500 600L1920 940"/></g>
 <rect y="596" width="1800" height="6" style="fill:var(--neonc)" opacity=".8"/>
-<rect x="540" y="250" width="720" height="520" fill="url(#peg)" stroke="#1b1e21" stroke-width="10"/><rect x="540" y="244" width="720" height="5" style="fill:var(--neonc)" opacity=".8"/>
+<rect x="540" y="250" width="720" height="520" fill="url(#spPeg)" stroke="#1b1e21" stroke-width="10"/><rect x="540" y="244" width="720" height="5" style="fill:var(--neonc)" opacity=".8"/>
 <g fill="#a7b1b6" stroke="#15181a" stroke-width="2">
 <g transform="translate(590 300) rotate(20)"><rect x="-6" y="0" width="12" height="120" rx="5"/><circle cx="0" cy="0" r="18"/><circle cx="0" cy="0" r="8" fill="#3a3f44"/></g>
 <g transform="translate(660 290)"><rect x="-5" y="0" width="10" height="90" fill="#7a4a2a"/><rect x="-26" y="-14" width="52" height="22" rx="3" fill="#5f6b70"/></g>
@@ -1032,7 +1032,7 @@ function texts(){
  $("brand").innerHTML='<option value="">'+esc(T[L].allb)+'</option>'+brands.map(b=>'<option'+(b===brand?" selected":"")+'>'+esc(b)+'</option>').join("");
  $("sort").innerHTML=["s0","s1","s2","s4","s5","s3"].map((k,i)=>'<option value="'+({s0:0,s1:1,s2:2,s3:3,s4:4,s5:5})[k]+'"'+(({s0:0,s1:1,s2:2,s3:3,s4:4,s5:5})[k]===sort?" selected":"")+'>'+esc(T[L][k])+'</option>').join("");
  $("sQ").placeholder=T[L].sph;musUI();themeUI();if(window.sfxUI)sfxUI();
- $("foot").textContent=(live?T[L].live:T[L].snap)+" · "+T[L].drag;
+ $("foot").textContent=T[L].drag;
  if(list.length){info();posters();}renderCats();}
 
 // ---------- product display ----------
