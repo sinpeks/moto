@@ -497,6 +497,14 @@ html:not(.pink) .bd.l,html.pink .bd.r{filter:brightness(1.08) saturate(1.15) dro
 #garage.off .n1{animation-delay:.55s}#garage.off .n3{animation-delay:.75s}#garage.off .n2{animation-delay:.95s}#garage.off .n5{animation-delay:1.1s}
 #garage.off .n4{animation:nOffLate .8s steps(1,end) 1.45s both}
 #garage.off .nw{opacity:0}
+.neonS{position:absolute;inset:0;width:100%;height:100%;z-index:61;pointer-events:none;opacity:0;transition:opacity .3s}
+#garage.sideH .nsH,#garage.sideP .nsP{opacity:1}
+#garage.side .gdark,#garage.side .neonS{z-index:2}
+#garage.side.boot:not(.off) :is(.stage,.poster,.model){animation:stOn 2.6s linear backwards}
+@keyframes stOn{0%,58%{filter:brightness(.05)}64%{filter:brightness(.45)}68%{filter:brightness(.2)}74%{filter:brightness(.65)}100%{filter:none}}
+#garage.side.off :is(.stage,.poster,.model){animation:stOff .5s linear forwards}
+@keyframes stOff{0%{filter:none}30%{filter:brightness(.35)}40%{filter:brightness(.8)}100%{filter:brightness(.13)}}#garage.panning .neonS{opacity:0;transition:none}
+@keyframes sideOff{0%{opacity:0}12%{opacity:.5}16%{opacity:.25}22%{opacity:.55}40%{opacity:.6}44%{opacity:.75}48%{opacity:.6}62%{opacity:.7}66%{opacity:.85}70%{opacity:.72}86%{opacity:.8}90%{opacity:.95}93%{opacity:.82}100%{opacity:.96}}
 @keyframes nOff{0%{opacity:1}25%{opacity:.2}45%{opacity:1}70%,100%{opacity:0}}
 @keyframes nOffLate{0%{opacity:1}20%{opacity:.1}30%{opacity:1}55%{opacity:.3}65%{opacity:1}85%,100%{opacity:0}}
 .price.wm{display:grid!important;grid-template-columns:auto auto 1fr;grid-template-areas:"now now m" "stock stock m" "old off m";column-gap:8px;align-items:center}
@@ -580,7 +588,7 @@ html.lite .gcrown{filter:drop-shadow(0 0 8px var(--neonc))!important}
 .splash{position:absolute;inset:-20%;pointer-events:none}
 .splash i{position:absolute;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--neonc) 75%,transparent) 0,color-mix(in srgb,var(--neonc) 35%,transparent) 40%,transparent 70%);filter:blur(6px);opacity:0;animation:splat .9s ease-out forwards}
 @keyframes splat{0%{opacity:.95;transform:scale(.1)}60%{opacity:.85}100%{opacity:0;transform:scale(1.3)}}
-#garage.flip .tube,#garage.flip .gcrown,#garage.flip .scene [style*="--neonc"],#garage.flip .scene polygon{animation:tubeflick .9s steps(1) 1}
+#garage.flip .neonS .nw,#garage.flip .tube,#garage.flip .gcrown,#garage.flip .scene [style*="--neonc"],#garage.flip .scene polygon{animation:tubeflick .9s steps(1) 1}
 @keyframes tubeflick{0%{opacity:1}10%{opacity:.1}20%{opacity:1}30%{opacity:.2}45%{opacity:1}55%{opacity:.35}70%{opacity:1}}
 /* ---- graffiti tags in ♂ / ♀ style ---- */
 .gtag{position:absolute;height:auto;pointer-events:none;overflow:visible}
@@ -780,7 +788,7 @@ html.light .menuBtn{border-color:#b9bcc0}
 </section>
 
 <!-- ========== GARAGE ========== -->
-<main id="garage" aria-label="Гаража"><div class="gdark" id="gdark" aria-hidden="true"></div><div class="neonL" aria-hidden="true"><div class="nw n1"><div class="tube t1"></div></div><div class="nw n2"><div class="tube t2"></div></div><div class="nw n3"><div class="tube v1"></div></div><div class="nw n4"><div class="tube v2"></div></div><div class="nw n5"><svg class="gcrown" viewBox="0 0 300 260" aria-hidden="true"><g filter="url(#spray)">
+<main id="garage" aria-label="Гаража"><div class="gdark" id="gdark" aria-hidden="true"></div><svg class="neonS nsH" viewBox="0 0 1800 940" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg><svg class="neonS nsP" viewBox="0 0 1800 940" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg><div class="neonL" aria-hidden="true"><div class="nw n1"><div class="tube t1"></div></div><div class="nw n2"><div class="tube t2"></div></div><div class="nw n3"><div class="tube v1"></div></div><div class="nw n4"><div class="tube v2"></div></div><div class="nw n5"><svg class="gcrown" viewBox="0 0 300 260" aria-hidden="true"><g filter="url(#spray)">
 <path d="M30 190 L18 60 L85 120 L150 30 L215 120 L282 60 L270 190 Z" fill="none" stroke="#06200a" stroke-width="26" stroke-linejoin="round"/>
 <path d="M30 190 L18 60 L85 120 L150 30 L215 120 L282 60 L270 190 Z" fill="rgba(57,255,20,.18)" stroke="#39ff14" stroke-width="12" stroke-linejoin="round"/>
 <path d="M30 190 L18 60 L85 120 L150 30 L215 120 L282 60 L270 190 Z" fill="none" stroke="#eaffdf" stroke-width="3" stroke-linejoin="round" opacity=".8"/>
@@ -1173,10 +1181,22 @@ function step(d){if(list.length<2)return;mi=(mi+d+list.length)%list.length;show(
 
 // ---------- side scenes: helmets (pan right), parts (pan left) ----------
 function setPan(){const g=$("garage"),c=CATS[ci],v=c==="helmet"?-1:c==="parts"?1:0;if(setPan.v===v)return;const first=setPan.v===undefined;setPan.v=v;
- g.style.setProperty("--pan",v);g.classList.toggle("side",v!==0);document.querySelectorAll("#cube .face").forEach(f=>f.classList.toggle("act",f.classList.contains(v<0?"sc-h":v>0?"sc-p":"room")));if(first||!opened)return;g.classList.remove("panning");void g.offsetWidth;g.classList.add("panning");clearTimeout(setPan.t);setPan.t=setTimeout(()=>g.classList.remove("panning"),1100);try{swoosh()}catch(e){}}
+ g.style.setProperty("--pan",v);g.classList.toggle("side",v!==0);g.classList.toggle("sideH",v<0);g.classList.toggle("sideP",v>0);document.querySelectorAll("#cube .face").forEach(f=>f.classList.toggle("act",f.classList.contains(v<0?"sc-h":v>0?"sc-p":"room")));if(first||!opened)return;g.classList.remove("panning");void g.offsetWidth;g.classList.add("panning");clearTimeout(setPan.t);setPan.t=setTimeout(()=>g.classList.remove("panning"),1100);try{swoosh()}catch(e){}}
 (function shelves(){const g=document.getElementById("shelfImgs");if(!g)return;const H=all.filter(p=>p.cat==="helmet"&&p.imgs.length);if(!H.length)return;const NS="http://www.w3.org/2000/svg";let k=0;
  [110,1240].forEach(x0=>[360,490,620].forEach(y=>{for(let i=0;i<3;i++){const p=H[k++%H.length],im=document.createElementNS(NS,"image");im.setAttribute("href",SRC(p.imgs[0]));
   im.setAttribute("x",x0+12+i*146);im.setAttribute("y",y-104);im.setAttribute("width",130);im.setAttribute("height",106);im.setAttribute("preserveAspectRatio","xMidYMax meet");g.appendChild(im);}}));})();
+
+// copy each side scene's neon pieces into a layer above the darkness, so they switch on/off like the garage tubes
+(function neonSides(){const NS="http://www.w3.org/2000/svg";
+ [["sc-h","nsH"],["sc-p","nsP"]].forEach(([sc,ns])=>{const src=document.querySelector(".scene."+sc+" svg"),dst=document.querySelector(".neonS."+ns);if(!src||!dst)return;
+  const defs=src.querySelector("defs");if(defs)dst.appendChild(defs.cloneNode(true)).querySelectorAll("[id]").forEach(e=>e.id="ns_"+e.id);
+  const G=[1,2,3,4,5].map(n=>{const g=document.createElementNS(NS,"g");g.setAttribute("class","nw n"+n);dst.appendChild(g);return g;});
+  const els=[...src.querySelectorAll('[style*="--neonc"],.scGlow,.hw')].filter(e=>e.getAttribute("y")!=="596");let k=0;
+  els.forEach(el=>{const tr=[];for(let a=el.parentNode;a&&a!==src;a=a.parentNode){const t=a.getAttribute&&a.getAttribute("transform");if(t)tr.unshift(t);}
+   const w=document.createElementNS(NS,"g");if(tr.length)w.setAttribute("transform",tr.join(" "));const c=el.cloneNode(true);
+   ["fill","stroke"].forEach(at=>{const v=c.getAttribute(at);if(v&&v.startsWith("url(#"))c.setAttribute(at,v.replace("url(#","url(#ns_"));});w.appendChild(c);
+   const grp=el.classList.contains("hw")?G[4]:el.classList.contains("scGlow")?G[3]:G[(k++)%3];grp.appendChild(w);});
+  const im=dst.querySelectorAll("image");im.forEach(i=>i.removeAttribute("id"));});})();
 function catStep(d){ci=(ci+d+CATS.length)%CATS.length;build(false);}
 
 // ---------- turntable ----------
@@ -1271,7 +1291,7 @@ function holeOn(){const L=$("landing"),c=document.querySelector(".frame .clip");
  const mk=el=>{const e=el.getBoundingClientRect(),W=e.width*ZF,H=e.height*ZF,x=(r.left-e.left)*ZF,y=(r.top-e.top)*ZF,w=r.width*ZF,h=r.height*ZF;
   return 'path(evenodd,"M0 0H'+W+'V'+H+'H0Z M'+x+' '+y+'h'+w+'v'+h+'h'+(-w)+'Z")';};
  L.style.setProperty("--hole",mk(L));document.querySelectorAll("#landing .bd").forEach(b=>b.style.setProperty("--hole",mk(b)));
- const g=$("garage");g.classList.remove("lit","off");g.classList.add("on");void g.offsetWidth;g.classList.add("lit");L.classList.add("thru");}
+ const g=$("garage");g.classList.remove("lit","off");g.classList.add("on");void g.offsetWidth;g.classList.add("lit","boot");clearTimeout(holeOn.b);holeOn.b=setTimeout(()=>g.classList.remove("boot"),2800);L.classList.add("thru");}
 function holeOff(){const L=$("landing");L.classList.remove("thru");}
 $("openBtn").onclick=openGarage;$("home").onclick=closeGarage;$("ttlHome").onclick=closeGarage;$("back").onclick=closeGarage;
 
