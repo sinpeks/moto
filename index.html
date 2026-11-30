@@ -945,7 +945,7 @@ async function refresh(){
   if(out.length>5){const byH={};all.forEach(p=>byH[p.handle]=p);all=out.map(o=>{const n=norm(o),old=byH[o.h];if(old){if(old.emb){n.imgs=old.imgs;n.emb=true;}if(!n.pw)n.pw=old.pw;if(!n.vmax)n.vmax=old.vmax;if(!n.group){n.group=old.group;n.groupEn=old.groupEn;}if(!n.w)n.w=old.w;if(old.cc!=="–")n.cc=old.cc;}return n;});live=true;build(true);}
  }catch(e){}}
 
-function fxFor(p){if(!p||!opened)return;if(p.cat==="helmet"||p.cat==="parts"){sparkle();p.cat==="helmet"?swoosh():clink();}else if(p.cat==="electric"){bolts();zap();}else{smoke();const cc=num(p.cc);if(p.cat==="atv"){if(!playSmp("cross",.68-Math.min(1,Math.max(0,(cc-200)/800))*.1,.62))burble(cc);}else if(/furio|castor|runner|крос|dirt/i.test(p.name)){if(!playSmp("cross",.95+Math.min(1,cc/300)*.1,.55))rev();}else if(p.cat==="scooter"||p.cat==="moped"||/QJ (SRV|SRK) 125/i.test(p.name)){if(!playSmp("vespa",cc>150?.9:1.05,.38))rev();}else if(cc>500)growl(cc);else rev();}}
+function fxFor(p){if(!p||!opened)return;if(p.cat==="helmet"||p.cat==="parts"){sparkle();p.cat==="helmet"?swoosh():clink();}else if(p.cat==="electric"){bolts();zap();}else{smoke();const cc=num(p.cc);if(p.cat==="atv"){if(!playSmp("cross",.68-Math.min(1,Math.max(0,(cc-200)/800))*.1,.62))burble(cc);}else if(/furio|castor|runner|крос|dirt/i.test(p.name)){if(!playSmp("cross",.95+Math.min(1,cc/300)*.1,.47))rev();}else if(p.cat==="scooter"||p.cat==="moped"||/QJ (SRV|SRK) 125/i.test(p.name)){if(!playSmp("vespa",cc>150?.9:1.05,.38))rev();}else if(cc>500)growl(cc);else rev();}}
 function build(keep){if(!keep){["smoke","spark"].forEach(id=>{const b=$(id);if(b){clearTimeout(b._t);b.innerHTML="";}});}
  const cur=list[mi]&&list[mi].url;
  list=all.filter(p=>(CATS[ci]==="all"?(p.cat!=="helmet"&&p.cat!=="parts"):p.cat===CATS[ci])&&(!brand||p.brand===brand));
@@ -1038,10 +1038,10 @@ function growl(cc){const out=S();if(!out)return;loadTiger();
   const src=ac.createBufferSource();src.buffer=tigerBuf;src.playbackRate.value=1.04-.24*k;           // bigger cc: deeper, slower roar
   const lp=ac.createBiquadFilter();lp.type="lowpass";lp.frequency.value=7000-3500*k;
   const lo=ac.createBiquadFilter();lo.type="lowshelf";lo.frequency.value=180;lo.gain.value=3+6*k;      // more chest for bigger engines
-  const g=ac.createGain();g.gain.value=.48+.27*k;src.connect(lo).connect(lp).connect(g).connect(out);src.start(T0);
+  const g=ac.createGain();g.gain.value=.41+.23*k;src.connect(lo).connect(lp).connect(g).connect(out);src.start(T0);
   if(k>.4){const sub=ac.createOscillator(),sg=ac.createGain();sub.type="sine";sub.frequency.setValueAtTime(48,T0);sub.frequency.exponentialRampToValueAtTime(36,T0+1);
-   sg.gain.setValueAtTime(0,T0);sg.gain.linearRampToValueAtTime(.11*k,T0+.1);sg.gain.exponentialRampToValueAtTime(.001,T0+1.1);sub.connect(sg).connect(out);sub.start(T0);sub.stop(T0+1.15);}
-  return;}const T0=ac.currentTime,k=Math.max(0,Math.min(1,(cc-500)/400)),D=1.1+.5*k,f0=100-22*k,A=.19+.09*k;
+   sg.gain.setValueAtTime(0,T0);sg.gain.linearRampToValueAtTime(.094*k,T0+.1);sg.gain.exponentialRampToValueAtTime(.001,T0+1.1);sub.connect(sg).connect(out);sub.start(T0);sub.stop(T0+1.15);}
+  return;}const T0=ac.currentTime,k=Math.max(0,Math.min(1,(cc-500)/400)),D=1.1+.5*k,f0=100-22*k,A=.16+.077*k;
  // deep tiger roar: low throat tone + growl roughness + breath, all kept under ~900 Hz
  const lp=ac.createBiquadFilter();lp.type="lowpass";lp.Q.value=.7;lp.frequency.setValueAtTime(420,T0);lp.frequency.linearRampToValueAtTime(900,T0+D*.25);lp.frequency.exponentialRampToValueAtTime(260,T0+D);
  const form=ac.createBiquadFilter();form.type="peaking";form.frequency.setValueAtTime(260,T0);form.frequency.linearRampToValueAtTime(420,T0+D*.25);form.frequency.linearRampToValueAtTime(220,T0+D);form.gain.value=9;form.Q.value=1.1;
