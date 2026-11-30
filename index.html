@@ -478,6 +478,11 @@ html:not(.pink) .bd.l,html.pink .bd.r{filter:brightness(1.08) saturate(1.15) dro
 .tube{z-index:0!important}.spill{z-index:0}
 .props{z-index:1!important}
 .ped,.glow,.stage{z-index:2!important}
+#landing.thru{background:transparent!important}
+#landing.thru::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#070708 0,#111113 100%);clip-path:var(--hole)}
+#landing.thru .bd{clip-path:var(--hole)}
+#landing.thru .frame,#landing.thru .clip{background:transparent!important}
+#landing.thru .peek{opacity:0}
 #garage:not(.on) .steam i,#garage:not(.on) .drip i,#garage:not(.on) .puddle{animation-play-state:paused}
 html.lite *{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 html.lite .smoke i{filter:none!important;mix-blend-mode:normal!important}
@@ -1160,9 +1165,17 @@ function rumble(){try{audio();const len=ac.sampleRate*1.5,buf=ac.createBuffer(1,
 // ---------- landing ----------
 let opened=false;
 function openGarage(){if(opened)return;opened=true;window._openT=Date.now();$("openBtn").classList.add("go");setTimeout(()=>$("openBtn").classList.remove("go"),2900);beep2();
- setTimeout(()=>{doorSound(false);$("door").classList.add("up");},420);
+ setTimeout(()=>{doorSound(false);holeOn();$("door").classList.add("up");},420);
  firstGesture=true;setTimeout(()=>{music(true);$("landing").classList.add("zoom");$("garage").classList.add("on");layout();setTimeout(layout,800);},1150);}
-function closeGarage(){if(!opened)return;opened=false;music(false);setTimeout(()=>doorSound(true),300);$("garage").classList.remove("on");$("landing").classList.remove("zoom");setTimeout(()=>$("door").classList.remove("up"),700);}
+function closeGarage(){if(!opened)return;opened=false;music(false);setTimeout(()=>doorSound(true),300);$("landing").classList.remove("zoom");setTimeout(()=>$("door").classList.remove("up"),700);
+ clearTimeout(closeGarage.t);closeGarage.t=setTimeout(()=>{if(!opened){$("garage").classList.remove("on");holeOff();}},2300);}
+// see straight into the garage through the door opening while it rolls up
+function holeOn(){const L=$("landing"),c=document.querySelector(".frame .clip");if(!L||!c)return;const r=c.getBoundingClientRect();
+ const mk=el=>{const e=el.getBoundingClientRect(),W=e.width*ZF,H=e.height*ZF,x=(r.left-e.left)*ZF,y=(r.top-e.top)*ZF,w=r.width*ZF,h=r.height*ZF;
+  return 'path(evenodd,"M0 0H'+W+'V'+H+'H0Z M'+x+' '+y+'h'+w+'v'+h+'h'+(-w)+'Z")';};
+ L.style.setProperty("--hole",mk(L));document.querySelectorAll("#landing .bd").forEach(b=>b.style.setProperty("--hole",mk(b)));
+ $("garage").classList.add("on");L.classList.add("thru");}
+function holeOff(){const L=$("landing");L.classList.remove("thru");}
 $("openBtn").onclick=openGarage;$("home").onclick=closeGarage;$("ttlHome").onclick=closeGarage;$("back").onclick=closeGarage;
 
 
