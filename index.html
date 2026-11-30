@@ -1196,7 +1196,13 @@ function setPan(){const g=$("garage"),c=CATS[ci],v=c==="helmet"?-1:c==="parts"?1
    const w=document.createElementNS(NS,"g");if(tr.length)w.setAttribute("transform",tr.join(" "));const c=el.cloneNode(true);
    ["fill","stroke"].forEach(at=>{const v=c.getAttribute(at);if(v&&v.startsWith("url(#"))c.setAttribute(at,v.replace("url(#","url(#ns_"));});w.appendChild(c);
    const grp=el.classList.contains("hw")?G[4]:el.classList.contains("scGlow")?G[3]:G[(k++)%3];grp.appendChild(w);});
-  const im=dst.querySelectorAll("image");im.forEach(i=>i.removeAttribute("id"));});})();
+  const im=dst.querySelectorAll("image");im.forEach(i=>i.removeAttribute("id"));
+  // characters stand in front of the shelves: cut their silhouette out of the neon layer
+  const men=[...src.querySelectorAll(".scMan")];if(men.length){const id="nsm_"+ns,d=document.createElementNS(NS,"defs");
+   d.innerHTML='<filter id="'+id+'f"><feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0"/></filter><mask id="'+id+'" maskUnits="userSpaceOnUse" x="0" y="0" width="1800" height="940"><rect width="1800" height="940" fill="#fff"/></mask>';
+   dst.insertBefore(d,dst.firstChild);const mk=d.querySelector("mask");men.forEach(m=>{const c=m.cloneNode();c.removeAttribute("class");c.setAttribute("filter","url(#"+id+"f)");mk.appendChild(c);});
+   G.forEach(g=>g.setAttribute("mask","url(#"+id+")"));}
+ });})();
 function catStep(d){ci=(ci+d+CATS.length)%CATS.length;build(false);}
 
 // ---------- turntable ----------
