@@ -487,7 +487,8 @@ html:not(.pink) .bd.l,html.pink .bd.r{filter:brightness(1.08) saturate(1.15) dro
 @keyframes press{0%,100%{transform:none}45%{transform:rotate(-3deg) translate(4px,0)}60%{transform:rotate(-3deg) translate(4px,0)}}
 #garage.sideH.boot .swp{animation:swflash .5s steps(1) 1.35s}#garage.sideH.off .swp{animation:swflash .5s steps(1) .3s}
 .neonS .nman{opacity:0}
-#garage.boot .neonS .nman{opacity:1;filter:brightness(.62);animation:nOn .7s steps(1,end) .45s backwards}
+#garage.boot .neonS .nman{opacity:0;filter:brightness(.62);animation:nmanBoot 2.6s linear}
+@keyframes nmanBoot{0%,17%{opacity:0}19%{opacity:1}21%{opacity:.2}24%,58%{opacity:1}64%{opacity:.6}68%{opacity:.85}74%{opacity:.35}100%{opacity:0}}
 #garage.off .neonS .nman{animation:manOff 2.2s linear forwards;filter:brightness(.62)}
 @keyframes manOff{0%,80%{opacity:1}100%{opacity:0}}
 @keyframes swflash{0%{filter:brightness(1.8)}40%{filter:none}}
