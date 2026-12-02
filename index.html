@@ -483,7 +483,9 @@ html:not(.pink) .bd.l,html.pink .bd.r{filter:brightness(1.08) saturate(1.15) dro
 .lcone{position:absolute;left:0;right:0;top:-16px;height:62%;z-index:5;pointer-events:none;clip-path:polygon(44% 0,56% 0,88% 100%,12% 100%);
  background:linear-gradient(180deg,rgba(255,255,255,.42),rgba(240,247,255,.16) 55%,rgba(240,247,255,0));mix-blend-mode:screen;transition:opacity .4s}
 .lcone::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 30% 22% at 50% 18%,rgba(255,255,255,.35),transparent 70%)}
-#landing.thru .lcone{opacity:0}
+#landing.thru .lcone,#landing.thru .lshade{opacity:0}
+.lshade{position:absolute;left:0;right:0;top:-14px;bottom:0;z-index:5;pointer-events:none;transition:opacity .4s;background:radial-gradient(ellipse 36% 105% at 50% 0,transparent 60%,rgba(0,0,0,.34) 100%)}
+@container app (max-width:600px){.lshade{background:radial-gradient(ellipse 48% 105% at 50% 0,transparent 60%,rgba(0,0,0,.34) 100%)}}
 #landing.flip .lamp .bulb,#landing.flip .lcone{animation:tubeflick .9s steps(1) 1}
 @container app (max-width:600px){.lamp{width:84px;margin-left:-42px;top:-45px}.lcone{top:-16px}}
 .gas{display:flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:4px 14px;border-radius:8px;border:3px solid #fff;outline:3px solid color-mix(in srgb,var(--neonc) 70%,#000);background:linear-gradient(#1d2124,#0e1012);color:#fff;font:800 20px "Saira Condensed",Arial,sans-serif;text-transform:uppercase;letter-spacing:.04em;cursor:pointer;box-shadow:0 0 14px color-mix(in srgb,var(--neonc) 45%,transparent)}
@@ -831,7 +833,7 @@ html.light .menuBtn{border-color:#b9bcc0}
   <div class="frame">
    <div class="roll" aria-hidden="true"></div>
    <div class="lamp" aria-hidden="true"><svg viewBox="0 6 120 44"><rect x="8" y="40" width="104" height="5" rx="2" fill="#16181a"/><path d="M28 44 Q60 6 92 44 Z" fill="#33373b" stroke="#16181a" stroke-width="3"/><path d="M34 42 Q60 14 86 42" fill="none" stroke="#5a6066" stroke-width="2"/><rect x="24" y="42" width="72" height="6" rx="3" fill="#1d2023"/><ellipse class="bulb" cx="60" cy="50" rx="17" ry="7" fill="#fff"/></svg></div>
-   <div class="lcone" aria-hidden="true"></div>
+   <div class="lcone" aria-hidden="true"></div><div class="lshade" aria-hidden="true"></div>
    <div class="clip">
    <div class="peek"></div>
    <div class="door" id="door">
