@@ -2584,13 +2584,13 @@ function render(codes,demo){LAST={codes,demo};SHEET=codes;const pk=$("cColor").v
    h+='<div class="pgl">Страна '+pn+' – задна (печати на грбот)</div><div class="pg bk">'+bk.join("")+'</div>';}}
  const more=codes.length>6?'<div class="prevnote">Прикажани се 6 од '+codes.length+' картички. При „Печати / PDF“ се печатат сите '+codes.length+'.</div>':'';
  $("sheet").innerHTML=more+h;$("cPrint").disabled=!codes.length;$("cCsv").disabled=!codes.length||demo;
- $("cCodes").innerHTML=codes.length?'<h3>Кодови</h3><div class="btns"><button class="btn" id="cCopyAll" type="button">📋 Копирај ги сите</button></div><div class="clist">'+codes.slice(0,6).map(c=>'<div class="citem"><code>'+fmt(c)+'</code><button data-c="'+c+'" data-a="copy" type="button">📋</button><button data-c="'+c+'" data-a="sale" type="button">→ Продажба</button><button data-c="'+c+'" data-a="serv" type="button">→ Сервис</button><button data-c="'+c+'" data-a="png" type="button">🖼 PNG</button></div>').join("")+'</div>':"";
+ $("cCodes").innerHTML=codes.length?'<h3>Кодови</h3><div class="btns"><button class="btn" id="cCopyAll" type="button">📋 Копирај ги сите</button></div><div class="clist">'+codes.slice(0,6).map(c=>'<div class="citem"><code>'+fmt(c)+'</code><button data-c="'+c+'" data-a="copy" type="button">📋</button><button data-c="'+c+'" data-a="sale" type="button">→ Продажба</button><button data-c="'+c+'" data-a="serv" type="button">→ Сервис</button><button data-c="'+c+'" data-a="png" type="button">🖼 PNG (2 страни)</button></div>').join("")+'</div>':"";
  const ca=$("cCopyAll");if(ca)ca.onclick=()=>copyTxt(codes.map(fmt).join("\n"),ca);}
 function copyTxt(t,btn){const done=()=>{if(btn){const o=btn.textContent;btn.textContent="✓ Копирано";setTimeout(()=>btn.textContent=o,1200);}};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,()=>{fallbackCopy(t);done()});else{fallbackCopy(t);done();}}
 function fallbackCopy(t){const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy")}catch(e){}a.remove();}
 $("cCodes").addEventListener("click",e=>{const b=e.target.closest("button[data-c]");if(!b)return;const c=b.dataset.c;
  if(b.dataset.a==="copy")copyTxt(fmt(c),b);
- else if(b.dataset.a==="png")cardPng(c,"front");
+ else if(b.dataset.a==="png"){cardPng(c,"front");setTimeout(()=>cardPng(c,"back"),900);}
  else{const tab=b.dataset.a==="sale"?"sale":"serv";document.querySelector('nav [data-s="'+tab+'"]').click();const inp=$(tab==="sale"?"sCode":"vCode");inp.value=fmt(c);(tab==="sale"?$("sCheck"):$("vCheck")).click();}});
 ["cColor","cSides"].forEach(id=>$(id).onchange=()=>{if(LAST.codes.length)render(LAST.codes,LAST.demo)});
 $("cGen").onclick=async()=>{clr($("cMsg"));const n=+$("cCount").value||0;if(n<1||n>500)return msg($("cMsg"),"Од 1 до 500 картички.",0);
@@ -2637,7 +2637,7 @@ async function cardPng(code,side){const pink=$("cColor").value==="p",N=pink?"#ff
   t("☎ 047 208 518",mm(5),H-mm(4.6),'700 '+mm(2.4)+'px "Saira Condensed",sans-serif',N);t("sinpeksmoto.mk",W-mm(5),H-mm(4.6),'700 '+mm(2.4)+'px "Saira Condensed",sans-serif',N,0,"right");
  }
  x.restore();
- c.toBlob(b=>{const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=side==="front"?"moja-garaza-"+fmt(code)+(pink?"-roza":"")+".png":"moja-garaza-zadna"+(pink?"-roza":"")+".png";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);},"image/png");}
+ c.toBlob(b=>{const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=side==="front"?"moja-garaza-"+fmt(code)+(pink?"-roza":"")+"-predna.png":(code?"moja-garaza-"+fmt(code)+"-zadna":"moja-garaza-zadna")+(pink?"-roza":"")+".png";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);},"image/png");}
 $("cBackPng").onclick=()=>cardPng("","back");
 </script>
 </body>
