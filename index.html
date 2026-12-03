@@ -376,10 +376,13 @@ html:not(.light) .smoke i{background:radial-gradient(circle,rgba(200,200,195,.7)
 @container app (max-height:620px) or (max-width:600px){.remote{transform:scale(.8);margin:-18px 0}}
 @container app (max-width:600px){.door .logo{max-height:13cqh}.door p{font-size:14px}}
 /* ---- roller housing on top of the garage door ---- */
-.roll{position:absolute;left:-14px;right:-14px;top:-14px;height:44px;z-index:3;border-radius:6px 6px 3px 3px;
- background:repeating-linear-gradient(180deg,#c9ccce 0,#eef0f1 4px,#b5b9bc 9px,#8d9295 13px,#d8dbdd 14px,#c9ccce 17px);
- box-shadow:0 6px 12px rgba(0,0,0,.45),inset 0 2px 0 rgba(255,255,255,.6),inset 0 -3px 0 rgba(0,0,0,.25),inset 10px 0 12px rgba(0,0,0,.25),inset -10px 0 12px rgba(0,0,0,.25)}
-.roll::before{content:"";position:absolute;left:0;right:0;bottom:-6px;height:6px;background:linear-gradient(#55595c,#2a2c2e);border-radius:0 0 3px 3px}
+.roll{position:absolute;left:-10px;right:-10px;top:-16px;height:46px;z-index:3;border-radius:23px;
+ background:linear-gradient(180deg,#7f8a93 0,#c4ccd3 14%,#dde3e8 26%,#b3bcc4 48%,#949ea7 66%,#6b757e 86%,#4f585f 100%);
+ box-shadow:0 10px 16px rgba(0,0,0,.6),0 3px 4px rgba(0,0,0,.45),inset 0 -4px 6px rgba(0,0,0,.35),inset 0 1px 1px rgba(255,255,255,.55)}
+.roll::before,.roll::after{content:"";position:absolute;top:-4px;width:20px;height:54px;border-radius:10px;
+ background:linear-gradient(90deg,#5d666e,#c9d0d6 40%,#97a0a8 70%,#4f585f);box-shadow:0 6px 10px rgba(0,0,0,.55),inset 0 -3px 4px rgba(0,0,0,.3)}
+.roll::before{left:-6px}.roll::after{right:-6px}
+@container app (max-width:600px){.roll{height:34px;top:-12px}.roll::before,.roll::after{height:42px;width:14px;top:-4px}}
 .frame{overflow:visible}
 .frame .clip{position:absolute;inset:0;overflow:hidden}
 .door{top:30px;gap:1.2cqh!important;padding:1cqh 0}
