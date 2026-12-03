@@ -444,12 +444,13 @@ html:not(.light) .smoke i{background:radial-gradient(circle,rgba(200,200,195,.7)
 #garage.sideM .nsM{opacity:1}
 .avImg{filter:drop-shadow(0 0 10px color-mix(in srgb,var(--neonc) 55%,transparent))}.avImg:not(.on){display:none}.meSignT,.meOwnerT{display:none}html.pink .meTube{fill:#fff0fb}
 .meTop{display:none;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-2deg);font:400 clamp(26px,2.8cqw,44px)/1 "AnotherTag","Rubik Spray Paint","Permanent Marker",sans-serif;color:#fff;white-space:nowrap;pointer-events:none;text-shadow:0 0 2px #fff,0 0 8px var(--neonc),0 0 18px var(--neonc)}
-#app.cMe .meTop{display:none!important;position:static;transform:none;flex:1 1 0;min-width:0;text-align:center;overflow:hidden;text-overflow:ellipsis;padding:0 10px;font-size:clamp(38px,4.2cqw,66px);line-height:1;margin:-10px 0 -12px}#app.cMe .ttl{flex:none}
+#app.cMe .meTop{display:block;position:static;transform:none;flex:1 1 0;min-width:0;text-align:center;overflow:hidden;text-overflow:ellipsis;padding:0 10px;font-size:clamp(38px,4.2cqw,66px);line-height:1;margin:-10px 0 -12px}#app.cMe .ttl{flex:none}
 .mePanel header b#mpOwner{display:none}
 .mePanel{overflow:visible!important}
 .meName{display:none;position:absolute;left:6px;bottom:calc(100% + 14px);text-align:left;transform-origin:0 100%;font:400 clamp(44px,4.6cqw,74px)/1 "AnotherTag","Rubik Spray Paint",sans-serif;color:#fff;transform:rotate(-7deg);pointer-events:none;white-space:nowrap;text-shadow:0 0 2px #fff,0 0 8px var(--neonc),0 0 20px var(--neonc),0 0 40px color-mix(in srgb,var(--neonc) 60%,transparent)}
 #garage.flip ~ * .meName,#garage.flip .meName{animation:tubeflick .9s steps(1) 1}
-#app.cMe .meName{display:block}.model{overflow:visible}
+.model{overflow:visible}
+@container app (max-width:600px){#app.cMe .mcat{font:400 30px/1 "AnotherTag",sans-serif;color:#fff;text-shadow:0 0 2px #fff,0 0 8px var(--neonc),0 0 18px var(--neonc);text-transform:none}}
 @container app (max-aspect-ratio:3/4){.meName{font-size:84px;bottom:calc(100% + 8px)}}
 @container app (max-width:600px){#app.cMe .meTop{display:none}}
 #garage.avIn .avImg{animation:tubeflick .9s steps(1) 1}
@@ -1446,7 +1447,7 @@ function setPan(){const g=$("garage"),c=CATS[ci],v=ME?2:c==="helmet"?-1:c==="par
    dst.insertBefore(d,dst.firstChild);const mk=d.querySelector("mask");men.forEach(m=>{const c=m.cloneNode();c.removeAttribute("class");c.setAttribute("filter","url(#"+id+"f)");mk.appendChild(c);});
    G.forEach(g=>g.setAttribute("mask","url(#"+id+")"));}
  });})();
-function catTag(){const a=$("app"),c=CATS[ci];a.classList.toggle("cHelm",!ME&&c==="helmet");a.classList.toggle("cParts",!ME&&c==="parts");a.classList.toggle("cMe",!!ME);a.classList.toggle("meMulti",!!ME&&ME.motors.length>1);$("ttlHome").textContent=ME?(L==="en"?"My garage":"Моја гаража"):T[L].garage;if(ME){$("mcat").textContent=L==="en"?"My garage":"Моја гаража";$("meTop").textContent=ME.ownerEn;$("meName").textContent=ME.ownerEn;requestAnimationFrame(()=>{const n=$("meName"),pn=$("mePanel");n.style.fontSize="";const max=n.parentNode.offsetWidth*.92;let fs=parseFloat(getComputedStyle(n).fontSize);while(n.scrollWidth>max*1.4&&fs>22){fs-=2;n.style.fontSize=fs+"px";}});meRender();}}
+function catTag(){const a=$("app"),c=CATS[ci];a.classList.toggle("cHelm",!ME&&c==="helmet");a.classList.toggle("cParts",!ME&&c==="parts");a.classList.toggle("cMe",!!ME);a.classList.toggle("meMulti",!!ME&&ME.motors.length>1);$("ttlHome").textContent=ME?(L==="en"?"My garage":"Моја гаража"):T[L].garage;if(ME){$("mcat").textContent=ME.ownerEn;$("meTop").textContent=ME.ownerEn;$("meName").textContent=ME.ownerEn;requestAnimationFrame(()=>{const n=$("meName"),pn=$("mePanel");n.style.fontSize="";const max=n.parentNode.offsetWidth*.92;let fs=parseFloat(getComputedStyle(n).fontSize);while(n.scrollWidth>max*1.4&&fs>22){fs-=2;n.style.fontSize=fs+"px";}});meRender();}}
 function catArrows(){const c=$("cats");if(!c)return;const ov=c.scrollWidth>c.clientWidth+4;$("cPrev").style.display=$("cNext").style.display=ov?"":"none";}
 function catStep(d){ci=(ci+d+CATS.length)%CATS.length;build(false);}
 
@@ -1554,7 +1555,7 @@ function holeOn(){const L=$("landing"),c=document.querySelector(".frame .clip");
  const g=$("garage");g.classList.remove("lit","off");g.classList.add("on");void g.offsetWidth;g.classList.add("lit","boot");if(g.classList.contains("sideH"))swClick(1.35);clearTimeout(holeOn.b);holeOn.b=setTimeout(()=>g.classList.remove("boot"),2800);L.classList.remove("ldark");L.classList.add("thru");}
 function lampUp(){const L=$("landing");if(!L.classList.contains("ldark"))return;L.classList.remove("ldark","thru");void L.offsetWidth;L.classList.add("lboot","lfast");clearTimeout(holeOff.t);holeOff.t=setTimeout(()=>L.classList.remove("lboot","lfast"),1300);}
 function holeOff(){const L=$("landing");L.classList.remove("thru");lampUp();}
-$("openBtn").onclick=openGarage;$("home").onclick=closeGarage;$("ttlHome").onclick=closeGarage;$("back").onclick=()=>{if(ME){ME=null;build(false);}else closeGarage();};
+$("openBtn").onclick=openGarage;$("home").onclick=closeGarage;$("ttlHome").onclick=closeGarage;$("back").onclick=()=>closeGarage();
 
 
 // ---------- controls ----------
@@ -1794,7 +1795,11 @@ $("meExit").onclick=()=>{ME=null;build(false);};
 // keypad
 function unlockA(){try{S()}catch(e){}try{if(!WAM&&au.paused){au.muted=true;const p=au.play();if(p&&p.then)p.then(()=>{if(!opened)au.pause();au.muted=false;}).catch(()=>{au.muted=false;});else au.muted=false;}}catch(e){}}
 const MG_API="https://script.google.com/macros/s/AKfycby0XwvBxdQxjZUhYM4c0bs1fbelKLUAcaEqdz-OWwuA6GYoQ55ItVL4YzfvT9gx4Xif/exec";
-function meFetch(c){const ctl=new AbortController();setTimeout(()=>ctl.abort(),15000);return fetch(MG_API+"?code="+c+"&t="+Date.now(),{signal:ctl.signal}).then(r=>r.json());}
+function meFetch1(c,ms){const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),ms);return fetch(MG_API+"?code="+c+"&t="+Date.now(),{signal:ctl.signal}).then(r=>r.text()).then(t=>{clearTimeout(tm);return JSON.parse(t)}).catch(e=>{clearTimeout(tm);throw e});}
+function meFetch(c){return meFetch1(c,12000).catch(()=>new Promise(r=>setTimeout(r,600)).then(()=>meFetch1(c,15000))).then(r=>{try{if(r&&r.ok)localStorage.setItem("sm-mc-"+c,JSON.stringify({t:Date.now(),r}));else if(r&&!r.err)localStorage.removeItem("sm-mc-"+c);}catch(e){}return r;});}
+function meCached(c){try{const o=JSON.parse(localStorage.getItem("sm-mc-"+c)||"null");if(o&&Date.now()-o.t<14*864e5)return o.r;}catch(e){}return null;}
+let meWarm=0;function meWarmup(){if(Date.now()-meWarm<240000)return;meWarm=Date.now();fetch(MG_API+"?action=ping&t="+meWarm).catch(()=>{});}
+setTimeout(meWarmup,1500);
 const SHOP_EN={"Синпекс Битола":"Sinpeks Bitola","Синпекс Скопје":"Sinpeks Skopje"};
 function meInterval(p){const cc=num(p.cc)||0;if(p.cat==="electric")return[1000,5000,12];if(p.cat==="atv")return[1000,3000,6];if(p.cat==="moped"||p.cat==="scooter"||cc<=50)return[500,2000,6];if(cc>300)return[1000,6000,12];return[1000,3000,6];}
 function mePartsFn(p){const nm0=p.name.replace(new RegExp("^"+p.brand+"\\s+","i"),"");const w=(nm0.match(/[A-Za-z]{3,}/)||[])[0],n=(nm0.match(/\b\d{2,4}\b/)||[])[0];if(!w)return()=>false;const kw=new RegExp(w,"i");
@@ -1810,19 +1815,20 @@ function remCode(){try{return localStorage.getItem("sm-mycode")||""}catch(e){ret
  function press(k){if(busy)return;const b=keys.querySelector('[data-k="'+k+'"]');if(b){b.classList.add("dn");setTimeout(()=>b.classList.remove("dn"),90);}
   if(k==="✱"){code="";tone(330,.08);lcd.classList.remove("err");L1.textContent=tx("ВНЕСИ КОД","ENTER CODE");draw();return;}
   if(k==="#"){check();return;}
-  if(code.length<8){code+=k;tone(1250,.06);draw();if(code.length===8)setTimeout(check,250);}}
+  if(code.length<8){code+=k;tone(1250,.06);draw();if(code.length===8){L1.textContent=tx("ПРИТИСНИ OK","PRESS OK");}}}
  function grant(R,c){R.code=c;try{if($("kpRem").checked)localStorage.setItem("sm-mycode",c);}catch(e){}$("myKey").classList.toggle("rem",remCode()===c);busy=true;led.classList.add("ok");lcd.classList.add("ok");L1.textContent=tx("ПРИСТАП ОДОБРЕН","ACCESS GRANTED");[784,988,1175,1568].forEach((f,i)=>tone(f,.12,i*.09));setTimeout(()=>{close();enterMe(R);},1100);}
  function deny(t){busy=false;lcd.classList.remove("err","ok");void lcd.offsetWidth;lcd.classList.add("err");L1.textContent=t;tone(140,.35);tone(120,.35,.05);code="";setTimeout(draw,300);}
  function luhn(c){let s=0,a=false;for(let i=c.length-1;i>=0;i--){let d=+c[i];if(a){d*=2;if(d>9)d-=9}s+=d;a=!a}return s%10===0}
  function check(){if(busy)return;const c=code;const R=MYG[c];
   if(R&&R.motors.some(m=>all.some(p=>p.handle===m.h))){grant(R,c);return;}
   if(c.length!==8||!luhn(c)){deny(tx("ПОГРЕШЕН КОД","WRONG CODE"));return;}
+  const cached=meCached(c);if(cached){const R0=meFromApi(cached);if(R0.motors.length){grant(R0,c);meFetch(c).then(r=>{if(ME&&ME.code===c&&r&&r.ok){const R1=meFromApi(r);R1.code=c;Object.assign(ME,R1);catTag();}}).catch(()=>{});return;}}
   busy=true;L1.textContent=tx("ПРОВЕРУВАМ...","CHECKING...");lcd.classList.remove("err");
   meFetch(c).then(r=>{if(r&&r.ok){const R2=meFromApi(r);if(R2.motors.length){grant(R2,c);return;}deny(tx("НЕМА МОТОР","NO BIKE"));}
    else if(r&&r.status==="free")deny(tx("НЕАКТИВНА КАРТИЧКА","CARD NOT ACTIVE"));
    else if(r&&r.err==="busy")deny(tx("ПРОБАЈ ПОДОЦНА","TRY LATER"));
    else deny(tx("ПОГРЕШЕН КОД","WRONG CODE"));}).catch(()=>deny(tx("НЕМА ВРСКА","NO CONNECTION")));}
- function open(pre){reset();kp.hidden=false;if(pre){code=(""+pre).replace(/\D/g,"").slice(0,8);draw();if(code.length===8)setTimeout(check,500);}}
+ function open(pre){reset();kp.hidden=false;meWarmup();if(pre){code=(""+pre).replace(/\D/g,"").slice(0,8);draw();if(code.length===8)setTimeout(check,500);}}
  function close(){kp.hidden=true;}
  window.kpOpen=open;
  keys.onclick=e=>{unlockA();const b=e.target.closest("button");if(b)press(b.dataset.k);};
