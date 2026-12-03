@@ -442,9 +442,9 @@ html:not(.light) .smoke i{background:radial-gradient(circle,rgba(200,200,195,.7)
 .spotMb{clip-path:polygon(45% 0,55% 0,70% 100%,30% 100%)}
 @container app (max-width:600px){.spotV.spotM{background:radial-gradient(ellipse 50% 22% at 50% 88%,rgba(0,0,0,0) 0,rgba(0,0,0,0) 45%,rgba(0,0,0,.45) 100%)}}
 #garage.sideM .nsM{opacity:1}
-.avImg{filter:drop-shadow(0 0 10px color-mix(in srgb,var(--neonc) 55%,transparent))}.avImg:not(.on){display:none}.meLogo.off{display:none}.meLogo{opacity:.9;filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 10px var(--neonc)) drop-shadow(0 0 26px color-mix(in srgb,var(--neonc) 70%,transparent))}.meSignT,.meOwnerT{display:none}html.pink .meTube{fill:#fff0fb}
+.avImg{filter:drop-shadow(0 0 10px color-mix(in srgb,var(--neonc) 55%,transparent))}.avImg:not(.on){display:none}.meLogo.off{display:none}.meLogo{opacity:.38;filter:brightness(.8) drop-shadow(0 0 5px color-mix(in srgb,var(--neonc) 55%,transparent))}.meSignT,.meOwnerT{display:none}html.pink .meTube{fill:#fff0fb}
 .meTop{display:none;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-2deg);font:400 clamp(26px,2.8cqw,44px)/1 "AnotherTag","Rubik Spray Paint","Permanent Marker",sans-serif;color:#fff;white-space:nowrap;pointer-events:none;text-shadow:0 0 2px #fff,0 0 8px var(--neonc),0 0 18px var(--neonc)}
-#app.cMe .meTop{display:block;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-2deg);text-align:center;overflow:hidden;text-overflow:ellipsis;padding:0 6px;z-index:2;font-size:clamp(38px,4.2cqw,66px);line-height:1;margin:-10px 0 -12px}#app.cMe .ttl{flex:none}
+#app.cMe .meTop{display:block;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-2deg);text-align:center;overflow:hidden;text-overflow:ellipsis;padding:0 6px;z-index:2;font-size:clamp(38px,4.2cqw,66px);line-height:1;margin:0}#app.cMe .ttl{flex:none}
 .mePanel header b#mpOwner{display:none}
 .mePanel{overflow:visible!important}
 .meName{display:none;position:absolute;left:6px;bottom:calc(100% + 14px);text-align:left;transform-origin:0 100%;font:400 clamp(44px,4.6cqw,74px)/1 "AnotherTag","Rubik Spray Paint",sans-serif;color:#fff;transform:rotate(-7deg);pointer-events:none;white-space:nowrap;text-shadow:0 0 2px #fff,0 0 8px var(--neonc),0 0 20px var(--neonc),0 0 40px color-mix(in srgb,var(--neonc) 60%,transparent)}
@@ -1451,7 +1451,7 @@ function fitMeTop(){const t=$("meTop");if(!ME||!t)return;const bar=t.parentNode;
  const br=bar.getBoundingClientRect(),cx=br.left+br.width/2;let lft=br.left,rgt=br.right;
  const items=[];const walk=(el,d)=>{if(el===t)return;const cs=getComputedStyle(el);if(cs.display==="none"||cs.visibility==="hidden"||cs.position==="absolute")return;const r=el.getBoundingClientRect();if(r.width<2)return;if(r.left<cx-4&&r.right>cx+4&&d<3&&el.children.length){[...el.children].forEach(c=>walk(c,d+1));return;}items.push(r);};[...bar.children].forEach(el=>walk(el,0));
  items.forEach(r=>{if(r.right<=cx+4)lft=Math.max(lft,r.right);else if(r.left>=cx-4)rgt=Math.min(rgt,r.left);else lft=rgt=cx;});
- const avail=2*Math.min(cx-lft,rgt-cx)-16;if(avail<70){t.style.visibility="hidden";return;}t.style.maxWidth=avail+"px";let fs=parseFloat(getComputedStyle(t).fontSize);while(t.scrollWidth>avail&&fs>18){fs-=2;t.style.fontSize=fs+"px";}}
+ const avail=2*Math.min(cx-lft,rgt-cx)-16;if(avail<70){t.style.visibility="hidden";return;}t.style.maxWidth=avail+"px";const maxH=Math.max(br.height,bar.parentNode.getBoundingClientRect().height)-14;let fs=Math.min(parseFloat(getComputedStyle(t).fontSize),maxH*0.92);t.style.fontSize=fs+"px";while((t.scrollWidth>avail||t.offsetHeight>maxH)&&fs>16){fs-=2;t.style.fontSize=fs+"px";}}
 addEventListener("resize",()=>requestAnimationFrame(fitMeTop));
 function catTag(){const a=$("app"),c=CATS[ci];a.classList.toggle("cHelm",!ME&&c==="helmet");a.classList.toggle("cParts",!ME&&c==="parts");a.classList.toggle("cMe",!!ME);a.classList.toggle("meMulti",!!ME&&ME.motors.length>1);$("ttlHome").textContent=ME?(L==="en"?"My garage":"Моја гаража"):T[L].garage;if(ME){$("mcat").textContent=ME.ownerEn;$("meTop").textContent=ME.ownerEn;requestAnimationFrame(fitMeTop);$("meName").textContent=ME.ownerEn;requestAnimationFrame(()=>{const n=$("meName"),pn=$("mePanel");n.style.fontSize="";const max=n.parentNode.offsetWidth*.92;let fs=parseFloat(getComputedStyle(n).fontSize);while(n.scrollWidth>max*1.4&&fs>22){fs-=2;n.style.fontSize=fs+"px";}});meRender();}}
 function catArrows(){const c=$("cats");if(!c)return;const ov=c.scrollWidth>c.clientWidth+4;$("cPrev").style.display=$("cNext").style.display=ov?"":"none";}
@@ -1828,7 +1828,7 @@ function remCode(){try{return localStorage.getItem("sm-mycode")||""}catch(e){ret
  function check(){if(busy)return;const c=code;const R=MYG[c];
   if(R&&R.motors.some(m=>all.some(p=>p.handle===m.h))){grant(R,c);return;}
   if(c.length!==8||!luhn(c)){deny(tx("ПОГРЕШЕН КОД","WRONG CODE"));return;}
-  const cached=meCached(c);if(cached){const R0=meFromApi(cached);if(R0.motors.length){grant(R0,c);meFetch(c).then(r=>{if(ME&&ME.code===c&&r&&r.ok){const R1=meFromApi(r);R1.code=c;Object.assign(ME,R1);catTag();}}).catch(()=>{});return;}}
+  const cached=meCached(c);if(cached){const R0=meFromApi(cached);if(R0.motors.length){grant(R0,c);meFetch(c).then(r=>{if(!(ME&&ME.code===c)||!r)return;if(r.ok){const R1=meFromApi(r);R1.code=c;if(R1.motors.length){Object.assign(ME,R1);catTag();return;}}if(!r.err){try{if(remCode()===c)localStorage.removeItem("sm-mycode")}catch(e){}closeGarage();}}).catch(()=>{});return;}}
   busy=true;L1.textContent=tx("ПРОВЕРУВАМ...","CHECKING...");lcd.classList.remove("err");
   meFetch(c).then(r=>{if(r&&r.ok){const R2=meFromApi(r);if(R2.motors.length){grant(R2,c);return;}deny(tx("НЕМА МОТОР","NO BIKE"));}
    else if(r&&r.status==="free")deny(tx("НЕАКТИВНА КАРТИЧКА","CARD NOT ACTIVE"));
