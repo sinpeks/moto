@@ -483,15 +483,13 @@ html:not(.pink) .bd.l,html.pink .bd.r{filter:brightness(1.08) saturate(1.15) dro
 .lcone{position:absolute;left:0;right:0;top:-16px;height:62%;z-index:5;pointer-events:none;clip-path:polygon(44% 0,56% 0,88% 100%,12% 100%);
  background:linear-gradient(180deg,rgba(255,255,255,.42),rgba(240,247,255,.16) 55%,rgba(240,247,255,0));mix-blend-mode:screen;transition:opacity .4s}
 .lcone::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 30% 22% at 50% 18%,rgba(255,255,255,.35),transparent 70%)}
-#landing.thru .lcone,#landing.thru .lshade{opacity:0}
-.lshade{position:absolute;left:0;right:0;top:-14px;bottom:0;z-index:5;pointer-events:none;transition:opacity .4s;background:radial-gradient(ellipse 36% 105% at 50% 0,transparent 60%,rgba(0,0,0,.34) 100%)}
+#landing.thru .lcone{opacity:0}
+.lshade{position:absolute;left:0;right:0;top:0;bottom:0;z-index:5;pointer-events:none;transition:opacity .4s;background:radial-gradient(ellipse 36% 105% at 50% 0,transparent 60%,rgba(0,0,0,.34) 100%)}
 @container app (max-width:600px){.lshade{background:radial-gradient(ellipse 48% 105% at 50% 0,transparent 60%,rgba(0,0,0,.34) 100%)}}
-#landing.flip .lamp .bulb,#landing.flip .lcone{animation:tubeflick .9s steps(1) 1}
 #landing.thru .ldim{opacity:0!important;animation:none!important}
 .ldim{position:absolute;left:0;right:0;top:-14px;bottom:0;z-index:5;pointer-events:none;background:rgba(0,0,0,.66);opacity:0}
 #landing.lboot .ldim{animation:doorOn 1.7s steps(1) .25s backwards}
 #landing.lboot .lamp .bulb,#landing.lboot .lcone{animation:lampOn 1.7s steps(1) .25s backwards}
-#landing.flip .ldim{animation:doorFlick .9s steps(1) 1}
 #landing.ldark .lshade{opacity:1!important;transition:none!important}
 #landing.ldark .ldim{opacity:1!important;animation:none!important}
 #landing.ldark .lamp .bulb,#landing.ldark .lcone{opacity:.06!important;animation:none!important;transition:none!important}
@@ -858,10 +856,10 @@ html.light .menuBtn{border-color:#b9bcc0}
   <div class="frame">
    <div class="roll" aria-hidden="true"></div>
    <div class="lamp" aria-hidden="true"><svg viewBox="0 6 120 44"><rect x="8" y="40" width="104" height="5" rx="2" fill="#16181a"/><path d="M28 44 Q60 6 92 44 Z" fill="#33373b" stroke="#16181a" stroke-width="3"/><path d="M34 42 Q60 14 86 42" fill="none" stroke="#5a6066" stroke-width="2"/><rect x="24" y="42" width="72" height="6" rx="3" fill="#1d2023"/><ellipse class="bulb" cx="60" cy="50" rx="17" ry="7" fill="#fff"/></svg></div>
-   <div class="lcone" aria-hidden="true"></div><div class="lshade" aria-hidden="true"></div><div class="ldim" aria-hidden="true"></div>
+   <div class="lcone" aria-hidden="true"></div><div class="ldim" aria-hidden="true"></div>
    <div class="clip">
    <div class="peek"></div>
-   <div class="door" id="door">
+   <div class="door" id="door"><div class="lshade" aria-hidden="true"></div>
     <div class="doorTitle nfs" id="doorLogo" data-t="sign">Гаража</div>
     <p data-t="lead">Мотоцикли, скутери, мопеди и ATV на едно место. Отвори ја гаражата и разгледај ги моделите.</p>
     <button class="remote" id="openBtn" aria-label="Отвори ја гаражата">
