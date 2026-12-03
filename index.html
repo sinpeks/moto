@@ -1713,14 +1713,14 @@ addEventListener("orientationchange",()=>setTimeout(layout,250));
 const tx=(m,e)=>L==="en"?e:m;
 const PF={cam:p=>/cammello/i.test(p.name),furio300:p=>/furio/i.test(p.name)&&/300|castor/i.test(p.name),srk600:p=>/srk\s*600/i.test(p.name)};
 const MYG={
- "73510824":{owner:"Александар",ownerEn:"Aleksandar",motors:[
+ "73510824":{gender:"m",owner:"Александар",ownerEn:"Aleksandar",motors:[
   {h:"moped-migliori-cammello-pro-crven",vin:"LXYJCNL0*******4417",bought:"2026-04-12",warrM:24,km:1840,first:500,every:2000,everyM:6,shop:["Синпекс Битола","Sinpeks Bitola"],parts:PF.cam,
    log:[["2026-05-20",520,"Прв сервис: масло, филтер, затегнување ланец","First service: oil, filter, chain tension"],["2026-10-02",1610,"Сервис: масло, свеќичка, подесување кочници","Service: oil, spark plug, brake adjustment"]]}]},
- "26904158":{owner:"Елена",ownerEn:"Elena",motors:[
+ "26904158":{gender:"f",owner:"Елена",ownerEn:"Elena",motors:[
   {h:"motocikl-migiori-furio-300-pro",vin:"LZSPCJL0*******9021",bought:"2025-09-03",warrM:24,km:5260,first:1000,every:3000,everyM:6,shop:["Синпекс Скопје","Sinpeks Skopje"],parts:PF.furio300,
    log:[["2025-10-15",1010,"Прв сервис: масло, филтер за масло, вентили","First service: oil, oil filter, valves"],["2026-03-28",3980,"Сервис: масло, филтер за воздух, ланец","Service: oil, air filter, chain"]]},
   {h:"moped-migliori-cammello-comfort-50",vin:"LXYJCNL0*******2290",bought:"2026-08-30",warrM:24,km:410,first:500,every:2000,everyM:6,shop:["Синпекс Скопје","Sinpeks Skopje"],parts:PF.cam,log:[]}]},
- "88426031":{owner:"Никола",ownerEn:"Nikola",motors:[
+ "88426031":{gender:"m",owner:"Никола",ownerEn:"Nikola",motors:[
   {h:"motocikl-qj-srk-600-naked",vin:"LBBPEK11*******6031",bought:"2026-06-21",warrM:36,km:3120,first:1000,every:6000,everyM:12,shop:["Синпекс Битола","Sinpeks Bitola"],parts:PF.srk600,
    log:[["2026-07-30",1040,"Прв сервис: масло, филтер за масло, проверка на електрика","First service: oil, oil filter, electrics check"]]}]}
 };
@@ -1793,6 +1793,14 @@ setTimeout(()=>{const f=document.querySelector(".sc-me"),gl=document.querySelect
 $("meExit").onclick=()=>{ME=null;build(false);};
 // keypad
 function unlockA(){try{S()}catch(e){}try{if(!WAM&&au.paused){au.muted=true;const p=au.play();if(p&&p.then)p.then(()=>{if(!opened)au.pause();au.muted=false;}).catch(()=>{au.muted=false;});else au.muted=false;}}catch(e){}}
+const MG_API="https://script.google.com/macros/s/AKfycby0XwvBxdQxjZUhYM4c0bs1fbelKLUAcaEqdz-OWwuA6GYoQ55ItVL4YzfvT9gx4Xif/exec";
+function meFetch(c){const ctl=new AbortController();setTimeout(()=>ctl.abort(),15000);return fetch(MG_API+"?code="+c+"&t="+Date.now(),{signal:ctl.signal}).then(r=>r.json());}
+const SHOP_EN={"Синпекс Битола":"Sinpeks Bitola","Синпекс Скопје":"Sinpeks Skopje"};
+function meInterval(p){const cc=num(p.cc)||0;if(p.cat==="electric")return[1000,5000,12];if(p.cat==="atv")return[1000,3000,6];if(p.cat==="moped"||p.cat==="scooter"||cc<=50)return[500,2000,6];if(cc>300)return[1000,6000,12];return[1000,3000,6];}
+function mePartsFn(p){const nm0=p.name.replace(new RegExp("^"+p.brand+"\\s+","i"),"");const w=(nm0.match(/[A-Za-z]{3,}/)||[])[0],n=(nm0.match(/\b\d{2,4}\b/)||[])[0];if(!w)return()=>false;const kw=new RegExp(w,"i");
+ const withN=all.filter(q=>q.cat==="parts"&&kw.test(q.name)&&n&&q.name.includes(n));return withN.length?(q=>kw.test(q.name)&&q.name.includes(n)):(q=>kw.test(q.name));}
+function meFromApi(r){return{gender:r.gender||"",owner:r.owner||r.ownerEn,ownerEn:r.ownerEn||r.owner,motors:(r.motors||[]).map(m=>{const p=all.find(q=>q.handle===m.h);if(!p)return null;const iv=meInterval(p);
+ return{h:m.h,vin:m.vin,bought:m.bought,warrM:m.warrM||24,km:m.km||0,first:iv[0],every:iv[1],everyM:iv[2],shop:[m.shop||"",SHOP_EN[m.shop]||m.shop||""],parts:mePartsFn(p),log:(m.log||[]).map(l=>[l[0],l[1],l[2],l[3]||l[2]])};}).filter(Boolean)};}
 function remCode(){try{return localStorage.getItem("sm-mycode")||""}catch(e){return ""}}
 (function(){const kp=$("kp"),keys=$("kpKeys"),L1=$("kpL1"),L2=$("kpL2"),lcd=$("kpLcd"),led=$("kpLed");let code="",busy=false;
  keys.innerHTML=["1","2","3","4","5","6","7","8","9","✱","0","#"].map(k=>'<button type="button" data-k="'+k+'" class="'+(k==="✱"?"kc":k==="#"?"ke":"")+'" aria-label="'+(k==="✱"?"Избриши":k==="#"?"Потврди":k)+'">'+(k==="#"?"OK":k==="✱"?"C":k)+'</button>').join("");
@@ -1803,9 +1811,17 @@ function remCode(){try{return localStorage.getItem("sm-mycode")||""}catch(e){ret
   if(k==="✱"){code="";tone(330,.08);lcd.classList.remove("err");L1.textContent=tx("ВНЕСИ КОД","ENTER CODE");draw();return;}
   if(k==="#"){check();return;}
   if(code.length<8){code+=k;tone(1250,.06);draw();if(code.length===8)setTimeout(check,250);}}
- function check(){if(busy)return;const R=MYG[code];if(R&&R.motors.some(m=>all.some(p=>p.handle===m.h))){R.code=code;try{if($("kpRem").checked)localStorage.setItem("sm-mycode",code);}catch(e){}$("myKey").classList.toggle("rem",remCode()===code);busy=true;led.classList.add("ok");lcd.classList.add("ok");L1.textContent=tx("ПРИСТАП ОДОБРЕН","ACCESS GRANTED");[784,988,1175,1568].forEach((f,i)=>tone(f,.12,i*.09));
-   setTimeout(()=>{close();enterMe(R);},1100);}
-  else{lcd.classList.remove("err");void lcd.offsetWidth;lcd.classList.add("err");L1.textContent=tx("ПОГРЕШЕН КОД","WRONG CODE");tone(140,.35);tone(120,.35,.05);code="";setTimeout(draw,300);}}
+ function grant(R,c){R.code=c;try{if($("kpRem").checked)localStorage.setItem("sm-mycode",c);}catch(e){}$("myKey").classList.toggle("rem",remCode()===c);busy=true;led.classList.add("ok");lcd.classList.add("ok");L1.textContent=tx("ПРИСТАП ОДОБРЕН","ACCESS GRANTED");[784,988,1175,1568].forEach((f,i)=>tone(f,.12,i*.09));setTimeout(()=>{close();enterMe(R);},1100);}
+ function deny(t){busy=false;lcd.classList.remove("err","ok");void lcd.offsetWidth;lcd.classList.add("err");L1.textContent=t;tone(140,.35);tone(120,.35,.05);code="";setTimeout(draw,300);}
+ function luhn(c){let s=0,a=false;for(let i=c.length-1;i>=0;i--){let d=+c[i];if(a){d*=2;if(d>9)d-=9}s+=d;a=!a}return s%10===0}
+ function check(){if(busy)return;const c=code;const R=MYG[c];
+  if(R&&R.motors.some(m=>all.some(p=>p.handle===m.h))){grant(R,c);return;}
+  if(c.length!==8||!luhn(c)){deny(tx("ПОГРЕШЕН КОД","WRONG CODE"));return;}
+  busy=true;L1.textContent=tx("ПРОВЕРУВАМ...","CHECKING...");lcd.classList.remove("err");
+  meFetch(c).then(r=>{if(r&&r.ok){const R2=meFromApi(r);if(R2.motors.length){grant(R2,c);return;}deny(tx("НЕМА МОТОР","NO BIKE"));}
+   else if(r&&r.status==="free")deny(tx("НЕАКТИВНА КАРТИЧКА","CARD NOT ACTIVE"));
+   else if(r&&r.err==="busy")deny(tx("ПРОБАЈ ПОДОЦНА","TRY LATER"));
+   else deny(tx("ПОГРЕШЕН КОД","WRONG CODE"));}).catch(()=>deny(tx("НЕМА ВРСКА","NO CONNECTION")));}
  function open(pre){reset();kp.hidden=false;if(pre){code=(""+pre).replace(/\D/g,"").slice(0,8);draw();if(code.length===8)setTimeout(check,500);}}
  function close(){kp.hidden=true;}
  window.kpOpen=open;
@@ -1816,7 +1832,7 @@ function remCode(){try{return localStorage.getItem("sm-mycode")||""}catch(e){ret
  $("myKey").classList.toggle("rem",!!remCode());
  try{const q=new URLSearchParams(location.search).get("kod");if(q)setTimeout(()=>open(q),900);}catch(e){}
 })();
-function enterMe(R){ME=R;meTab=0;setTimeout(avApply,0);const G=$("garage");
+function enterMe(R){ME=R;meTab=0;setTimeout(avApply,0);if(R.gender==="f"||R.gender==="m"){const want=R.gender==="f",pk=document.documentElement.classList.contains("pink");if(want!==pk){document.documentElement.classList.toggle("pink",want);try{localStorage.setItem("sinpeks-moto-neon",want?"pink":"green")}catch(e){}themeUI();}}const G=$("garage");
  if(opened){build(false);return;}
  G.classList.add("notr");build(false);setTimeout(()=>G.classList.remove("notr"),60);openGarage();}
 
