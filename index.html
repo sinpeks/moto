@@ -438,7 +438,21 @@ html:not(.light) .smoke i{background:radial-gradient(circle,rgba(200,200,195,.7)
 .mpart:hover b{color:var(--neonc)}.mpart span{white-space:nowrap;color:var(--neonc);font-weight:700}
 .mcall{display:block;margin:10px 0 4px;text-align:center;padding:9px;border-radius:9px;background:var(--neonc);color:#0b0d0e;font-weight:800;text-decoration:none;text-transform:uppercase;font-family:"Saira Condensed",sans-serif;font-size:16px}
 .mtel{display:block;text-align:center;font-size:12px;color:var(--neonc);opacity:.85;margin:2px 0 4px;text-decoration:none;font-family:inherit}
-.mbook{margin:10px 0 4px;padding:9px 11px;border-radius:9px;border:1px dashed #ffb02e;background:rgba(255,176,46,.1)}.mbook.ok{border:1px solid var(--neonc);background:color-mix(in srgb,var(--neonc) 12%,transparent)}.mbook.no{border:1px solid #ff6b6b;background:rgba(255,107,107,.1)}.mhist{margin:12px 0 2px;font-size:11px;text-transform:uppercase;letter-spacing:.08em;opacity:.7;border-top:1px solid rgba(255,255,255,.1);padding-top:8px}.mmore{display:block;width:100%;margin:6px 0 2px;padding:6px;border-radius:8px;border:1px dashed color-mix(in srgb,var(--neonc) 55%,#333);background:none;color:var(--neonc);font:700 12px inherit;font-family:inherit;cursor:pointer}.mbook b{display:block;font-size:14px}.mbook small{display:block;opacity:.8;margin-top:2px}
+.mbook{margin:10px 0 4px;padding:9px 11px;border-radius:9px;border:1px dashed #ffb02e;background:rgba(255,176,46,.1)}.mbook.ok{border:1px solid var(--neonc);background:color-mix(in srgb,var(--neonc) 12%,transparent)}.mbook.no{border:1px solid #ff6b6b;background:rgba(255,107,107,.1)}
+.mstars{color:#ffd23f;letter-spacing:1px}.mstars i{font-style:normal;color:rgba(255,255,255,.2)}.mstars.big{font-size:34px;text-align:center;margin:6px 0}
+.mrate{margin-top:4px;font-size:12px;opacity:.9}.mstar{background:none;border:0;color:rgba(255,255,255,.3);font-size:19px;cursor:pointer;padding:0 1px;line-height:1}.mrate:hover .mstar{color:#ffd23f}.mrate .mstar:hover~.mstar{color:rgba(255,255,255,.3)}
+.mlink{background:none;border:0;color:var(--neonc);cursor:pointer;font:700 12px inherit;font-family:inherit;padding:0 4px}
+.mreg .mregin{display:flex;gap:4px;align-items:center}.mreg input{background:#0b0e0b;border:1px solid color-mix(in srgb,var(--neonc) 45%,#333);color:#fff;border-radius:6px;padding:3px 6px;font:12px inherit;font-family:inherit;color-scheme:dark}
+.mwarn.mblue{border-color:#4fc3ff;background:rgba(79,195,255,.12);color:#bfe9ff;animation:none}
+.newtag{display:inline-block;font:900 12px/1 Arial,sans-serif;letter-spacing:.12em;color:#0b0d0e;background:#ffd23f;padding:4px 8px 3px;border-radius:5px;transform:skew(-10deg);box-shadow:0 0 12px rgba(255,210,63,.8);margin-bottom:4px;animation:nbp 1.6s ease-in-out infinite}.newtag[hidden]{display:none}
+.cat{position:relative}.cnew{position:absolute;top:-4px;right:-2px;font:900 8px/1 Arial,sans-serif;letter-spacing:.05em;color:#0b0d0e;background:#ffd23f;padding:2px 3px;border-radius:3px;box-shadow:0 0 6px rgba(255,210,63,.9);font-style:normal}
+.ntfb{display:block;margin:6px 0 0;padding:5px 10px;border-radius:7px;border:1px solid #ffd23f;background:rgba(255,210,63,.1);color:#ffe08a;font:700 12px inherit;font-family:inherit;cursor:pointer}.ntfb[hidden]{display:none}
+.gmod{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.7);backdrop-filter:blur(3px)}.gmod.on{display:flex}
+.gmodb{position:relative;width:min(380px,92vw);background:#0f140f;border:2px solid var(--neonc,#39ff14);border-radius:14px;padding:20px 20px 16px;color:#e4ece2;box-shadow:0 0 30px color-mix(in srgb,var(--neonc,#39ff14) 35%,transparent);font-family:inherit}
+.gmodb h3{margin:0 0 8px;color:var(--neonc,#39ff14);font:900 italic 20px "Saira Condensed",sans-serif;text-transform:uppercase}.gmodb p{margin:0 0 10px;font-size:14px;line-height:1.45}
+.gmodb input,.gmodb textarea{width:100%;box-sizing:border-box;background:#0b0e0b;border:1px solid color-mix(in srgb,var(--neonc,#39ff14) 45%,#333);color:#fff;border-radius:8px;padding:9px 10px;font:15px inherit;font-family:inherit;margin-bottom:8px}
+.gmodb .kpx{top:-14px;right:-14px}.ntfok{padding:10px;border-radius:8px;background:rgba(57,255,20,.12);border:1px solid var(--neonc,#39ff14);font-size:14px}
+.gtoast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,30px);opacity:0;transition:.3s;z-index:9999;background:#0f140f;border:1px solid var(--neonc,#39ff14);color:#fff;padding:10px 16px;border-radius:10px;font-weight:700}.gtoast.on{opacity:1;transform:translate(-50%,0)}.mhist{margin:12px 0 2px;font-size:11px;text-transform:uppercase;letter-spacing:.08em;opacity:.7;border-top:1px solid rgba(255,255,255,.1);padding-top:8px}.mmore{display:block;width:100%;margin:6px 0 2px;padding:6px;border-radius:8px;border:1px dashed color-mix(in srgb,var(--neonc) 55%,#333);background:none;color:var(--neonc);font:700 12px inherit;font-family:inherit;cursor:pointer}.mbook b{display:block;font-size:14px}.mbook small{display:block;opacity:.8;margin-top:2px}
 .mbform{display:grid;grid-template-columns:1fr 1fr;gap:6px 8px;margin:10px 0 4px}.mbform .w{grid-column:1/-1}.mbform label{display:flex;flex-direction:column;gap:3px;font-size:11px;opacity:.85;text-transform:uppercase;letter-spacing:.04em}
 .mbform input,.mbform select,.mbform textarea{background:#0b0e0b;border:1px solid color-mix(in srgb,var(--neonc) 45%,#333);color:#fff;border-radius:7px;padding:6px 8px;font:14px inherit;font-family:inherit;text-transform:none;letter-spacing:0;color-scheme:dark}
 .mbbtn{display:flex;align-items:center;gap:8px}
@@ -1198,13 +1212,13 @@ html.light .menuBtn{border-color:#b9bcc0}
     <button class="arr" id="cNext" aria-label="Следна категорија"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 5l7 7-7 7"/></svg></button>
    </div>
   </div>
-  <div class="model intro"><div class="meName" id="meName" aria-hidden="true"></div><div class="br" id="mBrand"></div><h1 class="nfs" id="mName"></h1><div class="cnt" id="mCnt"></div></div>
+  <div class="model intro"><div class="meName" id="meName" aria-hidden="true"></div><div class="br" id="mBrand"></div><span class="newtag" id="mNew" hidden>NEW</span><h1 class="nfs" id="mName"></h1><div class="cnt" id="mCnt"></div></div>
   <div class="stats intro" id="stats"></div>
   <section class="mePanel" id="mePanel" aria-label="Моја гаража"><header><span class="mpx" id="mpTitle">МОЈА ГАРАЖА</span><b id="mpOwner"></b><button class="mav" id="mpAv" type="button">📷 <span id="mpAvT">Графит</span></button></header><div class="mtabs" role="tablist"><button class="on" data-m="0" type="button">Мотор</button><button data-m="1" type="button">Сервис</button><button data-m="2" type="button">Делови</button></div><div class="mbody" id="mpBody"></div><div class="mdemo"><span id="mpDemo">ДЕМО · измислени податоци</span><button class="mforget" id="mpForget" type="button" hidden>Заборави ме</button></div></section>
   <div class="side l"><button class="arr" id="prev" aria-label="Претходна сцена"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 5l-7 7 7 7"/></svg></button></div>
   <div class="side r"><button class="arr" id="next" aria-label="Следна сцена"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 5l7 7-7 7"/></svg></button></div>
   <div class="bottom">
-   <div class="price intro"><div class="stock" id="stock" role="status"><i class="led"></i><span id="stockT"></span></div><s id="pOld"></s><span class="off" id="pOff"></span><div class="now nfs" id="pNow"></div></div>
+   <div class="price intro"><div class="stock" id="stock" role="status"><i class="led"></i><span id="stockT"></span></div><button class="ntfb" id="ntfBtn" type="button" hidden>🔔 Извести ме</button><s id="pOld"></s><span class="off" id="pOff"></span><div class="now nfs" id="pNow"></div></div>
    <div class="more" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M6 9l6 6 6-6"/></svg><span data-t="more">Детали</span></div>
    <div class="meters intro" id="meters" aria-label="Показатели"></div>
    <div class="acts intro">
@@ -1285,17 +1299,18 @@ function power(s){s=String(s||"").replace(/,/g,".");let kw=0,ks=0;const a=s.matc
 function norm(p){const emb=p.i.length&&/^(data:|img\d*\/)/.test(p.i[0]);const imgs=p.i.map(u=>/^img\d*\//.test(u)?u:/^(https?|data):/.test(u)?(/^data:/.test(u)?u:u.split("?")[0]):CDN+u);
  const cc=(p.n.match(/(\d{2,4})\s?cc/i)||p.n.match(/\b(50|72|110|124|125|180|200|250|300|350|400|550|600|700|800|900|1000)\b/)||[])[1];
  if(p.ne)NEMAP[p.n]=p.ne;const S=p.s||[],pw=power(S[0]),vmax=num(S[1]),ccS=num(S[2]);
- return{w:p.w||0,name:p.n,url:SHOP+"/products/"+p.h,brand:p.b,cat:p.c,pw,vmax,sku:p.sku||"",group:p.g||"",groupEn:p.ge||p.g||"",kind:p.c==="helmet"?helmKind(p.n):"",price:+p.p,old:+p.o||0,stock:p.a===undefined?1:+p.a,emb,handle:p.h,imgs:emb?imgs:cleanImgs(imgs),cc:(p.c==="helmet"||p.c==="parts")?"–":ccS?(Math.round(ccS)+" cc"):cc?cc+" cc":(p.c==="electric"?"⚡":"–")};}
+ return{d:p.d||"",w:p.w||0,name:p.n,url:SHOP+"/products/"+p.h,brand:p.b,cat:p.c,pw,vmax,sku:p.sku||"",group:p.g||"",groupEn:p.ge||p.g||"",kind:p.c==="helmet"?helmKind(p.n):"",price:+p.p,old:+p.o||0,stock:p.a===undefined?1:+p.a,emb,handle:p.h,imgs:emb?imgs:cleanImgs(imgs),cc:(p.c==="helmet"||p.c==="parts")?"–":ccS?(Math.round(ccS)+" cc"):cc?cc+" cc":(p.c==="electric"?"⚡":"–")};}
 
 // live refresh from the shop (works when hosted on sinpeksmoto.mk; otherwise snapshot stays)
 async function refresh(){
- const base=location.hostname.includes("sinpeksmoto")?"":SHOP;
- try{const rs=await Promise.all(["motori","atv-terenski-vozila","kacigi","rezervni-delovi"].map(c=>fetch(base+"/collections/"+c+"/products.json?limit=250").then(r=>{if(!r.ok)throw 0;return r.json()})));
-  const seen=new Set(),out=[];
-  rs.forEach(r=>r.products.forEach(p=>{if(seen.has(p.handle)||!p.images.length)return;seen.add(p.handle);
-   const v=p.variants[0]||{},t=(p.product_type||"")+" "+p.title;
-   const c=/Резервен дел/i.test(p.product_type||"")?"parts":/Кацига/i.test(t)?"helmet":/електр/i.test(t)?"electric":/ATV/i.test(t)?"atv":/Скутер|Cкутер/i.test(t)?(/Мопед/.test(p.product_type)?"moped":"scooter"):/Мопед/i.test(t)?"moped":"moto";
-   out.push({n:p.title.replace(/^(Мотоцикл|Скутер|Cкутер|Мопед|Кацига)\s+/,"").replace("Мigliori","Migliori"),h:p.handle,b:p.vendor,c,p:v.price,o:v.compare_at_price,a:p.variants.some(x=>x.available)?1:0,sku:v.sku||"",i:p.images.map(x=>x.src)});}));
+ const onShop=location.hostname.includes("sinpeksmoto");
+ const mk=p=>{const t=(p.pt||"")+" "+p.t;const c=/Резервен дел/i.test(p.pt||"")?"parts":/Кацига/i.test(t)?"helmet":/електр/i.test(t)?"electric":/ATV/i.test(t)?"atv":/Скутер|Cкутер/i.test(t)?(/Мопед/.test(p.pt)?"moped":"scooter"):/Мопед/i.test(t)?"moped":"moto";
+  return{n:p.t.replace(/^(Мотоцикл|Скутер|Cкутер|Мопед|Кацига)\s+/,"").replace("Мigliori","Migliori"),h:p.h,b:p.b,c,p:p.p,o:p.o,a:p.a,sku:p.sku||"",i:p.i,d:p.d||""};};
+ try{let raw=[];
+  if(onShop){const rs=await Promise.all(["motori","atv-terenski-vozila","kacigi","rezervni-delovi"].map(c=>fetch("/collections/"+c+"/products.json?limit=250").then(r=>{if(!r.ok)throw 0;return r.json()})));const seen=new Set();
+   rs.forEach(r=>r.products.forEach(p=>{if(seen.has(p.handle)||!p.images.length)return;seen.add(p.handle);const v=p.variants[0]||{};raw.push({t:p.title,pt:p.product_type||"",h:p.handle,b:p.vendor,p:v.price,o:v.compare_at_price,a:p.variants.some(x=>x.available)?1:0,sku:v.sku||"",i:p.images.map(x=>x.src),d:String(p.published_at||p.created_at||"").slice(0,10)});}));}
+  else{const j=await fetch(MG_API+"?action=shop").then(r=>r.json());if(!j||!j.ok)return;raw=j.items||[];}
+  const out=raw.map(mk);
   if(out.length>5){const byH={};all.forEach(p=>byH[p.handle]=p);all=out.map(o=>{const n=norm(o),old=byH[o.h];if(old){if(old.emb){n.imgs=old.imgs;n.emb=true;}if(!n.pw)n.pw=old.pw;if(!n.vmax)n.vmax=old.vmax;if(!n.group){n.group=old.group;n.groupEn=old.groupEn;}if(!n.w)n.w=old.w;if(old.cc!=="–")n.cc=old.cc;}return n;});live=true;build(true);}
  }catch(e){}}
 
@@ -1307,11 +1322,14 @@ function build(keep){setTimeout(catArrows,0);if(!keep){["smoke","spark"].forEach
  else if(sort===3)list.sort((a,b)=>(b.old?1-b.price/b.old:0)-(a.old?1-a.price/a.old:0));
  else if(sort===4)list.sort((a,b)=>a.brand.localeCompare(b.brand)||a.price-b.price);
  else if(sort===5)list.sort((a,b)=>CATS.indexOf(a.cat)-CATS.indexOf(b.cat)||a.price-b.price);
+ if(!ME&&sort===0)list.sort((a,b)=>(isNew(b)?1:0)-(isNew(a)?1:0)||(isNew(a)&&isNew(b)?(b.d>a.d?1:b.d<a.d?-1:0):0));
  mi=keep?Math.max(0,list.findIndex(p=>p.url===cur)):0;
  $("empty").style.display=list.length?"none":"block";$("stage").style.visibility=list.length?"visible":"hidden";
  renderCats();catTag();setPan();show(0);if(!keep)fxFor(list[mi]);}
+const NEWDAYS=45;function isNew(p){return !!(p&&p.d&&Date.now()-Date.parse(p.d)<NEWDAYS*864e5&&Date.now()>=Date.parse(p.d));}
+function catHasNew(c){return all.some(p=>isNew(p)&&(c==="all"?(p.cat!=="helmet"&&p.cat!=="parts"):p.cat===c));}
 function renderCats(){
- $("cats").innerHTML=CATS.map((c,i)=>'<button class="cat'+(i===ci?" on":"")+'" data-i="'+i+'" aria-label="'+esc(T[L].cat[c])+'" title="'+esc(T[L].cat[c])+'">'+ICON[c]+'<span>'+esc(T[L].cat[c])+'</span></button>').join("");
+ $("cats").innerHTML=CATS.map((c,i)=>'<button class="cat'+(i===ci?" on":"")+'" data-i="'+i+'" aria-label="'+esc(T[L].cat[c])+'" title="'+esc(T[L].cat[c])+'">'+ICON[c]+'<span>'+esc(T[L].cat[c])+'</span>'+(catHasNew(c)?'<i class="cnew">NEW</i>':'')+'</button>').join("");
  $("catname").textContent=T[L].cat[CATS[ci]];$("mcat").textContent=T[L].cat[CATS[ci]];
  const cl=$("cats"),sel=cl.children[ci];if(sel&&cl.scrollWidth>cl.clientWidth)cl.scrollLeft=sel.offsetLeft-(cl.clientWidth-sel.offsetWidth)/2;}
 function texts(){
@@ -1334,7 +1352,7 @@ function info(){const p=list[mi],d=p.old>p.price?Math.round((1-p.price/p.old)*10
  $("mName").textContent=nm(p.name).replace(new RegExp("^"+p.brand+"\\s+","i"),"");$("mName").classList.toggle("long",$("mName").textContent.length>17||Math.max(...$("mName").textContent.split(" ").map(w=>w.length))>9);if(typeof layout==="function")requestAnimationFrame(layout);
  $("mCnt").textContent=String(mi+1).padStart(2,"0")+" / "+String(list.length).padStart(2,"0");
  $("pNow").textContent=fmt(p.price);$("pOld").textContent=d?fmt(p.old):"";$("pOff").textContent=d?"−"+d+"%":"";$("pOff").style.display=d?"":"none";
- $("stock").className="stock "+(p.stock?"in":"out");$("stockT").textContent=p.stock?T[L].instock:T[L].outstock;
+ $("stock").className="stock "+(p.stock?"in":"out");$("stockT").textContent=p.stock?T[L].instock:T[L].outstock;$("mNew").hidden=!isNew(p);$("ntfBtn").hidden=!!p.stock||!!ME;$("ntfBtn").textContent=tx("🔔 Извести ме кога ќе стигне","🔔 Notify me when back");
  $("go").href=p.url;$("dot").style.left=(list.length>1?mi/(list.length-1)*100:50)+"%";
  $("stats").innerHTML=[[T[L].brand,p.brand],[T[L].type,T[L].cat[p.cat]],[T[L].cc,p.cc],[T[L].disc,d?d+"%":"–"],[T[L].save,d?fmt(p.old-p.price):"–"]]
   .map(r=>'<div><span>'+esc(r[0])+'</span><b>'+esc(r[1])+'</b></div>').join("");
@@ -1751,7 +1769,14 @@ const MYG={
   {h:"motocikl-qj-srk-600-naked",vin:"LBBPEK11*******6031",bought:"2026-06-21",warrM:36,km:3120,first:1000,every:6000,everyM:12,shop:["Синпекс Битола","Sinpeks Bitola"],parts:PF.srk600,
    log:[["2026-07-30",1040,"Прв сервис: масло, филтер за масло, проверка на електрика","First service: oil, oil filter, electrics check","Прв сервис","Масло 10W50 3 л; филтер за масло","Следно: замена на свеќички"]]}]}
 };
-let meBk=false,meAllS=false;
+let meBk=false,meAllS=false,regEd=false;
+function stars(n){return '<span class="mstars">'+"★★★★★".slice(0,n)+'<i>'+"★★★★★".slice(n)+'</i></span>'}
+function rateHtml(e){if(!e[7])return "";if(e[8])return '<small class="mx mrated">'+tx("Твоја оцена: ","Your rating: ")+stars(e[8])+'</small>';
+ if((Date.now()-new Date(e[0]+"T12:00"))/864e5>45)return "";return '<div class="mrate">'+tx("Оцени го сервисот: ","Rate this service: ")+[1,2,3,4,5].map(n=>'<button type="button" class="mstar" data-rid="'+esc(e[7])+'" data-s="'+n+'">★</button>').join("")+'</div>';}
+function regHtml(R){const t=new Date();const d=R.reg?Math.ceil((new Date(R.reg+"T12:00")-t)/864e5):null;
+ if(R.reg&&!regEd)return '<div class="mrow"><span>'+tx("Регистрација до","Registration until")+'</span><b>'+meDate(R.reg)+' <button type="button" class="mlink" id="regEdit">✎</button></b></div>'+(d!==null&&d<=30?'<div class="mwarn mblue">'+(d<0?tx("📋 Регистрацијата е истечена!","📋 Registration has expired!"):tx("📋 Регистрацијата истекува за "+d+(d===1?" ден":" дена")+". Закажи технички преглед/сервис навреме.","📋 Registration expires in "+d+(d===1?" day":" days")+". Book a check-up in time."))+'</div>':'');
+ return '<div class="mrow mreg"><span>'+tx("Регистрација до","Registration until")+'</span><span class="mregin"><input type="date" id="regDate" value="'+(R.reg||"")+'"><button type="button" class="mlink" id="regSave">'+tx("Зачувај","Save")+'</button></span></div><div class="mnote" id="regMsg">'+tx("Внеси го датумот од сообраќајната – ќе добиеш потсетник во гаражата и на е-пошта.","Enter the date from your registration – you get a reminder here and by e-mail.")+'</div>';}
+function gToast(html,ms){let t=$("gToast");if(!t){t=document.createElement("div");t.id="gToast";t.className="gtoast";document.body.appendChild(t);}t.innerHTML=html;t.classList.add("on");clearTimeout(gToast.t);if(ms)gToast.t=setTimeout(()=>t.classList.remove("on"),ms);}
 function bkKey(){return "sm-bks-"+(ME&&ME.code)}
 function bkSeen(){try{return JSON.parse(localStorage.getItem(bkKey())||"[]")}catch(e){return[]}}
 function bkUnseen(){const s=bkSeen();return (ME&&ME.bk||[]).filter(b=>(b.st==="потврден"||b.st==="откажан")&&s.indexOf(b.id+":"+b.st)<0)}
@@ -1791,10 +1816,34 @@ document.addEventListener("click",async e=>{const id=e.target.closest("button")&
   if(MYG[ME.code]){ME.bk=(ME.bk||[]).concat([{id:"demo",h:R.h,date:dt,slot:body.slot,st:"ново",note:""}]);meBk=false;meRender();return}
   const b=$("bkSend");b.disabled=true;m.textContent=tx("Се испраќа…","Sending…");
   try{const j=await mePost(body);if(!j.ok)throw new Error(j.err||"");ME.bk=j.bk;meCacheSet(ME.code,r=>r.bk=j.bk);meBk=false;meRender();}catch(x){b.disabled=false;m.textContent=(x.message||tx("Нема врска – пробај пак или јави се на 047 208 518.","No connection – try again or call 047 208 518."));}}
+ else if(id==="regEdit"){regEd=true;meRender();}
+ else if(id==="regSave"){const P=list[mi]||list[0],R=ME.motors.find(m=>m.h===(P&&P.handle))||ME.motors[0],v=$("regDate").value,m=$("regMsg");
+  if(MYG[ME.code]){R.reg=v;regEd=false;meRender();return}m.textContent=tx("Се зачувува…","Saving…");
+  try{const j=await mePost({action:"preg",code:ME.code,h:R.h,date:v});if(!j.ok)throw new Error(j.err||"");R.reg=j.reg;regEd=false;meCacheSet(ME.code,r=>{(r.motors||[]).forEach(x=>{if(x.h===R.h)x.reg=j.reg})});meRender();}catch(x){m.textContent=x.message||tx("Нема врска – пробај пак.","No connection – try again.");}}
  else if(id==="mpWallet"){const m=$("mpWalletM");trk("wallet","");if(!ME.wal||MYG[ME.code]){m.textContent=tx("Наскоро: твојата Sinpeks картичка во Google Wallet на телефонот – кодот, моторот и следниот сервис секогаш при рака, со потсетник.","Coming soon: your Sinpeks card in Google Wallet on your phone – code, bike and next service always at hand, with reminders.");return}
   const w=window.open("about:blank","_blank");m.textContent=tx("Се подготвува картичката…","Preparing your card…");
   try{const j=await mePost({action:"wallet",code:ME.code});if(!j.ok)throw new Error(j.err||"");if(w)w.location=j.url;else location.href=j.url;m.textContent="";}catch(x){if(w)w.close();m.textContent=x.message||tx("Нема врска – пробај пак.","No connection – try again.");}}
 });
+document.addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;
+ if(b.id==="ntfBtn"){const p=list[mi];let em="";try{em=localStorage.getItem("sm-ntf-em")||""}catch(x){}
+  gModal('<h3>🔔 '+tx("Извести ме","Notify me")+'</h3><p>'+esc(nm(p.name))+tx(" моментално го нема на залиха. Остави е-пошта и ќе ти пишеме веднаш штом стигне."," is out of stock right now. Leave your e-mail and we will write as soon as it arrives.")+'</p><div id="ntfBox"><input type="email" id="ntfEm" placeholder="ime@primer.mk" value="'+esc(em)+'"><button type="button" class="mcall" id="ntfSend" style="border:0;cursor:pointer;width:100%">'+tx("Извести ме","Notify me")+'</button><div class="mnote" id="ntfMsg">'+tx("Само едно известување – без реклами.","Just one notification – no ads.")+'</div></div>');}
+ else if(b.classList.contains("mstar")&&ME){const id=b.dataset.rid,sv=+b.dataset.s;const lg=ME.motors.flatMap(m=>m.log).find(x=>x[7]===id);if(!lg)return;
+  if(MYG[ME.code]){lg[8]=sv;meRender();return}b.parentNode.style.opacity=.5;
+  try{const j=await mePost({action:"rate",code:ME.code,id,s:sv});if(!j.ok)throw 0;lg[8]=sv;meCacheSet(ME.code,r=>{(r.motors||[]).forEach(m=>(m.log||[]).forEach(l=>{if(l[8]===id)l[9]=sv}))});meRender();gToast("⭐ "+tx("Благодариме за оценката!","Thanks for rating!"),2500);}catch(x){b.parentNode.style.opacity=1;}}
+ else if(b.id==="ntfSend"){const m=$("ntfMsg"),em=$("ntfEm").value.trim(),p=list[mi];if(!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(em)){m.textContent=tx("Внеси точна е-пошта.","Enter a valid e-mail.");return}
+  m.textContent=tx("Се испраќа…","Sending…");trk("notify",nm(p.name));try{const j=await mePost({action:"notify",h:p.handle,name:nm(p.name),email:em});if(!j.ok)throw new Error(j.err||"");$("ntfBox").innerHTML='<div class="ntfok">✓ '+tx("Готово! Ќе ти пишеме на ","Done! We will e-mail ")+esc(em)+tx(" штом "," as soon as ")+esc(nm(p.name))+tx(" стигне на залиха."," is back in stock.")+'</div>';try{localStorage.setItem("sm-ntf-em",em)}catch(x){}}catch(x){m.textContent=x.message||tx("Нема врска – пробај пак.","No connection – try again.");}}
+ else if(b.id==="gModX")gModalClose();
+ else if(b.id==="rateCm"){const t=$("rateTx").value.trim();if(!t){gModalClose();return}const q=new URLSearchParams(location.search);try{await mePost({action:"rate",code:q.get("kod"),id:q.get("ocena"),s:+q.get("s"),c:t});}catch(x){}$("gModB").innerHTML='<h3>'+tx("Благодариме! 🙏","Thank you! 🙏")+'</h3>';setTimeout(gModalClose,1600);}
+});
+function gModal(h){let m=$("gMod");if(!m){m=document.createElement("div");m.id="gMod";m.className="gmod";m.innerHTML='<div class="gmodb"><button type="button" class="kpx" id="gModX" aria-label="Затвори">✕</button><div id="gModB"></div></div>';document.body.appendChild(m);m.addEventListener("click",e=>{if(e.target===m)gModalClose()});}$("gModB").innerHTML=h;m.classList.add("on");}
+function gModalClose(){const m=$("gMod");if(m)m.classList.remove("on");}
+// оцена и одјава од линк во е-пошта
+setTimeout(async()=>{const q=new URLSearchParams(location.search);
+ if(q.get("ocena")&&q.get("kod")){const sv=Math.max(1,Math.min(5,+q.get("s")||5));let ok=false;try{const j=await mePost({action:"rate",code:q.get("kod"),id:q.get("ocena"),s:sv});ok=j.ok;try{localStorage.removeItem("sm-mc-"+q.get("kod").replace(/\D/g,""))}catch(x){}}catch(x){}
+  gModal(ok?'<h3>'+tx("Благодариме за оценката!","Thanks for your rating!")+'</h3><div class="mstars big">'+"★★★★★".slice(0,sv)+'<i>'+"★★★★★".slice(sv)+'</i></div><p>'+tx("Сакаш да додадеш коментар? (незадолжително)","Want to add a comment? (optional)")+'</p><textarea id="rateTx" rows="3" maxlength="300"></textarea><button type="button" class="mcall" id="rateCm" style="border:0;cursor:pointer;width:100%">'+tx("Испрати","Send")+'</button>':'<h3>'+tx("Оцената не можеше да се зачува","Rating could not be saved")+'</h3><p>'+tx("Можеби рокот за оцена поминал. Благодариме!","Perhaps the rating period has passed. Thank you!")+'</p>');}
+ if(q.get("odjava")){let ok=false;try{const j=await mePost({action:"unsub",code:q.get("odjava"),t:q.get("t")});ok=j.ok;}catch(x){}
+  gModal(ok?'<h3>'+tx("Одјавен си од билтенот","You have unsubscribed")+'</h3><p>'+tx("Нема повеќе да добиваш понуди по е-пошта. Потсетниците за сервис и гаранција остануваат.","You will no longer receive offers by e-mail. Service and warranty reminders stay on.")+'</p>':'<h3>'+tx("Линкот не е важечки","Invalid link")+'</h3>');}
+},1200);
 // ---------- аналитика ----------
 const AN={q:{},t:0,vt:0,src:/[?&]kiosk=/.test(location.search)?"kiosk":(matchMedia("(pointer:coarse)").matches?(Math.min(screen.width,screen.height)<600?"mobile":"tablet"):"desktop")};
 function trk(ev,it){try{if(location.protocol==="file:"&&!window.AN_TEST)return;const k=ev+"\u0001"+(it||"");AN.q[k]=(AN.q[k]||0)+1;if(!AN.t)AN.t=setTimeout(anFlush,20000);}catch(e){}}
@@ -1813,14 +1862,16 @@ function meRender(){if(!ME)return;const P=list[mi]||list[0];if(!P)return;const R
  $("meExit").textContent="⟵ "+tx("Излез од мојата гаража","Leave my garage");
  const tb=document.querySelectorAll(".mtabs button");[tx("Мотор","Bike"),tx("Сервис","Service"),tx("Делови","Parts")].forEach((t,k)=>{tb[k].textContent=t;tb[k].classList.toggle("on",k===meTab);});
  if(meTab===1)bkSeenSet();const nbN=bkUnseen().length;tb[1].classList.toggle("nb",nbN>0);if(nbN)tb[1].dataset.nb=nbN;
+ const rgD=ME.motors.map(m=>m.reg?Math.ceil((new Date(m.reg+"T12:00")-new Date())/864e5):999).filter(d=>d<=30).length;tb[0].classList.toggle("nb",rgD>0&&meTab!==0);if(rgD)tb[0].dataset.nb="!";
  const today=new Date(),wEnd=addM(R.bought,R.warrM),wDl=Math.ceil((new Date(wEnd)-today)/864e5),wTot=new Date(wEnd)-new Date(R.bought),wUsed=Math.min(1,Math.max(0,(today-new Date(R.bought))/wTot));
  const lg=R.log,lastKm=lg.length?lg[lg.length-1][1]:0,nextKm=lg.length?Math.ceil((lastKm+R.every)/100)*100:R.first,lastD=lg.length?lg[lg.length-1][0]:R.bought,nextD=addM(lastD,lg.length?R.everyM:1);
  const kmPct=Math.min(1,Math.max(0,(R.km-lastKm)/(nextKm-lastKm||1)));let h="";const shop=tx(R.shop[0],R.shop[1]);
  if(meTab===0){h='<div class="mrow"><span>'+tx("Модел","Model")+'</span><b>'+esc(nm(P.name))+'</b></div><div class="mrow"><span>'+tx("Број на рама","Frame no.")+'</span><b>'+R.vin+'</b></div>'+(R.eng?'<div class="mrow"><span>'+tx("Број на мотор","Engine no.")+'</span><b>'+esc(R.eng)+'</b></div>':'')+(R.color||R.year?'<div class="mrow"><span>'+tx("Боја / година","Colour / year")+'</span><b>'+esc([R.color,R.year].filter(Boolean).join(" · "))+'</b></div>':'')+'<div class="mrow"><span>'+tx("Купен","Bought")+'</span><b>'+meDate(R.bought)+' · '+esc(shop)+'</b></div><div class="mrow"><span>'+tx("Километража","Mileage")+'</span><b>'+nf(R.km)+' km</b></div>'
+  +regHtml(R)
   +'<div class="mrow" style="display:block;border:0"><span>'+tx("Гаранција до ","Warranty until ")+meDate(wEnd)+'</span><div class="mbar"><i style="width:'+Math.round((1-wUsed)*100)+'%"></i></div><div class="mnote">'+(wDl<0?tx("Гаранцијата истече","Warranty has expired"):wDl<=30?'':tx("Преостануваат ","Remaining: ")+Math.max(0,Math.round(wDl/30.4))+tx(" месеци"," months"))+'</div>'+(wDl>=0&&wDl<=30?'<div class="mwarn">⚠ '+tx("Гаранцијата истекува за "+wDl+(wDl===1?" ден":" дена")+". Закажи проверка во сервис додека е под гаранција.","Warranty expires in "+wDl+(wDl===1?" day":" days")+". Book a check-up while it is still covered.")+'</div>':'')+'</div>'
   +'<div class="mrow" style="display:block;border:0"><span>'+tx("Следен сервис: ","Next service: ")+nf(nextKm)+' km '+tx("или","or")+' '+meDate(nextD)+'</span><div class="mbar"><i style="width:'+Math.round(kmPct*100)+'%"></i></div><div class="mnote">'+tx("Уште ","")+nf(Math.max(0,nextKm-R.km))+tx(" km"," km to go")+'</div></div>'+('<button class="mwallet'+(ME.wal?'':' soon')+'" type="button" id="mpWallet"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="15" rx="3" fill="#4285f4"/><rect x="2" y="8" width="20" height="4" fill="#34a853"/><rect x="2" y="12" width="20" height="4" fill="#fbbc04"/><rect x="2" y="16" width="20" height="4" rx="2" fill="#ea4335"/></svg>'+tx("Додај во Google Wallet","Add to Google Wallet")+(ME.wal?'':'<em>'+tx("наскоро","soon")+'</em>')+'</button><div class="mnote" id="mpWalletM" style="text-align:center"></div>');}
  else if(meTab===1&&meBk){h=meBkHtml(R);}
- else if(meTab===1){h='<div class="mserv next"><b>'+tx("Следен: ","Next: ")+nf(nextKm)+' km / '+meDate(nextD)+'</b><small>'+tx("Редовен сервис на секои ","Regular service every ")+nf(R.every)+' km '+tx("или ","or ")+R.everyM+tx(" месеци"," months")+'</small></div>'+meBkHtml(R)+(lg.length?'<div class="mhist">'+tx("Сервисна книшка","Service book")+' · '+lg.length+'</div>'+lg.slice().reverse().slice(0,meAllS?999:3).map(e=>'<div class="mserv"><b>'+(e[4]?'<i class="mtype">'+esc(tx(e[4],STYPE_EN[e[4]]||e[4]))+'</i>':'')+meDate(e[0])+' · '+nf(e[1])+' km</b><small>'+esc(tx(e[2],e[3]))+'</small>'+(e[5]?'<small class="mx">'+tx("Делови: ","Parts: ")+esc(e[5])+'</small>':'')+(e[6]?'<small class="mx">'+tx("Препорака: ","Recommended: ")+esc(e[6])+'</small>':'')+'</div>').join("")+(lg.length>3?'<button type="button" class="mmore" id="mpMore">'+(meAllS?tx("▲ Прикажи помалку","▲ Show less"):tx("▼ Прикажи ги сите ","▼ Show all ")+lg.length)+'</button>':''):'<p class="mnote" style="font-size:14px">'+tx("Сè уште нема сервиси.","No services yet.")+'</p>');}
+ else if(meTab===1){h='<div class="mserv next"><b>'+tx("Следен: ","Next: ")+nf(nextKm)+' km / '+meDate(nextD)+'</b><small>'+tx("Редовен сервис на секои ","Regular service every ")+nf(R.every)+' km '+tx("или ","or ")+R.everyM+tx(" месеци"," months")+'</small></div>'+meBkHtml(R)+(lg.length?'<div class="mhist">'+tx("Сервисна книшка","Service book")+' · '+lg.length+'</div>'+lg.slice().reverse().slice(0,meAllS?999:3).map(e=>'<div class="mserv"><b>'+(e[4]?'<i class="mtype">'+esc(tx(e[4],STYPE_EN[e[4]]||e[4]))+'</i>':'')+meDate(e[0])+' · '+nf(e[1])+' km</b><small>'+esc(tx(e[2],e[3]))+'</small>'+(e[5]?'<small class="mx">'+tx("Делови: ","Parts: ")+esc(e[5])+'</small>':'')+(e[6]?'<small class="mx">'+tx("Препорака: ","Recommended: ")+esc(e[6])+'</small>':'')+rateHtml(e)+'</div>').join("")+(lg.length>3?'<button type="button" class="mmore" id="mpMore">'+(meAllS?tx("▲ Прикажи помалку","▲ Show less"):tx("▼ Прикажи ги сите ","▼ Show all ")+lg.length)+'</button>':''):'<p class="mnote" style="font-size:14px">'+tx("Сè уште нема сервиси.","No services yet.")+'</p>');}
  else{const ps=all.filter(p=>p.cat==="parts"&&R.parts(p));h=ps.length?ps.map(p=>'<a class="mpart" href="'+p.url+'" target="_blank" rel="noopener"><b>'+esc(nm(p.name))+'</b><span>'+(p.price?nf(p.price)+tx(' ден.',' MKD'):'')+'</span></a>').join(""):'<p class="mnote" style="font-size:14px">'+tx("Делови за овој модел наскоро ќе бидат во каталогот. Нарачката е можна преку телефон.","Parts for this model are coming to the catalog soon. You can order by phone.")+'</p><a class="mcall" href="tel:+38947208518">'+tx("Нарачај делови","Order parts")+' · 047 208 518</a>';}
  $("mpBody").innerHTML=h;if(meTab===1&&meBk&&$("bkCal")){$("mpBody").scrollTop=0;if(bkSel){$("bkDate").value=bkSel;$("bkSlot").innerHTML=bkSlotOpts(bkSel);$("bkDayL").textContent=bkDayTxt(bkSel);}bkCal();}}
 function avKey(){return "sm-av-"+(ME&&ME.code);}
@@ -1893,7 +1944,7 @@ function mePost(body){return fetch(MG_API,{method:"POST",headers:{"Content-Type"
 function meCacheSet(c,fn){try{const o=JSON.parse(localStorage.getItem("sm-mc-"+c)||"null");if(o&&o.r){fn(o.r);localStorage.setItem("sm-mc-"+c,JSON.stringify(o));}}catch(e){}}
 function meSaveGender(g){if(!ME)return;ME.theme=g;const c=ME.code;if(!c)return;try{localStorage.setItem("sm-th-"+c,g)}catch(e){}if(MYG[c])return;meCacheSet(c,r=>r.theme=g);mePost({action:"ptheme",code:c,theme:g}).catch(()=>{});}
 function meFromApi(r){return{wal:!!r.wal,bk:r.bk||[],av:r.av||null,theme:r.theme||"",gender:r.gender||"",owner:r.owner||r.ownerEn,ownerEn:r.ownerEn||r.owner,motors:(r.motors||[]).map(m=>{const p=all.find(q=>q.handle===m.h);if(!p)return null;const iv=meInterval(p);
- return{h:m.h,vin:m.vin,bought:m.bought,warrM:m.warrM||24,km:m.km||0,first:iv[0],every:iv[1],everyM:iv[2],shop:[m.shop||"",SHOP_EN[m.shop]||m.shop||""],parts:mePartsFn(p),eng:m.eng||"",color:m.color||"",year:m.year||"",log:(m.log||[]).map(l=>[l[0],l[1],l[2],l[3]||l[2],l[5]||"",l[6]||"",l[7]||""])};}).filter(Boolean)};}
+ return{h:m.h,vin:m.vin,bought:m.bought,warrM:m.warrM||24,km:m.km||0,first:iv[0],every:iv[1],everyM:iv[2],shop:[m.shop||"",SHOP_EN[m.shop]||m.shop||""],parts:mePartsFn(p),eng:m.eng||"",color:m.color||"",year:m.year||"",reg:m.reg||"",log:(m.log||[]).map(l=>[l[0],l[1],l[2],l[3]||l[2],l[5]||"",l[6]||"",l[7]||"",l[8]||"",+l[9]||0])};}).filter(Boolean)};}
 function remCode(){try{return localStorage.getItem("sm-mycode")||""}catch(e){return ""}}
 (function(){const kp=$("kp"),keys=$("kpKeys"),L1=$("kpL1"),L2=$("kpL2"),lcd=$("kpLcd"),led=$("kpLed");let code="",busy=false;
  keys.innerHTML=["1","2","3","4","5","6","7","8","9","✱","0","#"].map(k=>'<button type="button" data-k="'+k+'" class="'+(k==="✱"?"kc":k==="#"?"ke":"")+'" aria-label="'+(k==="✱"?"Избриши":k==="#"?"Потврди":k)+'">'+(k==="#"?"OK":k==="✱"?"C":k)+'</button>').join("");
