@@ -159,7 +159,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:6px 8px;b
   <div class="row"><div><label>Пол на картичките (боја + тема на гаражата)</label><select id="cColor"><option value="g">Машки · зелена</option><option value="p">Женски · розова</option></select></div><div><label>Страни</label><select id="cSides"><option value="2">Предна + задна (двострано печатење)</option><option value="1">Само предна</option><option value="b">Само задна</option></select></div></div>
   <div class="btns"><button class="btn pri" id="cGen">Генерирај и запиши во база</button><button class="btn" id="cFree">Прикажи ги слободните</button><button class="btn" id="cPrint" disabled>🖨 Печати / PDF</button></div>
   <div class="row" style="margin-top:12px"><div style="grid-column:1/-1"><label>Или препечати конкретни кодови (одделени со запирка или нов ред)</label><textarea id="cList" placeholder="73510820, 26904152"></textarea></div></div>
-  <div class="btns"><button class="btn" id="cReprint">Прикажи ги овие</button><button class="btn" id="cCsv" disabled>⬇ CSV листа</button><button class="btn" id="cBackPng" type="button">🖼 Задна страна PNG</button></div>
+  <div class="btns"><button class="btn" id="cReprint">Прикажи ги овие</button><button class="btn" id="cCsv" disabled>⬇ CSV листа</button></div>
   <div class="msg" id="cMsg"></div>
   <div id="cCodes"></div>
  </section>
@@ -2638,7 +2638,6 @@ async function cardPng(code,side){const pink=$("cColor").value==="p",N=pink?"#ff
  }
  x.restore();
  c.toBlob(b=>{const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=side==="front"?"moja-garaza-"+fmt(code)+(pink?"-roza":"")+"-predna.png":(code?"moja-garaza-"+fmt(code)+"-zadna":"moja-garaza-zadna")+(pink?"-roza":"")+".png";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);},"image/png");}
-$("cBackPng").onclick=()=>cardPng("","back");
 </script>
 </body>
 </html>
