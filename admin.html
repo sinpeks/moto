@@ -45,6 +45,9 @@ textarea{min-height:74px;resize:vertical}
 .tag{font-family:"AnotherTag",sans-serif;font-size:42px;line-height:1;color:#fff;text-shadow:0 0 2px #fff,0 0 8px var(--n),0 0 18px var(--n)}
 .pill{display:inline-block;padding:2px 10px;border-radius:20px;font-weight:700;font-size:13px;text-transform:uppercase}
 .pill.free{background:#2b3a46;color:#cfe3f3}.pill.act{background:var(--n);color:#08100a}.pill.blk{background:var(--err);color:#fff}
+.pdi{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:6px 16px;margin:6px 0 4px}.pdi .chk{font-size:14px}
+.wu{padding:10px 12px;border:1px dashed var(--line,#2a3a2a);border-radius:10px;font-weight:700}
+.stype{display:inline-block;font-size:11px;font-weight:800;padding:2px 7px;border-radius:6px;background:#1c2a1c;color:#b9f46b;margin-right:6px;text-transform:uppercase;letter-spacing:.04em}
 .chk{display:flex;align-items:flex-start;gap:10px;font-size:15px;color:var(--t);cursor:pointer}
 .chk input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--n)}
 .hide{display:none!important}
@@ -124,12 +127,17 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:6px 8px;b
    <div id="sNew">
     <h3>Купувач</h3>
     <div class="row"><div><label>Име (кирилица)</label><input id="sOwner" placeholder="Елена"></div><div><label>Име на латиница · за графитот во гаражата</label><input id="sOwnerEn" placeholder="Elena"></div><div><label>Пол · почетна тема на гаражата</label><select id="sGender"><option value="m">Машки · зелена</option><option value="f">Женски · розова</option></select></div></div>
+    <div class="row"><div><label>Телефон · за потсетник за сервис</label><input id="sPhone" type="tel" placeholder="07X XXX XXX"></div><div><label>Е-пошта · незадолжително</label><input id="sEmail" type="email" placeholder="ime@primer.mk"></div></div>
     <label class="chk"><input type="checkbox" id="sConsent"><span>Купувачот е информиран и се согласува неговото име, моделот, бројот на рама и сервисите да се чуваат за „Моја гаража“.</span></label>
    </div>
    <h3>Мотор</h3>
    <div class="row"><div style="grid-column:1/-1"><label>Модел (пребарај)</label><input id="sModel" list="models" placeholder="на пр. Furio 300 Pro"><datalist id="models"></datalist></div></div>
-   <div class="row"><div><label>Број на рама (VIN)</label><input id="sVin" style="text-transform:uppercase" placeholder="LZSPCJL0..."></div><div><label>Датум на купување</label><input type="date" id="sDate"></div></div>
-   <div class="row"><div><label>Продавница</label><select id="sShop"></select></div><div><label>Километража</label><input id="sKm" type="number" min="0" value="0"></div><div><label>Гаранција (месеци)</label><input id="sWarr" type="number" min="0" value="24"></div></div>
+   <div class="row"><div><label>Број на рама (VIN)</label><input id="sVin" style="text-transform:uppercase" placeholder="LZSPCJL0..."></div><div><label>Број на мотор</label><input id="sEng" style="text-transform:uppercase" placeholder="на пр. 172MM-..."></div><div><label>Датум на купување</label><input type="date" id="sDate"></div></div>
+   <div class="row"><div><label>Боја</label><input id="sColor" placeholder="на пр. црна"></div><div><label>Година на производство</label><input id="sYear" type="number" min="2000" max="2100" placeholder="2026"></div><div><label>Фактура бр.</label><input id="sInv" placeholder="на пр. 123/2026"></div></div>
+   <div class="row"><div><label>Продавница</label><select id="sShop"></select></div><div><label>Километража</label><input id="sKm" type="number" min="0" value="0"></div><div><label>Гаранција (месеци)</label><input id="sWarr" type="number" min="0" value="24"></div><div><label>Гаранција до</label><div class="wu" id="sWu">—</div></div></div>
+   <h3>PDI · проверка пред предавање</h3>
+   <div class="pdi" id="sPdi"></div>
+   <div class="btns" style="margin-top:4px"><button class="btn" type="button" id="sPdiAll">✓ Штиклирај ги сите</button></div>
    <div class="btns"><button class="btn pri" id="sSave">Активирај / додај мотор</button></div>
    <div class="msg" id="sMsg2"></div>
   </div>
@@ -143,8 +151,9 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:6px 8px;b
   <div class="msg" id="vMsg"></div>
   <div id="vBox" class="hide">
    <div class="card" id="vInfo"></div>
-   <div class="row" style="margin-top:12px"><div><label>Мотор</label><select id="vMotor"></select></div><div><label>Датум</label><input type="date" id="vDate"></div><div><label>Километража</label><input type="number" id="vKm" min="0"></div></div>
+   <div class="row" style="margin-top:12px"><div><label>Мотор</label><select id="vMotor"></select></div><div><label>Датум</label><input type="date" id="vDate"></div><div><label>Километража</label><input type="number" id="vKm" min="0"></div><div><label>Тип на сервис</label><select id="vType"><option>Прв сервис</option><option selected>Редовен сервис</option><option>Гаранциска поправка</option><option>Вонреден сервис</option></select></div></div>
    <div class="row"><div><label>Што е направено (МК)</label><textarea id="vMk" placeholder="Сервис: масло, филтер за масло, ланец"></textarea></div><div><label>Што е направено (EN) · незадолжително</label><textarea id="vEn" placeholder="Service: oil, oil filter, chain"></textarea></div></div>
+   <div class="row"><div><label>Заменети делови (со шифри)</label><input id="vParts" placeholder="на пр. масло 10W40 1,2 л; филтер за масло 012345"></div><div><label>Препорака за следниот сервис</label><input id="vRec" placeholder="на пр. замена на предни плочки"></div></div>
    <div class="btns"><button class="btn pri" id="vSave">Зачувај сервис</button></div>
    <div class="msg" id="vMsg2"></div>
    <div id="vHist"></div>
@@ -2544,31 +2553,38 @@ $("scanX").onclick=stopScan;
 let SALE=null;
 $("sOwner").addEventListener("input",()=>{if(!$("sOwnerEn").dataset.touched)$("sOwnerEn").value=lat($("sOwner").value)});
 $("sOwnerEn").addEventListener("input",()=>$("sOwnerEn").dataset.touched=1);
-function motorList(ms){return ms.length?"<table><tr><th>Модел</th><th>Рама</th><th>Купен</th><th>Км</th></tr>"+ms.map(m=>"<tr><td>"+esc(m.name||m.h)+"</td><td>"+esc(m.vin)+"</td><td>"+esc(m.bought)+"</td><td>"+m.km+"</td></tr>").join("")+"</table>":'<p class="muted">Сè уште нема мотори.</p>'}
+function motorList(ms){return ms.length?"<table><tr><th>Модел</th><th>Рама</th><th>Купен</th><th>Гаранција до</th><th>Км</th></tr>"+ms.map(m=>"<tr><td>"+esc(m.name||m.h)+(m.color||m.year?" <span class='muted'>· "+esc([m.color,m.year].filter(Boolean).join(" "))+"</span>":"")+"</td><td>"+esc(m.vin)+(m.eng?"<br><span class='muted'>"+esc(m.eng)+"</span>":"")+"</td><td>"+esc(m.bought)+"</td><td>"+esc(m.warrUntil||"")+"</td><td>"+m.km+"</td></tr>").join("")+"</table>":'<p class="muted">Сè уште нема мотори.</p>'}
 $("sCheck").onclick=async()=>{clr($("sMsg"));clr($("sMsg2"));$("sOwnerBox").classList.add("hide");try{const c=readCode("sCode");const j=await api("lookup",{code:c},$("sCheck"));SALE=j;
  const act=j.status==="активен";$("sNew").classList.toggle("hide",act);
  $("sExisting").innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><div><span class="muted">Код</span> <b>'+fmt(c)+'</b> <span class="pill '+(act?"act":j.status==="блокиран"?"blk":"free")+'">'+esc(j.status)+'</span></div>'+(act?'<div class="tag">'+esc(j.ownerEn)+'</div>':'')+'</div>'+(act?'<p class="muted">'+esc(j.owner)+' · активиран '+esc(j.activated)+'. Новиот мотор ќе се додаде во истата гаража.</p>'+motorList(j.motors):'<p class="muted">Слободна картичка. Пополни ги податоците за купувачот и моторот.</p>');
  $("sOwnerBox").classList.remove("hide");$("sDate").value=today();$("sVin").value="";$("sModel").value="";$("sKm").value=0;$("sOwner").value="";$("sOwnerEn").value="";$("sGender").value=j.gender==="f"?"f":"m";delete $("sOwnerEn").dataset.touched;$("sConsent").checked=false;
+ ["sPhone","sEmail","sEng","sColor","sYear","sInv"].forEach(k=>$(k).value="");$("sYear").value=new Date().getFullYear();$("sPdi").querySelectorAll("input").forEach(x=>x.checked=false);sWuUpd();
 }catch(e){msg($("sMsg"),e.message,0)}};
-$("sModel").addEventListener("change",()=>{const m=modelBy($("sModel").value);if(m)$("sWarr").value=/^QJ/i.test(m.b)?36:24;});
+const PDI=["Масло, ладилна и сопирачка течност","Притисок во гумите","Сопирачки","Светла, покажувачи, труба","Ланец (затегнатост, подмачкување)","Акумулатор полн","Палење и пробна вожња","Објаснета разработка, прв сервис и гаранција","Предадени: клучеви, упатство, гарантен лист, COC"];
+$("sPdi").innerHTML=PDI.map((t,i)=>'<label class="chk"><input type="checkbox" data-p="'+i+'"><span>'+t+'</span></label>').join("");
+$("sPdiAll").onclick=()=>$("sPdi").querySelectorAll("input").forEach(x=>x.checked=true);
+function sWuUpd(){const d=$("sDate").value,m=+$("sWarr").value||0;if(!d){$("sWu").textContent="—";return}const t=new Date(d);t.setMonth(t.getMonth()+m);$("sWu").textContent=String(t.getDate()).padStart(2,"0")+"."+String(t.getMonth()+1).padStart(2,"0")+"."+t.getFullYear();}
+$("sDate").addEventListener("change",sWuUpd);$("sWarr").addEventListener("input",sWuUpd);
+$("sModel").addEventListener("change",()=>{const m=modelBy($("sModel").value);if(m)$("sWarr").value=/^QJ/i.test(m.b)?36:24;sWuUpd();});
 $("sSave").onclick=async()=>{clr($("sMsg2"));try{const c=readCode("sCode");const m=modelBy($("sModel").value);if(!m)throw new Error("Избери модел од листата.");
  const vin=$("sVin").value.trim().toUpperCase();if(vin.length<6)throw new Error("Внеси број на рама.");
  const act=SALE&&SALE.status==="активен";if(!act){if(!$("sOwnerEn").value.trim())throw new Error("Внеси име на латиница.");if(!$("sConsent").checked)throw new Error("Потребна е согласност од купувачот.");}
- const j=await api("activate",{code:c,owner:$("sOwner").value.trim(),ownerEn:$("sOwnerEn").value.trim(),gender:$("sGender").value,consent:$("sConsent").checked,motor:{h:m.h,name:m.n,vin,bought:$("sDate").value,shop:$("sShop").value,km:+$("sKm").value||0,warrM:+$("sWarr").value||24}},$("sSave"));if(FREEON)loadFree(true);
+ const pd=[...$("sPdi").querySelectorAll("input")];if(pd.some(x=>!x.checked))throw new Error("PDI: штиклирај ги сите проверки пред предавање ("+pd.filter(x=>x.checked).length+"/"+pd.length+").");
+ const j=await api("activate",{code:c,owner:$("sOwner").value.trim(),ownerEn:$("sOwnerEn").value.trim(),gender:$("sGender").value,consent:$("sConsent").checked,phone:$("sPhone").value.trim(),email:$("sEmail").value.trim(),motor:{h:m.h,name:m.n,vin,eng:$("sEng").value.trim().toUpperCase(),color:$("sColor").value.trim(),year:$("sYear").value.trim(),inv:$("sInv").value.trim(),pdi:"OK "+pd.length+"/"+pd.length+" · "+today(),bought:$("sDate").value,shop:$("sShop").value,km:+$("sKm").value||0,warrM:+$("sWarr").value||24}},$("sSave"));if(FREEON)loadFree(true);
  SALE=j;msg($("sMsg2"),"Готово! "+m.n+" е во гаражата на "+j.ownerEn+" ("+fmt(c)+"). Дај му ја картичката на купувачот.",1);$("sNew").classList.add("hide");
  $("sExisting").innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><div><span class="muted">Код</span> <b>'+fmt(c)+'</b> <span class="pill act">активен</span></div><div class="tag">'+esc(j.ownerEn)+'</div></div>'+motorList(j.motors);
 }catch(e){msg($("sMsg2"),e.message,0)}};
 // --- СЕРВИС
 let SV=null;
-function hist(j){return j.motors.map(m=>'<div class="card"><b>'+esc(m.name||m.h)+'</b> <span class="muted">· '+esc(m.vin)+' · '+m.km+' km</span>'+(m.log.length?"<table>"+m.log.slice().reverse().map(l=>"<tr><td>"+esc(l[0])+"</td><td>"+l[1]+" km</td><td>"+esc(l[2])+"</td><td class='muted'>"+esc(l[4]||"")+"</td></tr>").join("")+"</table>":'<p class="muted">Нема сервиси.</p>')+'</div>').join("")}
+function hist(j){return j.motors.map(m=>'<div class="card"><b>'+esc(m.name||m.h)+'</b> <span class="muted">· '+esc(m.vin)+' · '+m.km+' km'+(m.warrUntil?' · гаранција до '+esc(m.warrUntil):'')+'</span>'+(m.log.length?"<table>"+m.log.slice().reverse().map(l=>"<tr><td>"+esc(l[0])+"</td><td>"+l[1]+" km</td><td>"+(l[5]?"<span class='stype'>"+esc(l[5])+"</span>":"")+esc(l[2])+(l[6]?"<br><span class='muted'>Делови: "+esc(l[6])+"</span>":"")+(l[7]?"<br><span class='muted'>Препорака: "+esc(l[7])+"</span>":"")+"</td><td class='muted'>"+esc(l[4]||"")+"</td></tr>").join("")+"</table>":'<p class="muted">Нема сервиси.</p>')+'</div>').join("")}
 $("vCheck").onclick=async()=>{clr($("vMsg"));clr($("vMsg2"));$("vBox").classList.add("hide");try{const c=readCode("vCode");const j=await api("lookup",{code:c},$("vCheck"));if(j.status!=="активен")throw new Error("Овој код не е активиран (нема продажба).");SV=j;
  $("vInfo").innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><div><b>'+esc(j.owner||j.ownerEn)+'</b> <span class="muted">· '+fmt(c)+'</span></div><div class="tag">'+esc(j.ownerEn)+'</div></div>';
- $("vMotor").innerHTML=j.motors.map((m,i)=>'<option value="'+i+'">'+esc(m.name||m.h)+' · '+esc(m.vin)+'</option>').join("");$("vDate").value=today();$("vKm").value=j.motors[0]?j.motors[0].km:"";$("vMk").value="";$("vEn").value="";
- $("vHist").innerHTML="<h3>Историја</h3>"+hist(j);$("vBox").classList.remove("hide");
+ $("vMotor").innerHTML=j.motors.map((m,i)=>'<option value="'+i+'">'+esc(m.name||m.h)+' · '+esc(m.vin)+'</option>').join("");$("vDate").value=today();$("vKm").value=j.motors[0]?j.motors[0].km:"";$("vMk").value="";$("vEn").value="";$("vParts").value="";$("vRec").value="";
+ $("vHist").innerHTML="<h3>Историја</h3>"+hist(j);$("vBox").classList.remove("hide");$("vType").value=j.motors[0]&&!j.motors[0].log.length?"Прв сервис":"Редовен сервис";
 }catch(e){msg($("vMsg"),e.message,0)}};
-$("vMotor").onchange=()=>{const m=SV&&SV.motors[+$("vMotor").value];if(m)$("vKm").value=m.km};
+$("vMotor").onchange=()=>{const m=SV&&SV.motors[+$("vMotor").value];if(m){$("vKm").value=m.km;$("vType").value=m.log.length?"Редовен сервис":"Прв сервис";}};
 $("vSave").onclick=async()=>{clr($("vMsg2"));try{const c=readCode("vCode");const m=SV.motors[+$("vMotor").value];if(!m)throw new Error("Избери мотор.");if(!$("vMk").value.trim())throw new Error("Опиши што е направено.");
- const j=await api("service",{code:c,h:m.h,date:$("vDate").value,km:+$("vKm").value||0,textMk:$("vMk").value.trim(),textEn:$("vEn").value.trim()},$("vSave"));SV=j;$("vHist").innerHTML="<h3>Историја</h3>"+hist(j);msg($("vMsg2"),"Сервисот е зачуван и веќе се гледа во гаражата на купувачот.",1);$("vMk").value="";$("vEn").value="";
+ const j=await api("service",{code:c,h:m.h,date:$("vDate").value,km:+$("vKm").value||0,type:$("vType").value,parts:$("vParts").value.trim(),rec:$("vRec").value.trim(),textMk:$("vMk").value.trim(),textEn:$("vEn").value.trim()},$("vSave"));SV=j;$("vHist").innerHTML="<h3>Историја</h3>"+hist(j);msg($("vMsg2"),"Сервисот е зачуван и веќе се гледа во гаражата на купувачот.",1);$("vMk").value="";$("vEn").value="";$("vParts").value="";$("vRec").value="";
 }catch(e){msg($("vMsg2"),e.message,0)}};
 // --- КАРТИЧКИ
 let SHEET=[];
