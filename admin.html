@@ -52,6 +52,10 @@ input.bad{border-color:#ff6b6b!important}input.good{border-color:#3c3!important}
 .wu{padding:10px 12px;border:1px dashed var(--line,#2a3a2a);border-radius:10px;font-weight:700}
 .stype{display:inline-block;font-size:11px;font-weight:800;padding:2px 7px;border-radius:6px;background:#1c2a1c;color:#b9f46b;margin-right:6px;text-transform:uppercase;letter-spacing:.04em}
 .srch{margin:4px 0 12px}.srch summary{cursor:pointer;color:var(--mut,#9aa);font-size:14px;font-weight:600}.qres{display:grid;gap:8px;margin-top:8px}.qres button{text-align:left;background:#111611;border:1px solid #2a3a2a;color:inherit;border-radius:10px;padding:10px 12px;cursor:pointer;font:inherit}.qres button:hover{border-color:#5f5}.qres b{color:#fff}.qres small{display:block;color:#9aa;margin-top:2px}
+.bkbox{border:1px solid #2a3a2a;border-radius:14px;padding:14px 16px;margin:0 0 18px;background:#0d120d}.bkhd{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}.bkn{display:inline-block;min-width:24px;padding:1px 8px;border-radius:12px;background:#ffb02e;color:#111;font-size:14px;vertical-align:3px;font-style:normal}.bkn:empty{display:none}
+.bklist{display:grid;gap:8px}.bki{display:grid;grid-template-columns:120px 1fr auto;gap:10px;align-items:center;padding:10px 12px;border-radius:10px;background:#111711;border:1px solid #223022}.bki.new{border-color:#ffb02e}.bki .d{font-weight:800;color:#fff}.bki .d small{display:block;color:#9aa;font-weight:600}.bki .w{color:#9aa;font-size:14px}.bki .w b{color:#fff}.bki .a{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.bki .a .btn{padding:7px 10px;font-size:12px}
+.bst{display:inline-block;font-size:11px;font-weight:800;padding:2px 7px;border-radius:6px;margin-left:6px;text-transform:uppercase}.bst.n{background:#ffb02e;color:#111}.bst.c{background:#1c2a1c;color:#5f5}
+@media(max-width:700px){.bki{grid-template-columns:1fr}.bki .a{justify-content:flex-start}}
 .chk{display:flex;align-items:flex-start;gap:10px;font-size:15px;color:var(--t);cursor:pointer}
 .chk input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--n)}
 .hide{display:none!important}
@@ -154,6 +158,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:6px 8px;b
 
  <!-- СЕРВИС -->
  <section id="serv">
+  <div class="bkbox"><div class="bkhd"><h2 style="margin:0">📅 Закажани термини <span class="bkn" id="bkN"></span></h2><button class="btn sm" type="button" id="bkRef">↻ Освежи</button></div><div id="bkList" class="bklist"><p class="muted">Се вчитува…</p></div><div class="msg" id="bkMsg"></div></div>
   <h2>Внеси сервис</h2>
   <div class="row"><div><label>Код од картичката</label><input class="code" id="vCode" inputmode="numeric" maxlength="9" placeholder="____-____"></div>
    <div style="display:flex;align-items:flex-end;gap:10px"><button class="btn pri" id="vCheck" style="flex:1">Најди</button><button class="btn scanB hide" data-for="vCode" type="button">📷 QR</button></div></div>
@@ -2521,7 +2526,7 @@ function clr(el){el.className="msg";el.textContent=""}
 const TR={"А":"A","Б":"B","В":"V","Г":"G","Д":"D","Ѓ":"Gj","Е":"E","Ж":"Zh","З":"Z","Ѕ":"Dz","И":"I","Ј":"J","К":"K","Л":"L","Љ":"Lj","М":"M","Н":"N","Њ":"Nj","О":"O","П":"P","Р":"R","С":"S","Т":"T","Ќ":"Kj","У":"U","Ф":"F","Х":"H","Ц":"C","Ч":"Ch","Џ":"Dj","Ш":"Sh"};
 const lat=s=>[...s].map(ch=>{const u=ch.toUpperCase(),t=TR[u];if(!t)return ch;return ch===u?t:t.toLowerCase()}).join("");
 // --- nav
-document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x===b));document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id===b.dataset.s));document.body.classList.toggle("cardsOn",b.dataset.s==="cards");});
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{if(b.dataset.s==="serv")setTimeout(()=>loadBk(),0);document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x===b));document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id===b.dataset.s));document.body.classList.toggle("cardsOn",b.dataset.s==="cards");});
 // --- settings
 ["sShop","oShop"].forEach(id=>$(id).innerHTML=SHOPS.map(s=>"<option>"+s+"</option>").join(""));
 $("oApi").value=CFG.api||"";$("oShop").value=CFG.shop||SHOPS[0];$("oSite").value=CFG.site||"";$("sShop").value=CFG.shop||SHOPS[0];
@@ -2642,10 +2647,22 @@ $("vMotor").onchange=()=>{const m=SV&&SV.motors[+$("vMotor").value];if(m){$("vKm
 $("vSave").onclick=async()=>{clr($("vMsg2"));try{const c=readCode("vCode");const m=SV.motors[+$("vMotor").value];if(!m)throw new Error("Избери мотор.");if(!$("vMk").value.trim())throw new Error("Опиши што е направено.");
  const j=await api("service",{code:c,h:m.h,date:$("vDate").value,km:+$("vKm").value||0,type:$("vType").value,parts:$("vParts").value.trim(),rec:$("vRec").value.trim(),textMk:$("vMk").value.trim(),textEn:$("vEn").value.trim()},$("vSave"));SV=j;$("vHist").innerHTML="<h3>Историја</h3>"+hist(j);$("vMk").value="";$("vEn").value="";$("vParts").value="";$("vRec").value="";$("vBox").classList.add("hide");
  $("vDone").innerHTML='<b>✓ Сервисот е зачуван – '+esc(m.name||m.h)+' · '+(+$("vKm").value||0)+' km</b><p class="muted">'+esc(j.owner||j.ownerEn)+' · код '+fmt(c)+'. Веќе се гледа во гаражата на купувачот.</p>'+hist(j)+'<div class="btns"><button class="btn pri" type="button" id="vAgain">+ Нов сервис</button></div>';
- $("vDone").classList.add("on");$("vAgain").onclick=vReset;$("vDone").scrollIntoView({behavior:"smooth",block:"center"});
+ $("vDone").classList.add("on");$("vAgain").onclick=vReset;
+ const ob=BK.find(x=>x.code===c);if(ob)api("bookset",{id:ob.id,st:"done"}).then(r=>{BK=r.list;bkRender()}).catch(()=>{});$("vDone").scrollIntoView({behavior:"smooth",block:"center"});
 }catch(e){msg($("vMsg2"),e.message,0)}};
 function vReset(){SV=null;$("vBox").classList.add("hide");$("vDone").classList.remove("on");$("vCode").value="";clr($("vMsg"));clr($("vMsg2"));$("vCode").focus();}
 $("vCancel").onclick=vReset;
+let BK=[];
+const dmy=d=>{const p=String(d).split("-");return p.length===3?p[2]+"."+p[1]+"."+p[0]:d};
+function bkRender(){const l=$("bkList");$("bkN").textContent=BK.filter(b=>b.st==="ново").length||"";
+ if(!BK.length){l.innerHTML='<p class="muted">Нема закажани термини.</p>';return}
+ l.innerHTML=BK.map((b,i)=>'<div class="bki'+(b.st==="ново"?" new":"")+'"><div class="d">'+dmy(b.date)+'<small>'+(b.slot==="утро"?"утро 8–12":"попладне 12–16")+'</small></div><div class="w"><b>'+esc(b.owner)+'</b> · '+esc(b.model)+'<span class="bst '+(b.st==="ново"?"n":"c")+'">'+(b.st==="ново"?"ново":"потврден")+'</span><br>'+(b.note?esc(b.note)+'<br>':'')+(b.phone?'<a href="tel:'+esc(b.phone.replace(/\s/g,""))+'" style="color:#5f5">📞 '+esc(b.phone)+'</a> · ':'')+'код '+fmt(b.code)+(b.by?' · '+esc(b.by):'')+'</div><div class="a">'+(b.st==="ново"?'<button class="btn pri" data-k="confirm" data-i="'+i+'">✓ Потврди</button>':'')+'<button class="btn" data-k="open" data-i="'+i+'">Внеси сервис</button><button class="btn" data-k="cancel" data-i="'+i+'">✕ Откажи</button></div></div>').join("");
+ l.querySelectorAll("button").forEach(x=>x.onclick=async()=>{const b=BK[+x.dataset.i],k=x.dataset.k;clr($("bkMsg"));
+  if(k==="open"){$("vCode").value=fmt(b.code);$("vCheck").click();$("vCode").scrollIntoView({behavior:"smooth",block:"center"});return}
+  if(k==="cancel"&&!confirm("Да се откаже терминот на "+b.owner+" за "+dmy(b.date)+"? Купувачот ќе добие е-пошта (ако има)."))return;
+  try{const j=await api("bookset",{id:b.id,st:k},x);BK=j.list;bkRender();msg($("bkMsg"),k==="confirm"?"Потврдено – купувачот го гледа во гаражата"+" (и добива е-пошта ако има).":"Терминот е откажан.",1);}catch(e){msg($("bkMsg"),e.message,0)}});}
+async function loadBk(){if(!canTab("serv"))return;try{const j=await api("bookings",{},$("bkRef"));BK=j.list;bkRender();}catch(e){$("bkList").innerHTML='<p class="muted">'+esc(e.message)+'</p>'}}
+$("bkRef").onclick=()=>loadBk();
 // --- КАРТИЧКИ
 let SHEET=[];
 function qrSvg(text){const q=qrcode(0,"M");q.addData(text);q.make();return q.createSvgTag({cellSize:2,margin:0,scalable:true});}
