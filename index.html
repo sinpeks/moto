@@ -428,7 +428,9 @@ html:not(.light) .smoke i{background:radial-gradient(circle,rgba(200,200,195,.7)
 .mrow span{color:#aeb5ba}.mrow b{text-align:right}
 .mbar{height:8px;border-radius:4px;background:rgba(255,255,255,.12);margin:6px 0 2px;overflow:hidden}.mbar i{display:block;height:100%;background:var(--neonc);box-shadow:0 0 8px var(--neonc)}
 .mnote{font-size:12px;color:#aeb5ba;margin-top:4px}
-.mserv{padding:8px 0;border-bottom:1px solid rgba(255,255,255,.1)}.mserv b{display:block}.mserv small{color:#aeb5ba}
+.mserv{padding:8px 0;border-bottom:1px solid rgba(255,255,255,.1)}
+.mserv .mtype{font-style:normal;font-size:.72em;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:1px 6px;margin-right:6px;border-radius:5px;background:color-mix(in srgb,var(--neonc,#9f3) 22%,transparent);color:var(--neonc,#9f3);vertical-align:1px}
+.mserv .mx{display:block;opacity:.75;font-size:.9em;margin-top:2px}.mserv b{display:block}.mserv small{color:#aeb5ba}
 .mserv.next{border:1px dashed var(--neonc);border-radius:8px;padding:8px 10px;margin-bottom:8px}
 .mpart{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.1);color:inherit;text-decoration:none}
 .mpart:hover b{color:var(--neonc)}.mpart span{white-space:nowrap;color:var(--neonc);font-weight:700}
@@ -1724,32 +1726,33 @@ const PF={cam:p=>/cammello/i.test(p.name),furio300:p=>/furio/i.test(p.name)&&/30
 const MYG={
  "73510824":{gender:"m",owner:"Александар",ownerEn:"Aleksandar",motors:[
   {h:"moped-migliori-cammello-pro-crven",vin:"LXYJCNL0*******4417",bought:"2026-04-12",warrM:24,km:1840,first:500,every:2000,everyM:6,shop:["Синпекс Битола","Sinpeks Bitola"],parts:PF.cam,
-   log:[["2026-05-20",520,"Прв сервис: масло, филтер, затегнување ланец","First service: oil, filter, chain tension"],["2026-10-02",1610,"Сервис: масло, свеќичка, подесување кочници","Service: oil, spark plug, brake adjustment"]]}]},
+   eng:"139QMB*****4417",color:"Црвена",year:"2026",log:[["2026-05-20",520,"Прв сервис: масло, филтер, затегнување ланец","First service: oil, filter, chain tension","Прв сервис","Масло 10W40 0,8 л; филтер за масло",""],["2026-10-02",1610,"Сервис: масло, свеќичка, подесување кочници","Service: oil, spark plug, brake adjustment","Редовен сервис","Масло 10W40 0,8 л; свеќичка NGK CR7HSA","Следно: замена на задни плочки"]]}]},
  "26904158":{gender:"f",owner:"Елена",ownerEn:"Elena",motors:[
   {h:"motocikl-migiori-furio-300-pro",vin:"LZSPCJL0*******9021",bought:"2025-09-03",warrM:24,km:5260,first:1000,every:3000,everyM:6,shop:["Синпекс Скопје","Sinpeks Skopje"],parts:PF.furio300,
-   log:[["2025-10-15",1010,"Прв сервис: масло, филтер за масло, вентили","First service: oil, oil filter, valves"],["2026-03-28",3980,"Сервис: масло, филтер за воздух, ланец","Service: oil, air filter, chain"]]},
+   eng:"172MM*****9021",color:"Црна",year:"2025",log:[["2025-10-15",1010,"Прв сервис: масло, филтер за масло, вентили","First service: oil, oil filter, valves","Прв сервис","Масло 10W40 1,2 л; филтер за масло",""],["2026-03-28",3980,"Сервис: масло, филтер за воздух, ланец","Service: oil, air filter, chain","Редовен сервис","Масло 10W40 1,2 л; филтер за воздух; ланец",""]]},
   {h:"moped-migliori-cammello-comfort-50",vin:"LXYJCNL0*******2290",bought:"2026-08-30",warrM:24,km:410,first:500,every:2000,everyM:6,shop:["Синпекс Скопје","Sinpeks Skopje"],parts:PF.cam,log:[]}]},
  "88426031":{gender:"m",owner:"Никола",ownerEn:"Nikola",motors:[
   {h:"motocikl-qj-srk-600-naked",vin:"LBBPEK11*******6031",bought:"2026-06-21",warrM:36,km:3120,first:1000,every:6000,everyM:12,shop:["Синпекс Битола","Sinpeks Bitola"],parts:PF.srk600,
-   log:[["2026-07-30",1040,"Прв сервис: масло, филтер за масло, проверка на електрика","First service: oil, oil filter, electrics check"]]}]}
+   log:[["2026-07-30",1040,"Прв сервис: масло, филтер за масло, проверка на електрика","First service: oil, oil filter, electrics check","Прв сервис","Масло 10W50 3 л; филтер за масло","Следно: замена на свеќички"]]}]}
 };
+const STYPE_EN={"Прв сервис":"First service","Редовен сервис":"Regular service","Гаранциска поправка":"Warranty repair","Вонреден сервис":"Extra service"};
 function meDate(d){const [y,m,dd]=d.split("-");return dd+"."+m+"."+y;}
 function addM(d,m){const t=new Date(d);t.setMonth(t.getMonth()+m);return t.toISOString().slice(0,10);}
 const nf=n=>n.toLocaleString(L==="en"?"en-GB":"mk-MK");
 function meRender(){if(!ME)return;const P=list[mi]||list[0];if(!P)return;const R=ME.motors.find(m=>m.h===P.handle)||ME.motors[0];
  const own=tx(ME.owner,ME.ownerEn);$("mpOwner").textContent=own;
  document.querySelectorAll(".meOwnerT").forEach(t=>t.textContent=own.toUpperCase());document.querySelectorAll(".meSignT").forEach(t=>t.textContent=tx("МОЈА ГАРАЖА","MY GARAGE"));
- $("mpTitle").textContent=tx("МОЈА ГАРАЖА","MY GARAGE");$("mpAvT").textContent=tx("Графит","Graffiti");$("mpDemo").textContent=tx("ДЕМО · измислени податоци","DEMO · sample data");
+ $("mpTitle").textContent=tx("МОЈА ГАРАЖА","MY GARAGE");$("mpAvT").textContent=tx("Графит","Graffiti");$("mpDemo").textContent=tx("ДЕМО · измислени податоци","DEMO · sample data");$("mpDemo").hidden=!MYG[ME.code];
  const fg=$("mpForget");fg.textContent=tx("Заборави ме","Forget me");let saved="";try{saved=localStorage.getItem("sm-mycode")||""}catch(e){}fg.hidden=saved!==ME.code;
  $("meExit").textContent="⟵ "+tx("Излез од мојата гаража","Leave my garage");
  const tb=document.querySelectorAll(".mtabs button");[tx("Мотор","Bike"),tx("Сервис","Service"),tx("Делови","Parts")].forEach((t,k)=>{tb[k].textContent=t;tb[k].classList.toggle("on",k===meTab);});
  const today=new Date(),wEnd=addM(R.bought,R.warrM),wTot=new Date(wEnd)-new Date(R.bought),wUsed=Math.min(1,Math.max(0,(today-new Date(R.bought))/wTot));
  const lg=R.log,lastKm=lg.length?lg[lg.length-1][1]:0,nextKm=lg.length?Math.ceil((lastKm+R.every)/100)*100:R.first,lastD=lg.length?lg[lg.length-1][0]:R.bought,nextD=addM(lastD,lg.length?R.everyM:1);
  const kmPct=Math.min(1,Math.max(0,(R.km-lastKm)/(nextKm-lastKm||1)));let h="";const shop=tx(R.shop[0],R.shop[1]);
- if(meTab===0){h='<div class="mrow"><span>'+tx("Модел","Model")+'</span><b>'+esc(nm(P.name))+'</b></div><div class="mrow"><span>'+tx("Број на рама","Frame no.")+'</span><b>'+R.vin+'</b></div><div class="mrow"><span>'+tx("Купен","Bought")+'</span><b>'+meDate(R.bought)+' · '+esc(shop)+'</b></div><div class="mrow"><span>'+tx("Километража","Mileage")+'</span><b>'+nf(R.km)+' km</b></div>'
+ if(meTab===0){h='<div class="mrow"><span>'+tx("Модел","Model")+'</span><b>'+esc(nm(P.name))+'</b></div><div class="mrow"><span>'+tx("Број на рама","Frame no.")+'</span><b>'+R.vin+'</b></div>'+(R.eng?'<div class="mrow"><span>'+tx("Број на мотор","Engine no.")+'</span><b>'+esc(R.eng)+'</b></div>':'')+(R.color||R.year?'<div class="mrow"><span>'+tx("Боја / година","Colour / year")+'</span><b>'+esc([R.color,R.year].filter(Boolean).join(" · "))+'</b></div>':'')+'<div class="mrow"><span>'+tx("Купен","Bought")+'</span><b>'+meDate(R.bought)+' · '+esc(shop)+'</b></div><div class="mrow"><span>'+tx("Километража","Mileage")+'</span><b>'+nf(R.km)+' km</b></div>'
   +'<div class="mrow" style="display:block;border:0"><span>'+tx("Гаранција до ","Warranty until ")+meDate(wEnd)+'</span><div class="mbar"><i style="width:'+Math.round((1-wUsed)*100)+'%"></i></div><div class="mnote">'+tx("Преостануваат ","Remaining: ")+Math.max(0,Math.round((new Date(wEnd)-today)/864e5/30.4))+tx(" месеци"," months")+'</div></div>'
   +'<div class="mrow" style="display:block;border:0"><span>'+tx("Следен сервис: ","Next service: ")+nf(nextKm)+' km '+tx("или","or")+' '+meDate(nextD)+'</span><div class="mbar"><i style="width:'+Math.round(kmPct*100)+'%"></i></div><div class="mnote">'+tx("Уште ","")+nf(Math.max(0,nextKm-R.km))+tx(" km"," km to go")+'</div></div>';}
- else if(meTab===1){h='<div class="mserv next"><b>'+tx("Следен: ","Next: ")+nf(nextKm)+' km / '+meDate(nextD)+'</b><small>'+tx("Редовен сервис на секои ","Regular service every ")+nf(R.every)+' km '+tx("или ","or ")+R.everyM+tx(" месеци"," months")+'</small></div>'+(lg.length?lg.slice().reverse().map(e=>'<div class="mserv"><b>'+meDate(e[0])+' · '+nf(e[1])+' km</b><small>'+esc(tx(e[2],e[3]))+'</small></div>').join(""):'<p class="mnote" style="font-size:14px">'+tx("Сè уште нема сервиси.","No services yet.")+'</p>')+'<a class="mcall" href="tel:+38947208518">'+tx("Закажи сервис","Book a service")+' · 047 208 518</a>';}
+ else if(meTab===1){h='<div class="mserv next"><b>'+tx("Следен: ","Next: ")+nf(nextKm)+' km / '+meDate(nextD)+'</b><small>'+tx("Редовен сервис на секои ","Regular service every ")+nf(R.every)+' km '+tx("или ","or ")+R.everyM+tx(" месеци"," months")+'</small></div>'+(lg.length?lg.slice().reverse().map(e=>'<div class="mserv"><b>'+(e[4]?'<i class="mtype">'+esc(tx(e[4],STYPE_EN[e[4]]||e[4]))+'</i>':'')+meDate(e[0])+' · '+nf(e[1])+' km</b><small>'+esc(tx(e[2],e[3]))+'</small>'+(e[5]?'<small class="mx">'+tx("Делови: ","Parts: ")+esc(e[5])+'</small>':'')+(e[6]?'<small class="mx">'+tx("Препорака: ","Recommended: ")+esc(e[6])+'</small>':'')+'</div>').join(""):'<p class="mnote" style="font-size:14px">'+tx("Сè уште нема сервиси.","No services yet.")+'</p>')+'<a class="mcall" href="tel:+38947208518">'+tx("Закажи сервис","Book a service")+' · 047 208 518</a>';}
  else{const ps=all.filter(p=>p.cat==="parts"&&R.parts(p));h=ps.length?ps.map(p=>'<a class="mpart" href="'+p.url+'" target="_blank" rel="noopener"><b>'+esc(nm(p.name))+'</b><span>'+(p.price?nf(p.price)+tx(' ден.',' MKD'):'')+'</span></a>').join(""):'<p class="mnote" style="font-size:14px">'+tx("Делови за овој модел наскоро ќе бидат во каталогот. Нарачката е можна преку телефон.","Parts for this model are coming to the catalog soon. You can order by phone.")+'</p><a class="mcall" href="tel:+38947208518">'+tx("Нарачај делови","Order parts")+' · 047 208 518</a>';}
  $("mpBody").innerHTML=h;}
 function avKey(){return "sm-av-"+(ME&&ME.code);}
@@ -1822,7 +1825,7 @@ function mePost(body){return fetch(MG_API,{method:"POST",headers:{"Content-Type"
 function meCacheSet(c,fn){try{const o=JSON.parse(localStorage.getItem("sm-mc-"+c)||"null");if(o&&o.r){fn(o.r);localStorage.setItem("sm-mc-"+c,JSON.stringify(o));}}catch(e){}}
 function meSaveGender(g){if(!ME)return;ME.theme=g;const c=ME.code;if(!c)return;try{localStorage.setItem("sm-th-"+c,g)}catch(e){}if(MYG[c])return;meCacheSet(c,r=>r.theme=g);mePost({action:"ptheme",code:c,theme:g}).catch(()=>{});}
 function meFromApi(r){return{av:r.av||null,theme:r.theme||"",gender:r.gender||"",owner:r.owner||r.ownerEn,ownerEn:r.ownerEn||r.owner,motors:(r.motors||[]).map(m=>{const p=all.find(q=>q.handle===m.h);if(!p)return null;const iv=meInterval(p);
- return{h:m.h,vin:m.vin,bought:m.bought,warrM:m.warrM||24,km:m.km||0,first:iv[0],every:iv[1],everyM:iv[2],shop:[m.shop||"",SHOP_EN[m.shop]||m.shop||""],parts:mePartsFn(p),log:(m.log||[]).map(l=>[l[0],l[1],l[2],l[3]||l[2]])};}).filter(Boolean)};}
+ return{h:m.h,vin:m.vin,bought:m.bought,warrM:m.warrM||24,km:m.km||0,first:iv[0],every:iv[1],everyM:iv[2],shop:[m.shop||"",SHOP_EN[m.shop]||m.shop||""],parts:mePartsFn(p),eng:m.eng||"",color:m.color||"",year:m.year||"",log:(m.log||[]).map(l=>[l[0],l[1],l[2],l[3]||l[2],l[5]||"",l[6]||"",l[7]||""])};}).filter(Boolean)};}
 function remCode(){try{return localStorage.getItem("sm-mycode")||""}catch(e){return ""}}
 (function(){const kp=$("kp"),keys=$("kpKeys"),L1=$("kpL1"),L2=$("kpL2"),lcd=$("kpLcd"),led=$("kpLed");let code="",busy=false;
  keys.innerHTML=["1","2","3","4","5","6","7","8","9","✱","0","#"].map(k=>'<button type="button" data-k="'+k+'" class="'+(k==="✱"?"kc":k==="#"?"ke":"")+'" aria-label="'+(k==="✱"?"Избриши":k==="#"?"Потврди":k)+'">'+(k==="#"?"OK":k==="✱"?"C":k)+'</button>').join("");
