@@ -53,8 +53,8 @@ input.bad{border-color:#ff6b6b!important}input.good{border-color:#3c3!important}
 .stype{display:inline-block;font-size:11px;font-weight:800;padding:2px 7px;border-radius:6px;background:#1c2a1c;color:#b9f46b;margin-right:6px;text-transform:uppercase;letter-spacing:.04em}
 .srch{margin:4px 0 12px}.srch summary{cursor:pointer;color:var(--mut,#9aa);font-size:14px;font-weight:600}.qres{display:grid;gap:8px;margin-top:8px}.qres button{text-align:left;background:#111611;border:1px solid #2a3a2a;color:inherit;border-radius:10px;padding:10px 12px;cursor:pointer;font:inherit}.qres button:hover{border-color:#5f5}.qres b{color:#fff}.qres small{display:block;color:#9aa;margin-top:2px}
 .bkbox{border:1px solid #2a3a2a;border-radius:14px;padding:14px 16px;margin:0 0 18px;background:#0d120d}.bkhd{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}.bkn{display:inline-block;min-width:24px;padding:1px 8px;border-radius:12px;background:#ffb02e;color:#111;font-size:14px;vertical-align:3px;font-style:normal}.bkn:empty{display:none}
-.bklist{display:grid;gap:8px}.bki{display:grid;grid-template-columns:120px minmax(0,1fr) auto;box-sizing:border-box;gap:10px;align-items:center;padding:10px 12px;border-radius:10px;background:#111711;border:1px solid #223022}.bki.new{border-color:#ffb02e}.bki .d{font-weight:800;color:#fff}.bki .d small{display:block;color:#9aa;font-weight:600}.bki .w{color:#9aa;font-size:14px}.bki .w b{color:#fff}.bki .a{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.bki .a .btn{padding:7px 10px;font-size:12px}
-.bst{display:inline-block;font-size:11px;font-weight:800;padding:2px 7px;border-radius:6px;margin-left:6px;text-transform:uppercase}.bst.n{background:#ffb02e;color:#111}.bst.c{background:#1c2a1c;color:#5f5}.bst.x{background:#3a1515;color:#ff7b7b}.bst.d{background:#222;color:#aaa}.bki.cl{opacity:.85;grid-template-columns:24px 110px minmax(0,1fr) auto}.bki .w{min-width:0;overflow-wrap:anywhere}.bki .a{max-width:300px}.bkck{display:flex;align-items:center}.bkck input{width:18px;height:18px;accent-color:#3f3}.bki .a .btn.bkdel{min-width:46px;min-height:40px;padding:6px 10px;font-size:19px;line-height:1}
+.bklist{display:grid;gap:8px}.bki{display:grid;grid-template-columns:120px 1fr auto;gap:10px;align-items:center;padding:10px 12px;border-radius:10px;background:#111711;border:1px solid #223022}.bki.new{border-color:#ffb02e}.bki .d{font-weight:800;color:#fff}.bki .d small{display:block;color:#9aa;font-weight:600}.bki .w{color:#9aa;font-size:14px}.bki .w b{color:#fff}.bki .a{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.bki .a .btn{padding:7px 10px;font-size:12px}
+.bst{display:inline-block;font-size:11px;font-weight:800;padding:2px 7px;border-radius:6px;margin-left:6px;text-transform:uppercase}.bst.n{background:#ffb02e;color:#111}.bst.c{background:#1c2a1c;color:#5f5}.bst.x{background:#3a1515;color:#ff7b7b}.bst.d{background:#222;color:#aaa}.bki.cl{opacity:.85;grid-template-columns:24px 120px 1fr auto}.bkck{display:flex;align-items:center}.bkck input{width:18px;height:18px;accent-color:#3f3}.bkdel{padding:7px 9px!important}
 .bkscroll{max-height:440px;overflow:auto;padding-right:4px}.bktools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0 8px}.bktools input#bkF{flex:1;min-width:180px;padding:8px 10px}
 @media(max-width:700px){.bki.cl{grid-template-columns:24px 1fr}}.bkcl{margin-top:10px}.bkcl summary{cursor:pointer;color:#9aa;font-weight:700}
 @media(max-width:700px){.bki{grid-template-columns:1fr}.bki .a{justify-content:flex-start}}
@@ -87,7 +87,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:6px 8px;b
 .lgbox .btn{margin-top:12px}
 .btn.sm{min-height:32px;padding:4px 10px;font-size:13px}
 #who{color:#fff;font-weight:600}
-.busy{position:relative;color:transparent!important}.busy::after{content:"";box-sizing:border-box;position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;border:3px solid currentColor;border-color:#08100a transparent #08100a transparent;animation:spin .8s linear infinite}
+.busy{position:relative;color:transparent!important}.busy::after{content:"";position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;border:3px solid currentColor;border-color:#08100a transparent #08100a transparent;animation:spin .8s linear infinite}
 .btn:not(.pri).busy::after{border-color:var(--n) transparent var(--n) transparent}
 @keyframes spin{to{transform:rotate(360deg)}}
 .prevnote{width:100%;color:var(--m);font-size:14px;margin:6px 0}
@@ -2672,10 +2672,9 @@ function bkRender(){const l=$("bkList"),op=BK.filter(b=>b.st==="ново"),cl=BK
   if(k==="open"){$("vCode").value=fmt(b.code);$("vCheck").click();$("vCode").scrollIntoView({behavior:"smooth",block:"center"});return}
   const q=k==="confirm"?"ПОТВРДИ термин?\n\n"+b.owner+" · "+b.model+"\n"+dmy(b.date)+" · "+bkSlot(b)+"\n\nКупувачот ќе го види во гаражата и ќе добие е-пошта (ако има).":"ОТКАЖИ термин?\n\n"+b.owner+" · "+b.model+"\n"+dmy(b.date)+" · "+bkSlot(b)+"\n\nКупувачот ќе добие е-пошта (ако има). Јави му се за нов термин.";
   if(!confirm(q))return;
-  try{const j=await api("bookset",{id:b.id,st:k},x);BK=j.list;bkRender();bkFlash((k==="confirm"?"✓ Терминот е потврден":"Терминот е откажан")+" и е преместен во „Затворени термини“.",1);}catch(e){msg($("bkMsg"),e.message,0)}});}
-function bkFlash(t,ok){msg($("bkMsg"),t,ok);clearTimeout(bkFlash.t);bkFlash.t=setTimeout(()=>clr($("bkMsg")),4500);}
+  try{const j=await api("bookset",{id:b.id,st:k},x);BK=j.list;bkRender();msg($("bkMsg"),(k==="confirm"?"✓ Терминот е потврден":"Терминот е откажан")+" и е преместен во „Затворени термини“.",1);}catch(e){msg($("bkMsg"),e.message,0)}});}
 async function bkDel(ids,btn){if(!ids.length)return;if(!confirm("Да се избришат "+ids.length+(ids.length===1?" затворен термин":" затворени термини")+" од листата?\n\nВо табелата остануваат како „архивиран“ (за извештајот)."))return;
- try{const j=await api("bookdel",{ids},btn);BK=j.list;bkRender();bkFlash("🗑 Избришани: "+j.n,1);}catch(e){msg($("bkMsg"),e.message,0)}}
+ try{const j=await api("bookdel",{ids},btn);BK=j.list;bkRender();msg($("bkMsg"),"🗑 Избришани: "+j.n,1);}catch(e){msg($("bkMsg"),e.message,0)}}
 async function loadBk(){if(!canTab("serv"))return;try{const j=await api("bookings",{},$("bkRef"));BK=j.list;bkRender();}catch(e){$("bkList").innerHTML='<p class="muted">'+esc(e.message)+'</p>'}}
 $("bkRef").onclick=()=>loadBk();
 // --- КАРТИЧКИ
