@@ -2519,6 +2519,7 @@ function applyAuth(){const L=$("login");if(!AUTH){L.classList.remove("hide");set
  L.classList.add("hide");$("who").textContent=AUTH.name+" · ";const tabs=AUTH.tabs||["serv"];
  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("hide",tabs.indexOf(b.dataset.s)<0));
  $("nav").style.gridTemplateColumns="repeat("+tabs.length+",1fr)";const cur=document.querySelector("nav button.on");if(!cur||cur.classList.contains("hide"))document.querySelector('nav [data-s="'+tabs[0]+'"]').click();}
+function canTab(t){return !!(AUTH&&(AUTH.tabs||[]).indexOf(t)>=0);}
 function logout(m){AUTH=null;localStorage.removeItem("mg-auth");applyAuth();if(m)msg($("lgMsg"),m,0);}
 $("logout").onclick=()=>logout();
 $("lgForm").onsubmit=async e=>{e.preventDefault();clr($("lgMsg"));try{const j=await api("login",{user:$("lgU").value.trim(),pass:$("lgP").value},$("lgB"));AUTH={token:j.token,user:j.user,name:j.name,role:j.role,tabs:j.tabs};localStorage.setItem("mg-auth",JSON.stringify(AUTH));$("lgP").value="";applyAuth();ping();}catch(e){msg($("lgMsg"),e.message,0)}};
@@ -2584,7 +2585,7 @@ function render(codes,demo){LAST={codes,demo};SHEET=codes;const pk=$("cColor").v
    h+='<div class="pgl">Страна '+pn+' – задна (печати на грбот)</div><div class="pg bk">'+bk.join("")+'</div>';}}
  const more=codes.length>6?'<div class="prevnote">Прикажани се 6 од '+codes.length+' картички. При „Печати / PDF“ се печатат сите '+codes.length+'.</div>':'';
  $("sheet").innerHTML=more+h;$("cPrint").disabled=!codes.length;$("cCsv").disabled=!codes.length||demo;
- $("cCodes").innerHTML=codes.length?'<h3>Кодови</h3><div class="btns"><button class="btn" id="cCopyAll" type="button">📋 Копирај ги сите</button></div><div class="clist">'+codes.slice(0,6).map(c=>'<div class="citem"><code>'+fmt(c)+'</code><button data-c="'+c+'" data-a="copy" type="button">📋</button><button data-c="'+c+'" data-a="sale" type="button">→ Продажба</button><button data-c="'+c+'" data-a="serv" type="button">→ Сервис</button><button data-c="'+c+'" data-a="png" type="button">🖼 PNG (2 страни)</button></div>').join("")+'</div>':"";
+ $("cCodes").innerHTML=codes.length?'<h3>Кодови</h3><div class="btns"><button class="btn" id="cCopyAll" type="button">📋 Копирај ги сите</button></div><div class="clist">'+codes.slice(0,6).map(c=>'<div class="citem"><code>'+fmt(c)+'</code><button data-c="'+c+'" data-a="copy" type="button">📋</button>'+(canTab("sale")?'<button data-c="'+c+'" data-a="sale" type="button">→ Продажба</button>':'')+(canTab("serv")?'<button data-c="'+c+'" data-a="serv" type="button">→ Сервис</button>':'')+'<button data-c="'+c+'" data-a="png" type="button">🖼 PNG (2 страни)</button></div>').join("")+'</div>':"";
  const ca=$("cCopyAll");if(ca)ca.onclick=()=>copyTxt(codes.map(fmt).join("\n"),ca);}
 function copyTxt(t,btn){const done=()=>{if(btn){const o=btn.textContent;btn.textContent="✓ Копирано";setTimeout(()=>btn.textContent=o,1200);}};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,()=>{fallbackCopy(t);done()});else{fallbackCopy(t);done();}}
 function fallbackCopy(t){const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy")}catch(e){}a.remove();}
