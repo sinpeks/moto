@@ -430,11 +430,18 @@ html:not(.light) .smoke i{background:radial-gradient(circle,rgba(200,200,195,.7)
 .mnote{font-size:12px;color:#aeb5ba;margin-top:4px}
 .mserv{padding:8px 0;border-bottom:1px solid rgba(255,255,255,.1)}
 .mserv .mtype{font-style:normal;font-size:.72em;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:1px 6px;margin-right:6px;border-radius:5px;background:color-mix(in srgb,var(--neonc,#9f3) 22%,transparent);color:var(--neonc,#9f3);vertical-align:1px}
-.mserv .mx{display:block;opacity:.75;font-size:.9em;margin-top:2px}.mserv b{display:block}.mserv small{color:#aeb5ba}
+.mserv .mx{display:block;opacity:.75;font-size:.9em;margin-top:2px}
+.mwarn{margin-top:6px;padding:7px 9px;border-radius:8px;border:1px solid #ffb02e;background:rgba(255,176,46,.14);color:#ffd27a;font-size:.86em;font-weight:700;line-height:1.35;animation:mwp 1.6s ease-in-out infinite}@keyframes mwp{50%{box-shadow:0 0 10px rgba(255,176,46,.55)}}.mserv b{display:block}.mserv small{color:#aeb5ba}
 .mserv.next{border:1px dashed var(--neonc);border-radius:8px;padding:8px 10px;margin-bottom:8px}
 .mpart{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.1);color:inherit;text-decoration:none}
 .mpart:hover b{color:var(--neonc)}.mpart span{white-space:nowrap;color:var(--neonc);font-weight:700}
 .mcall{display:block;margin:10px 0 4px;text-align:center;padding:9px;border-radius:9px;background:var(--neonc);color:#0b0d0e;font-weight:800;text-decoration:none;text-transform:uppercase;font-family:"Saira Condensed",sans-serif;font-size:16px}
+.mtel{display:block;text-align:center;font-size:12px;color:var(--neonc);opacity:.85;margin:2px 0 4px;text-decoration:none;font-family:inherit}
+.mbook{margin:10px 0 4px;padding:9px 11px;border-radius:9px;border:1px dashed #ffb02e;background:rgba(255,176,46,.1)}.mbook.ok{border:1px solid var(--neonc);background:color-mix(in srgb,var(--neonc) 12%,transparent)}.mbook b{display:block;font-size:14px}.mbook small{display:block;opacity:.8;margin-top:2px}
+.mbform{display:grid;grid-template-columns:1fr 1fr;gap:6px 8px;margin:10px 0 4px}.mbform .w{grid-column:1/-1}.mbform label{display:flex;flex-direction:column;gap:3px;font-size:11px;opacity:.85;text-transform:uppercase;letter-spacing:.04em}
+.mbform input,.mbform select,.mbform textarea{background:#0b0e0b;border:1px solid color-mix(in srgb,var(--neonc) 45%,#333);color:#fff;border-radius:7px;padding:6px 8px;font:14px inherit;font-family:inherit;text-transform:none;letter-spacing:0;color-scheme:dark}
+.mbbtn{display:flex;align-items:center;gap:8px}.mbbtn .mcall{flex:1}
+.mwallet{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:10px 0 2px;padding:9px;border-radius:22px;border:1px solid #555;background:#000;color:#fff;font:600 14px Arial,sans-serif;cursor:pointer}.mwallet svg{width:22px;height:18px}.mwallet:hover{border-color:#fff}
 .mdemo{padding:6px 14px 10px;font:400 7px "Press Start 2P",monospace;color:#7f878d}
 @container app (max-aspect-ratio:3/4){.mePanel{right:auto;left:4cqw;top:21cqh;width:calc(92cqw / 2.5);transform:scale(2.5);transform-origin:0 0}.mbody{max-height:260px}}
 
@@ -1345,7 +1352,7 @@ function meters(p,d){
  M.forEach((m,k)=>{const el=box.children[k];el.querySelector("span").textContent=m[0];el.querySelector("b").textContent=m[1];
   el.querySelector(".gauge").style.visibility=m[2]===null?"hidden":"";if(m[2]!==null)el.querySelector("i").style.width=Math.max(2,Math.round(m[2]*100))+"%";el.setAttribute("aria-label",m[0]+": "+m[1]);});}
 show.n=0;function show(dir){if(ME)setTimeout(meRender,0);
- if(!list.length)return;
+ if(!list.length)return;clearTimeout(AN.vt);if(!ME){const pv=list[mi];AN.vt=setTimeout(()=>{if(pv===list[mi])trk("view",nm(pv.name))},2500);}
  const sp=$("spin"),p=list[mi],seq=++show.n;
  const go=()=>{imgs=p.imgs;loaded=imgs.map(()=>false);
   imgs.forEach((u,i)=>{const im=new Image();im.onload=()=>{loaded[i]=true;if(i===0)$("stage").classList.remove("loading")};im.src=SRC(u)});
@@ -1547,7 +1554,7 @@ function rumble(){try{audio();const len=ac.sampleRate*1.5,buf=ac.createBuffer(1,
 
 // ---------- landing ----------
 let opened=false;
-function openGarage(){if(opened)return;opened=true;window._openT=Date.now();$("openBtn").classList.add("go");setTimeout(()=>$("openBtn").classList.remove("go"),2900);beep2();
+function openGarage(){if(opened)return;opened=true;trk("open","");window._openT=Date.now();$("openBtn").classList.add("go");setTimeout(()=>$("openBtn").classList.remove("go"),2900);beep2();
  setTimeout(()=>{doorSound(false);holeOn();$("door").classList.add("up");},420);
  firstGesture=true;setTimeout(()=>{if(musPref)music(true);$("landing").classList.add("zoom");$("garage").classList.add("on");layout();setTimeout(layout,800);},1150);}
 function closeGarage(){if(!opened)return;opened=false;music(false);const g=$("garage");if(g.classList.contains("sideH"))swClick(.3);g.classList.add("off");
@@ -1570,13 +1577,14 @@ $("openBtn").onclick=openGarage;$("home").onclick=closeGarage;$("ttlHome").oncli
 
 // ---------- controls ----------
 $("postA").onclick=()=>step(-1);$("postB").onclick=()=>step(1);
-$("gasBtn").onclick=()=>{const b=$("gasBtn");b.classList.remove("press");void b.offsetWidth;b.classList.add("press");audio();
+$("go").addEventListener("click",()=>{try{trk("shop",nm(list[mi].name))}catch(e){}});
+$("gasBtn").onclick=()=>{const b=$("gasBtn");try{trk("gas",nm(list[mi].name))}catch(e){}b.classList.remove("press");void b.offsetWidth;b.classList.add("press");audio();
  const out=S();if(out){const T0=ac.currentTime;[0,.05].forEach((o,i)=>{const n=noise(.04),f=ac.createBiquadFilter(),g=ac.createGain();f.type="bandpass";f.frequency.value=i?900:1600;f.Q.value=1.5;g.gain.setValueAtTime(.45,T0+o);g.gain.exponentialRampToValueAtTime(.001,T0+o+.05);n.connect(f).connect(g).connect(out);n.start(T0+o);});}
  setTimeout(()=>{fxFor(list[mi]);},120);clearTimeout(b._t);b._t=setTimeout(()=>b.classList.remove("press"),1650);};
 let lastVeh=0;function sceneStep(d){const c=CATS[ci],v=c==="helmet"?-1:c==="parts"?1:0,nv=Math.max(-1,Math.min(1,v-d));if(nv===v)return;if(v===0)lastVeh=ci;ci=nv<0?CATS.indexOf("helmet"):nv>0?CATS.indexOf("parts"):lastVeh;build(false);}
 $("prev").onclick=()=>ME?step(-1):sceneStep(-1);$("next").onclick=()=>ME?step(1):sceneStep(1);
 $("cPrev").onclick=()=>catStep(-1);$("cNext").onclick=()=>catStep(1);
-$("cats").onclick=e=>{const b=e.target.closest(".cat");if(b){ci=+b.dataset.i;build(false);if(AW()<=600)setTimeout(()=>menu(false),250);}};
+$("cats").onclick=e=>{const b=e.target.closest(".cat");if(b){ci=+b.dataset.i;trk("cat",CATS[ci]);build(false);if(AW()<=600)setTimeout(()=>menu(false),250);}};
 $("brand").onchange=e=>{brand=e.target.value;build(false);};
 $("sort").onchange=e=>{sort=+e.target.value;build(false);};
 function sfxUI(){lsUI();$("sfxBtn").classList.toggle("muted",!sfxOn);$("sfxBtn").title=T[L].sfx;$("sfxBtn").setAttribute("aria-pressed",sfxOn);}
@@ -1735,6 +1743,33 @@ const MYG={
   {h:"motocikl-qj-srk-600-naked",vin:"LBBPEK11*******6031",bought:"2026-06-21",warrM:36,km:3120,first:1000,every:6000,everyM:12,shop:["Синпекс Битола","Sinpeks Bitola"],parts:PF.srk600,
    log:[["2026-07-30",1040,"Прв сервис: масло, филтер за масло, проверка на електрика","First service: oil, oil filter, electrics check","Прв сервис","Масло 10W50 3 л; филтер за масло","Следно: замена на свеќички"]]}]}
 };
+let meBk=false;
+function meBkHtml(R){const bk=(ME.bk||[]).filter(b=>b.h===R.h&&(b.st==="ново"||b.st==="потврден"))[0];
+ if(bk)return '<div class="mbook '+(bk.st==="потврден"?"ok":"")+'"><b>📅 '+tx("Закажан: ","Booked: ")+meDate(bk.date)+' · '+tx(bk.slot==="утро"?"утро (8–12)":"попладне (12–16)",bk.slot==="утро"?"morning (8–12)":"afternoon (12–16)")+'</b><small>'+(bk.st==="потврден"?tx("✓ Потврдено од сервисот","✓ Confirmed by the service"):tx("⏳ Чека потврда од сервисот","⏳ Waiting for confirmation"))+(bk.note?' · '+esc(bk.note):'')+'</small></div><a class="mtel" href="tel:+38947208518">'+tx("Промена? Јави се","Change? Call")+' · 047 208 518</a>';
+ if(!meBk)return '<button class="mcall" type="button" id="mpBkOpen" style="width:100%;border:0;cursor:pointer">📅 '+tx("Закажи сервис онлајн","Book a service online")+'</button><a class="mtel" href="tel:+38947208518">'+tx("или јави се","or call")+' · 047 208 518</a>';
+ const t=new Date();t.setDate(t.getDate()+1);const mx=new Date();mx.setDate(mx.getDate()+60);const d=x=>x.toISOString().slice(0,10);
+ return '<div class="mbform"><label>'+tx("Ден","Day")+'<input type="date" id="bkDate" min="'+d(t)+'" max="'+d(mx)+'"></label><label>'+tx("Термин","Time")+'<select id="bkSlot"><option value="утро">'+tx("Утро 8–12","Morning 8–12")+'</option><option value="попладне">'+tx("Попладне 12–16","Afternoon 12–16")+'</option></select></label>'
+  +'<label class="w">'+tx("Телефон (незадолжително)","Phone (optional)")+'<input id="bkPhone" type="tel" inputmode="tel" maxlength="18" placeholder="07X XXX XXX"></label><label class="w">'+tx("Што треба да се направи?","What needs doing?")+'<textarea id="bkNote" maxlength="300" rows="2" placeholder="'+tx("на пр. редовен сервис, чука ланецот","e.g. regular service, chain noise")+'"></textarea></label>'
+  +'<div class="w mbbtn"><button class="mcall" type="button" id="bkSend" style="border:0;cursor:pointer;margin:0">'+tx("Испрати","Send")+'</button><button type="button" id="bkCancel" class="mtel" style="border:0;background:none;cursor:pointer">✕ '+tx("Откажи","Cancel")+'</button></div><div class="w mnote" id="bkMsg"></div></div>';}
+document.addEventListener("click",async e=>{const id=e.target.closest("button")&&e.target.closest("button").id;if(!id||!ME)return;
+ if(id==="mpBkOpen"){meBk=true;meRender();}
+ else if(id==="bkCancel"){meBk=false;meRender();}
+ else if(id==="bkSend"){const P=list[mi]||list[0],R=ME.motors.find(m=>m.h===(P&&P.handle))||ME.motors[0],m=$("bkMsg"),dt=$("bkDate").value;
+  if(!dt){m.textContent=tx("Избери ден.","Pick a day.");return}if(new Date(dt+"T12:00").getDay()===0){m.textContent=tx("Во недела сервисот не работи – избери друг ден.","The service is closed on Sunday – pick another day.");return}
+  const body={action:"book",code:ME.code,h:R.h,date:dt,slot:$("bkSlot").value,phone:$("bkPhone").value.replace(/[^\d+ ]/g,""),note:$("bkNote").value.trim()};trk("book",nm(P.name));
+  if(MYG[ME.code]){ME.bk=(ME.bk||[]).concat([{id:"demo",h:R.h,date:dt,slot:body.slot,st:"ново",note:""}]);meBk=false;meRender();return}
+  const b=$("bkSend");b.disabled=true;m.textContent=tx("Се испраќа…","Sending…");
+  try{const j=await mePost(body);if(!j.ok)throw new Error(j.err||"");ME.bk=j.bk;meCacheSet(ME.code,r=>r.bk=j.bk);meBk=false;meRender();}catch(x){b.disabled=false;m.textContent=(x.message||tx("Нема врска – пробај пак или јави се на 047 208 518.","No connection – try again or call 047 208 518."));}}
+ else if(id==="mpWallet"){const m=$("mpWalletM");trk("wallet","");if(MYG[ME.code]){m.textContent=tx("Во демо гаражата ова не е достапно – работи со вистинска картичка.","Not available in the demo garage – works with a real card.");return}
+  const w=window.open("about:blank","_blank");m.textContent=tx("Се подготвува картичката…","Preparing your card…");
+  try{const j=await mePost({action:"wallet",code:ME.code});if(!j.ok)throw new Error(j.err||"");if(w)w.location=j.url;else location.href=j.url;m.textContent="";}catch(x){if(w)w.close();m.textContent=x.message||tx("Нема врска – пробај пак.","No connection – try again.");}}
+});
+// ---------- аналитика ----------
+const AN={q:{},t:0,vt:0,src:/[?&]kiosk=/.test(location.search)?"kiosk":(matchMedia("(pointer:coarse)").matches?(Math.min(screen.width,screen.height)<600?"mobile":"tablet"):"desktop")};
+function trk(ev,it){try{if(location.protocol==="file:"&&!window.AN_TEST)return;const k=ev+"\u0001"+(it||"");AN.q[k]=(AN.q[k]||0)+1;if(!AN.t)AN.t=setTimeout(anFlush,20000);}catch(e){}}
+function anFlush(){clearTimeout(AN.t);AN.t=0;const ev=Object.entries(AN.q).map(([k,n])=>{const a=k.split("\u0001");return[a[0],a[1],n]});AN.q={};if(!ev.length)return;const body=JSON.stringify({action:"track",src:AN.src,ev});
+ try{if(!(navigator.sendBeacon&&navigator.sendBeacon(MG_API,new Blob([body],{type:"text/plain;charset=utf-8"}))))fetch(MG_API,{method:"POST",mode:"no-cors",keepalive:true,headers:{"Content-Type":"text/plain;charset=utf-8"},body});}catch(e){}}
+addEventListener("pagehide",anFlush);document.addEventListener("visibilitychange",()=>{if(document.hidden)anFlush()});
 const STYPE_EN={"Прв сервис":"First service","Редовен сервис":"Regular service","Гаранциска поправка":"Warranty repair","Вонреден сервис":"Extra service"};
 function meDate(d){const [y,m,dd]=d.split("-");return dd+"."+m+"."+y;}
 function addM(d,m){const t=new Date(d);t.setMonth(t.getMonth()+m);return t.toISOString().slice(0,10);}
@@ -1746,13 +1781,13 @@ function meRender(){if(!ME)return;const P=list[mi]||list[0];if(!P)return;const R
  const fg=$("mpForget");fg.textContent=tx("Заборави ме","Forget me");let saved="";try{saved=localStorage.getItem("sm-mycode")||""}catch(e){}fg.hidden=saved!==ME.code;
  $("meExit").textContent="⟵ "+tx("Излез од мојата гаража","Leave my garage");
  const tb=document.querySelectorAll(".mtabs button");[tx("Мотор","Bike"),tx("Сервис","Service"),tx("Делови","Parts")].forEach((t,k)=>{tb[k].textContent=t;tb[k].classList.toggle("on",k===meTab);});
- const today=new Date(),wEnd=addM(R.bought,R.warrM),wTot=new Date(wEnd)-new Date(R.bought),wUsed=Math.min(1,Math.max(0,(today-new Date(R.bought))/wTot));
+ const today=new Date(),wEnd=addM(R.bought,R.warrM),wDl=Math.ceil((new Date(wEnd)-today)/864e5),wTot=new Date(wEnd)-new Date(R.bought),wUsed=Math.min(1,Math.max(0,(today-new Date(R.bought))/wTot));
  const lg=R.log,lastKm=lg.length?lg[lg.length-1][1]:0,nextKm=lg.length?Math.ceil((lastKm+R.every)/100)*100:R.first,lastD=lg.length?lg[lg.length-1][0]:R.bought,nextD=addM(lastD,lg.length?R.everyM:1);
  const kmPct=Math.min(1,Math.max(0,(R.km-lastKm)/(nextKm-lastKm||1)));let h="";const shop=tx(R.shop[0],R.shop[1]);
  if(meTab===0){h='<div class="mrow"><span>'+tx("Модел","Model")+'</span><b>'+esc(nm(P.name))+'</b></div><div class="mrow"><span>'+tx("Број на рама","Frame no.")+'</span><b>'+R.vin+'</b></div>'+(R.eng?'<div class="mrow"><span>'+tx("Број на мотор","Engine no.")+'</span><b>'+esc(R.eng)+'</b></div>':'')+(R.color||R.year?'<div class="mrow"><span>'+tx("Боја / година","Colour / year")+'</span><b>'+esc([R.color,R.year].filter(Boolean).join(" · "))+'</b></div>':'')+'<div class="mrow"><span>'+tx("Купен","Bought")+'</span><b>'+meDate(R.bought)+' · '+esc(shop)+'</b></div><div class="mrow"><span>'+tx("Километража","Mileage")+'</span><b>'+nf(R.km)+' km</b></div>'
-  +'<div class="mrow" style="display:block;border:0"><span>'+tx("Гаранција до ","Warranty until ")+meDate(wEnd)+'</span><div class="mbar"><i style="width:'+Math.round((1-wUsed)*100)+'%"></i></div><div class="mnote">'+tx("Преостануваат ","Remaining: ")+Math.max(0,Math.round((new Date(wEnd)-today)/864e5/30.4))+tx(" месеци"," months")+'</div></div>'
-  +'<div class="mrow" style="display:block;border:0"><span>'+tx("Следен сервис: ","Next service: ")+nf(nextKm)+' km '+tx("или","or")+' '+meDate(nextD)+'</span><div class="mbar"><i style="width:'+Math.round(kmPct*100)+'%"></i></div><div class="mnote">'+tx("Уште ","")+nf(Math.max(0,nextKm-R.km))+tx(" km"," km to go")+'</div></div>';}
- else if(meTab===1){h='<div class="mserv next"><b>'+tx("Следен: ","Next: ")+nf(nextKm)+' km / '+meDate(nextD)+'</b><small>'+tx("Редовен сервис на секои ","Regular service every ")+nf(R.every)+' km '+tx("или ","or ")+R.everyM+tx(" месеци"," months")+'</small></div>'+(lg.length?lg.slice().reverse().map(e=>'<div class="mserv"><b>'+(e[4]?'<i class="mtype">'+esc(tx(e[4],STYPE_EN[e[4]]||e[4]))+'</i>':'')+meDate(e[0])+' · '+nf(e[1])+' km</b><small>'+esc(tx(e[2],e[3]))+'</small>'+(e[5]?'<small class="mx">'+tx("Делови: ","Parts: ")+esc(e[5])+'</small>':'')+(e[6]?'<small class="mx">'+tx("Препорака: ","Recommended: ")+esc(e[6])+'</small>':'')+'</div>').join(""):'<p class="mnote" style="font-size:14px">'+tx("Сè уште нема сервиси.","No services yet.")+'</p>')+'<a class="mcall" href="tel:+38947208518">'+tx("Закажи сервис","Book a service")+' · 047 208 518</a>';}
+  +'<div class="mrow" style="display:block;border:0"><span>'+tx("Гаранција до ","Warranty until ")+meDate(wEnd)+'</span><div class="mbar"><i style="width:'+Math.round((1-wUsed)*100)+'%"></i></div><div class="mnote">'+(wDl<0?tx("Гаранцијата истече","Warranty has expired"):wDl<=30?'':tx("Преостануваат ","Remaining: ")+Math.max(0,Math.round(wDl/30.4))+tx(" месеци"," months"))+'</div>'+(wDl>=0&&wDl<=30?'<div class="mwarn">⚠ '+tx("Гаранцијата истекува за "+wDl+(wDl===1?" ден":" дена")+". Закажи проверка во сервис додека е под гаранција.","Warranty expires in "+wDl+(wDl===1?" day":" days")+". Book a check-up while it is still covered.")+'</div>':'')+'</div>'
+  +'<div class="mrow" style="display:block;border:0"><span>'+tx("Следен сервис: ","Next service: ")+nf(nextKm)+' km '+tx("или","or")+' '+meDate(nextD)+'</span><div class="mbar"><i style="width:'+Math.round(kmPct*100)+'%"></i></div><div class="mnote">'+tx("Уште ","")+nf(Math.max(0,nextKm-R.km))+tx(" km"," km to go")+'</div></div>'+'<button class="mwallet" type="button" id="mpWallet"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="15" rx="3" fill="#4285f4"/><rect x="2" y="8" width="20" height="4" fill="#34a853"/><rect x="2" y="12" width="20" height="4" fill="#fbbc04"/><rect x="2" y="16" width="20" height="4" rx="2" fill="#ea4335"/></svg>'+tx("Додај во Google Wallet","Add to Google Wallet")+'</button><div class="mnote" id="mpWalletM" style="text-align:center"></div>';}
+ else if(meTab===1){h='<div class="mserv next"><b>'+tx("Следен: ","Next: ")+nf(nextKm)+' km / '+meDate(nextD)+'</b><small>'+tx("Редовен сервис на секои ","Regular service every ")+nf(R.every)+' km '+tx("или ","or ")+R.everyM+tx(" месеци"," months")+'</small></div>'+(lg.length?lg.slice().reverse().map(e=>'<div class="mserv"><b>'+(e[4]?'<i class="mtype">'+esc(tx(e[4],STYPE_EN[e[4]]||e[4]))+'</i>':'')+meDate(e[0])+' · '+nf(e[1])+' km</b><small>'+esc(tx(e[2],e[3]))+'</small>'+(e[5]?'<small class="mx">'+tx("Делови: ","Parts: ")+esc(e[5])+'</small>':'')+(e[6]?'<small class="mx">'+tx("Препорака: ","Recommended: ")+esc(e[6])+'</small>':'')+'</div>').join(""):'<p class="mnote" style="font-size:14px">'+tx("Сè уште нема сервиси.","No services yet.")+'</p>')+meBkHtml(R);}
  else{const ps=all.filter(p=>p.cat==="parts"&&R.parts(p));h=ps.length?ps.map(p=>'<a class="mpart" href="'+p.url+'" target="_blank" rel="noopener"><b>'+esc(nm(p.name))+'</b><span>'+(p.price?nf(p.price)+tx(' ден.',' MKD'):'')+'</span></a>').join(""):'<p class="mnote" style="font-size:14px">'+tx("Делови за овој модел наскоро ќе бидат во каталогот. Нарачката е можна преку телефон.","Parts for this model are coming to the catalog soon. You can order by phone.")+'</p><a class="mcall" href="tel:+38947208518">'+tx("Нарачај делови","Order parts")+' · 047 208 518</a>';}
  $("mpBody").innerHTML=h;}
 function avKey(){return "sm-av-"+(ME&&ME.code);}
@@ -1824,7 +1859,7 @@ function mePartsFn(p){const nm0=p.name.replace(new RegExp("^"+p.brand+"\\s+","i"
 function mePost(body){return fetch(MG_API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)}).then(r=>r.text()).then(t=>JSON.parse(t));}
 function meCacheSet(c,fn){try{const o=JSON.parse(localStorage.getItem("sm-mc-"+c)||"null");if(o&&o.r){fn(o.r);localStorage.setItem("sm-mc-"+c,JSON.stringify(o));}}catch(e){}}
 function meSaveGender(g){if(!ME)return;ME.theme=g;const c=ME.code;if(!c)return;try{localStorage.setItem("sm-th-"+c,g)}catch(e){}if(MYG[c])return;meCacheSet(c,r=>r.theme=g);mePost({action:"ptheme",code:c,theme:g}).catch(()=>{});}
-function meFromApi(r){return{av:r.av||null,theme:r.theme||"",gender:r.gender||"",owner:r.owner||r.ownerEn,ownerEn:r.ownerEn||r.owner,motors:(r.motors||[]).map(m=>{const p=all.find(q=>q.handle===m.h);if(!p)return null;const iv=meInterval(p);
+function meFromApi(r){return{bk:r.bk||[],av:r.av||null,theme:r.theme||"",gender:r.gender||"",owner:r.owner||r.ownerEn,ownerEn:r.ownerEn||r.owner,motors:(r.motors||[]).map(m=>{const p=all.find(q=>q.handle===m.h);if(!p)return null;const iv=meInterval(p);
  return{h:m.h,vin:m.vin,bought:m.bought,warrM:m.warrM||24,km:m.km||0,first:iv[0],every:iv[1],everyM:iv[2],shop:[m.shop||"",SHOP_EN[m.shop]||m.shop||""],parts:mePartsFn(p),eng:m.eng||"",color:m.color||"",year:m.year||"",log:(m.log||[]).map(l=>[l[0],l[1],l[2],l[3]||l[2],l[5]||"",l[6]||"",l[7]||""])};}).filter(Boolean)};}
 function remCode(){try{return localStorage.getItem("sm-mycode")||""}catch(e){return ""}}
 (function(){const kp=$("kp"),keys=$("kpKeys"),L1=$("kpL1"),L2=$("kpL2"),lcd=$("kpLcd"),led=$("kpLed");let code="",busy=false;
@@ -1842,7 +1877,7 @@ function remCode(){try{return localStorage.getItem("sm-mycode")||""}catch(e){ret
  function check(){if(busy)return;const c=code;const R=MYG[c];
   if(R&&R.motors.some(m=>all.some(p=>p.handle===m.h))){grant(R,c);return;}
   if(c.length!==8||!luhn(c)){deny(tx("ПОГРЕШЕН КОД","WRONG CODE"));return;}
-  const cached=meCached(c);if(cached){const R0=meFromApi(cached);if(R0.motors.length){grant(R0,c);meFetch(c).then(r=>{if(!(ME&&ME.code===c)||!r)return;if(r.ok){const R1=meFromApi(r);R1.code=c;if(R1.motors.length){const avc=JSON.stringify(ME.av)!==JSON.stringify(R1.av);Object.assign(ME,R1);catTag();if(avc)avApply();return;}}if(!r.err){try{if(remCode()===c)localStorage.removeItem("sm-mycode")}catch(e){}closeGarage();}}).catch(()=>{});return;}}
+  const cached=meCached(c);if(cached){const R0=meFromApi(cached);if(R0.motors.length){grant(R0,c);meFetch(c).then(r=>new Promise(ok=>setTimeout(()=>ok(r),ME&&ME.code===c?0:1400))).then(r=>{if(!(ME&&ME.code===c)||!r)return;if(r.ok){const R1=meFromApi(r);R1.code=c;if(R1.motors.length){const avc=JSON.stringify(ME.av)!==JSON.stringify(R1.av);Object.assign(ME,R1);catTag();meRender();if(avc)avApply();return;}}if(!r.err){try{if(remCode()===c)localStorage.removeItem("sm-mycode")}catch(e){}closeGarage();}}).catch(()=>{});return;}}
   busy=true;L1.textContent=tx("ПРОВЕРУВАМ...","CHECKING...");lcd.classList.remove("err");
   meFetch(c).then(r=>{if(r&&r.ok){const R2=meFromApi(r);if(R2.motors.length){grant(R2,c);return;}deny(tx("НЕМА МОТОР","NO BIKE"));}
    else if(r&&r.status==="free")deny(tx("НЕАКТИВНА КАРТИЧКА","CARD NOT ACTIVE"));
@@ -1859,7 +1894,7 @@ function remCode(){try{return localStorage.getItem("sm-mycode")||""}catch(e){ret
  $("myKey").classList.toggle("rem",!!remCode());
  try{const q=new URLSearchParams(location.search).get("kod");if(q)setTimeout(()=>open(q),900);}catch(e){}
 })();
-function enterMe(R){ME=R;meTab=0;setTimeout(avApply,0);let th="";try{th=localStorage.getItem("sm-th-"+R.code)||""}catch(e){}th=R.theme||th||R.gender;if(th==="f"||th==="m"){const want=th==="f",pk=document.documentElement.classList.contains("pink");if(want!==pk){document.documentElement.classList.toggle("pink",want);try{localStorage.setItem("sinpeks-moto-neon",want?"pink":"green")}catch(e){}themeUI();}}const G=$("garage");
+function enterMe(R){ME=R;meTab=0;meBk=false;trk("mg","");setTimeout(avApply,0);let th="";try{th=localStorage.getItem("sm-th-"+R.code)||""}catch(e){}th=R.theme||th||R.gender;if(th==="f"||th==="m"){const want=th==="f",pk=document.documentElement.classList.contains("pink");if(want!==pk){document.documentElement.classList.toggle("pink",want);try{localStorage.setItem("sinpeks-moto-neon",want?"pink":"green")}catch(e){}themeUI();}}const G=$("garage");
  if(opened){build(false);return;}
  G.classList.add("notr");build(false);setTimeout(()=>G.classList.remove("notr"),60);openGarage();}
 
