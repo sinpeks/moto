@@ -444,7 +444,7 @@ html:not(.light) .smoke i{background:radial-gradient(circle,rgba(200,200,195,.7)
 #garage.sideM .nsM{opacity:1}
 .avImg{filter:drop-shadow(0 0 10px color-mix(in srgb,var(--neonc) 55%,transparent))}.avImg:not(.on){display:none}.meLogo.off{display:none}.meLogo{opacity:.38;filter:brightness(.8) drop-shadow(0 0 5px color-mix(in srgb,var(--neonc) 55%,transparent))}.meSignT,.meOwnerT{display:none}html.pink .meTube{fill:#fff0fb}
 .meTop{display:none;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-2deg);font:400 clamp(26px,2.8cqw,44px)/1 "AnotherTag","Rubik Spray Paint","Permanent Marker",sans-serif;color:#fff;white-space:nowrap;pointer-events:none;text-shadow:0 0 2px #fff,0 0 8px var(--neonc),0 0 18px var(--neonc)}
-#app.cMe .meTop{display:block;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-2deg);text-align:center;overflow:hidden;text-overflow:ellipsis;padding:0 6px;z-index:2;font-size:clamp(38px,4.2cqw,66px);line-height:1;margin:0}#app.cMe .ttl{flex:none}
+#app.cMe .meTop{display:block;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-2deg);text-align:center;overflow:visible;padding:0 6px;z-index:2;background:none;border:0;box-shadow:none;font-size:clamp(38px,4.2cqw,66px);line-height:1;margin:0}#app.cMe .ttl{flex:none}
 .mePanel header b#mpOwner{display:none}
 .mePanel{overflow:visible!important}
 .meName{display:none;position:absolute;left:6px;bottom:calc(100% + 14px);text-align:left;transform-origin:0 100%;font:400 clamp(44px,4.6cqw,74px)/1 "AnotherTag","Rubik Spray Paint",sans-serif;color:#fff;transform:rotate(-7deg);pointer-events:none;white-space:nowrap;text-shadow:0 0 2px #fff,0 0 8px var(--neonc),0 0 20px var(--neonc),0 0 40px color-mix(in srgb,var(--neonc) 60%,transparent)}
@@ -461,6 +461,7 @@ html:not(.light) .smoke i{background:radial-gradient(circle,rgba(200,200,195,.7)
 .mePanel header b{order:2;width:100%}
 .mdemo{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .mforget{border:0;background:none;color:#aeb5ba;text-decoration:underline;font:600 12px "Saira Condensed",sans-serif;cursor:pointer}
+.kpother{display:block;margin:12px auto 0;padding:7px 12px;border-radius:7px;border:1px solid #6b747b;background:#1a1d20;color:#e8ecef;font:400 8px "Press Start 2P",monospace;cursor:pointer}.kpother:hover{border-color:var(--neonc);color:var(--neonc)}.kpother[hidden]{display:none}
 .kprem{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:14px;cursor:pointer;font:400 9px "Press Start 2P",monospace;color:#cfd6dc;user-select:none}
 .kprem input{position:absolute;opacity:0;pointer-events:none}
 .kpbox{width:16px;height:16px;border:2px solid #cfd6dc;border-radius:2px;display:grid;place-items:center;box-shadow:inset 0 0 0 2px #22262a}
@@ -1207,6 +1208,7 @@ html.light .menuBtn{border-color:#b9bcc0}
   <div class="kptop"><span class="kpbrand">SINPEKS · SECURE</span><span class="kpled" id="kpLed"></span></div>
   <div class="kplcd" id="kpLcd"><div class="kpl1" id="kpL1">ВНЕСИ КОД</div><div class="kpl2" id="kpL2">____-____</div></div>
   <div class="kpkeys" id="kpKeys"></div>
+  <button class="kpother" id="kpOther" type="button" hidden>ВНЕСИ ДРУГ КОД</button>
   <label class="kprem"><input type="checkbox" id="kpRem"><span class="kpbox"></span><span id="kpRemT">ЗАПАМТИ МЕ</span></label>
   <div class="kphint" id="kpHint">Кодот е на твојата Sinpeks картичка</div>
   <button class="kpx" id="kpX" type="button" aria-label="Затвори">✕</button>
@@ -1303,7 +1305,7 @@ function texts(){
  $("brand").innerHTML='<option value="">'+esc(T[L].allb)+'</option>'+brands.map(b=>'<option'+(b===brand?" selected":"")+'>'+esc(b)+'</option>').join("");
  $("sort").innerHTML=["s0","s1","s2","s4","s5","s3"].map((k,i)=>'<option value="'+({s0:0,s1:1,s2:2,s3:3,s4:4,s5:5})[k]+'"'+(({s0:0,s1:1,s2:2,s3:3,s4:4,s5:5})[k]===sort?" selected":"")+'>'+esc(T[L][k])+'</option>').join("");
  $("sQ").placeholder=T[L].sph;musUI();themeUI();if(window.sfxUI)sfxUI();
- $("foot").textContent=T[L].drag;{const en=L==="en";$("mkScr").innerHTML=en?"MY<br>GARAGE":"МОЈА<br>ГАРАЖА";$("mkLbl").textContent=en?"ENTER CODE":"ВНЕСИ КОД";$("myKey").setAttribute("aria-label",en?"My garage – enter code":"Моја гаража – внеси код");$("kpRemT").textContent=en?"REMEMBER ME":"ЗАПАМТИ МЕ";$("kpHint").textContent=en?"The code is on your Sinpeks card":"Кодот е на твојата Sinpeks картичка";const l1=$("kpL1");if(/ВНЕСИ КОД|ENTER CODE/.test(l1.textContent))l1.textContent=en?"ENTER CODE":"ВНЕСИ КОД";}if(ME)setTimeout(()=>{catTag();},0);
+ $("foot").textContent=T[L].drag;{const en=L==="en";$("mkScr").innerHTML=en?"MY<br>GARAGE":"МОЈА<br>ГАРАЖА";$("mkLbl").textContent=en?"ENTER CODE":"ВНЕСИ КОД";$("myKey").setAttribute("aria-label",en?"My garage – enter code":"Моја гаража – внеси код");$("kpRemT").textContent=en?"REMEMBER ME":"ЗАПАМТИ МЕ";$("kpOther").textContent=en?"ENTER ANOTHER CODE":"ВНЕСИ ДРУГ КОД";$("kpHint").textContent=en?"The code is on your Sinpeks card":"Кодот е на твојата Sinpeks картичка";const l1=$("kpL1");if(/ВНЕСИ КОД|ENTER CODE/.test(l1.textContent))l1.textContent=en?"ENTER CODE":"ВНЕСИ КОД";}if(ME)setTimeout(()=>{catTag();},0);
  if(list.length){info();posters();}renderCats();}
 
 // ---------- product display ----------
@@ -1616,7 +1618,7 @@ function themeFx(){const g=$("garage");
  const sp=$("splash");sp.innerHTML="";for(let i=0;i<9;i++){const b=document.createElement("i");const r=20+Math.random()*45;Object.assign(b.style,{width:r+"%",height:r+"%",left:(Math.random()*80)+"%",top:(Math.random()*70)+"%",animationDelay:(i*.05)+"s"});sp.appendChild(b);}
  setTimeout(()=>sp.innerHTML="",1300);
  const out=S();if(out){const T0=ac.currentTime,n=noise(.6),f=ac.createBiquadFilter(),gg=ac.createGain();f.type="highpass";f.frequency.value=2500;gg.gain.setValueAtTime(.35,T0);gg.gain.exponentialRampToValueAtTime(.001,T0+.55);n.connect(f).connect(gg).connect(out);n.start(T0);}}
-["thm","thm0"].forEach(id=>$(id).onclick=()=>{themeFx();const pk=document.documentElement.classList.toggle("pink");try{localStorage.setItem("sinpeks-moto-neon",pk?"pink":"green")}catch(e){}themeUI();});
+["thm","thm0"].forEach(id=>$(id).onclick=()=>{themeFx();const pk=document.documentElement.classList.toggle("pink");try{localStorage.setItem("sinpeks-moto-neon",pk?"pink":"green")}catch(e){}themeUI();if(ME)meSaveGender(pk?"f":"m");});
 
 // search
 const CYR={а:"a",б:"b",в:"v",г:"g",д:"d",ѓ:"gj",е:"e",ж:"z",з:"z",ѕ:"dz",и:"i",ј:"j",к:"k",л:"l",љ:"lj",м:"m",н:"n",њ:"nj",о:"o",п:"p",р:"r",с:"s",т:"t",ќ:"kj",у:"u",ф:"f",х:"h",ц:"c",ч:"c",џ:"dz",ш:"s"};
@@ -1752,6 +1754,7 @@ function meRender(){if(!ME)return;const P=list[mi]||list[0];if(!P)return;const R
  $("mpBody").innerHTML=h;}
 function avKey(){return "sm-av-"+(ME&&ME.code);}
 function avApply(){let v=null;try{v=JSON.parse(localStorage.getItem(avKey())||"null")}catch(e){}
+ const sv=ME&&ME.av;if(ME&&ME.code&&!MYG[ME.code]){if(!sv)v=null;else if(!v||v.id!==sv.id)v={m:sv.m,f:sv.f,id:sv.id};}
  document.querySelectorAll(".avImg").forEach(im=>{im.setAttribute("href",v?(im.dataset.v==="f"?v.f:v.m):"data:,");im.classList.toggle("on",!!v);});document.querySelectorAll(".meLogo").forEach(im=>im.classList.toggle("off",!!v));}
 function avStylize(img,hex){const W=1040,H=590,c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");
  let BG=[0,0,0];{const t=document.createElement("canvas");t.width=t.height=24;const tx2=t.getContext("2d");tx2.drawImage(img,0,0,24,24);const q=tx2.getImageData(0,0,24,24).data;let r=0,g2=0,b2=0,n=0;for(let i=0;i<24;i++)for(const [u,v] of [[i,0],[i,23],[0,i],[23,i]]){const o=(v*24+u)*4;r+=q[o];g2+=q[o+1];b2+=q[o+2];n++;}BG=[r/n,g2/n,b2/n];x.fillStyle="rgb("+(r/n|0)+","+(g2/n|0)+","+(b2/n|0)+")";x.fillRect(0,0,W,H);}
@@ -1785,14 +1788,19 @@ window._avS=avStylize;
   $("avStd").innerHTML=(L==="en"?["JPG, PNG or WEBP, up to 8 MB","At least 800 × 800 pixels","Face and shoulders in the middle, looking at the camera","Plain, light background with no other people","Good light, no strong shadows or filters","The photo is turned into a neon graffiti and stays on this device (demo)"]:["JPG, PNG или WEBP, до 8 MB","Најмалку 800 × 800 пиксели","Лице и раменици во средина, гледаш кон камерата","Еднобојна, светла позадина, без други луѓе","Добро осветлување, без силни сенки и филтри","Сликата станува неонски графит и останува само на овој уред (демо)"]).map(t=>"<li>"+esc(t)+"</li>").join("");}
  function prev(u){const im=new Image();im.onload=()=>{cx.clearRect(0,0,cv.width,cv.height);cx.drawImage(im,0,0,cv.width,cv.height);$("avEmpty").hidden=true;};im.src=u;}
  function open(){stdTxt();pend=null;$("avSave").disabled=true;cx.clearRect(0,0,cv.width,cv.height);let v=null;try{v=JSON.parse(localStorage.getItem(avKey())||"null")}catch(e){}
-  $("avEmpty").hidden=!!v;$("avEmpty").textContent=tx("Избери слика","Choose a photo");if(v)prev(document.documentElement.classList.contains("pink")?v.f:v.m);m.hidden=false;}
+  if(!v&&ME&&ME.av)v=ME.av;$("avEmpty").hidden=!!v;$("avEmpty").textContent=tx("Избери слика","Choose a photo");if(v)prev(document.documentElement.classList.contains("pink")?v.f:v.m);m.hidden=false;}
  $("mpAv").onclick=open;$("avX").onclick=()=>m.hidden=true;m.onclick=e=>{if(e.target===m)m.hidden=true;};
  fi.onchange=()=>{const f=fi.files[0];fi.value="";if(!f)return;if(f.size>8*1024*1024){alert(tx("Сликата е поголема од 8 MB.","The photo is larger than 8 MB."));return;}
   const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>{if(Math.min(im.width,im.height)<400){$("avEmpty").hidden=false;$("avEmpty").textContent=tx("Сликата е премала","Photo is too small");return;}
    pend={m:avStylize(im,"#39ff14"),f:avStylize(im,"#ff2bd6")};prev(document.documentElement.classList.contains("pink")?pend.f:pend.m);$("avSave").disabled=false;};im.src=rd.result;};rd.readAsDataURL(f);};
- $("avSave").onclick=()=>{if(!pend)return;try{localStorage.setItem(avKey(),JSON.stringify(pend))}catch(e){alert(tx("Нема доволно простор за зачувување на сликата.","Not enough storage to save the photo."));return;}
+ $("avSave").onclick=async()=>{if(!pend)return;const btn=$("avSave"),c=ME&&ME.code;
+  if(c&&!MYG[c]){const o=btn.textContent;btn.disabled=true;btn.textContent=tx("Се зачувува…","Saving…");
+   try{const r=await mePost({action:"pavatar",code:c,m:pend.m,f:pend.f});if(!r||!r.ok)throw 0;ME.av=r.av;pend.id=r.av.id;meCacheSet(c,x=>x.av=r.av);}
+   catch(e){btn.disabled=false;btn.textContent=o;alert(tx("Графитот не се зачува – провери ја врската и пробај пак.","The graffiti was not saved – check the connection and try again."));return;}
+   btn.textContent=o;}
+  try{localStorage.setItem(avKey(),JSON.stringify(pend))}catch(e){}
   avApply();m.hidden=true;const G=$("garage");G.classList.remove("avIn");void G.offsetWidth;G.classList.add("avIn");setTimeout(()=>G.classList.remove("avIn"),1000);try{zap()}catch(e){}};
- $("avDel").onclick=()=>{try{localStorage.removeItem(avKey())}catch(e){}avApply();m.hidden=true;};
+ $("avDel").onclick=()=>{try{localStorage.removeItem(avKey())}catch(e){}const c=ME&&ME.code;if(c&&!MYG[c]&&ME.av){ME.av=null;meCacheSet(c,x=>x.av=null);mePost({action:"pavatarDel",code:c}).catch(()=>{});}avApply();m.hidden=true;};
 })();
 $("mpForget").onclick=()=>{try{localStorage.removeItem("sm-mycode")}catch(e){}$("myKey").classList.remove("rem");meRender();};
 document.querySelectorAll(".mtabs button").forEach(b=>b.onclick=()=>{meTab=+b.dataset.m;meRender();try{swClick(1.1)}catch(e){}});
@@ -1810,7 +1818,10 @@ const SHOP_EN={"Синпекс Битола":"Sinpeks Bitola","Синпекс С
 function meInterval(p){const cc=num(p.cc)||0;if(p.cat==="electric")return[1000,5000,12];if(p.cat==="atv")return[1000,3000,6];if(p.cat==="moped"||p.cat==="scooter"||cc<=50)return[500,2000,6];if(cc>300)return[1000,6000,12];return[1000,3000,6];}
 function mePartsFn(p){const nm0=p.name.replace(new RegExp("^"+p.brand+"\\s+","i"),"");const w=(nm0.match(/[A-Za-z]{3,}/)||[])[0],n=(nm0.match(/\b\d{2,4}\b/)||[])[0];if(!w)return()=>false;const kw=new RegExp(w,"i");
  const withN=all.filter(q=>q.cat==="parts"&&kw.test(q.name)&&n&&q.name.includes(n));return withN.length?(q=>kw.test(q.name)&&q.name.includes(n)):(q=>kw.test(q.name));}
-function meFromApi(r){return{gender:r.gender||"",owner:r.owner||r.ownerEn,ownerEn:r.ownerEn||r.owner,motors:(r.motors||[]).map(m=>{const p=all.find(q=>q.handle===m.h);if(!p)return null;const iv=meInterval(p);
+function mePost(body){return fetch(MG_API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)}).then(r=>r.text()).then(t=>JSON.parse(t));}
+function meCacheSet(c,fn){try{const o=JSON.parse(localStorage.getItem("sm-mc-"+c)||"null");if(o&&o.r){fn(o.r);localStorage.setItem("sm-mc-"+c,JSON.stringify(o));}}catch(e){}}
+function meSaveGender(g){if(!ME)return;ME.theme=g;const c=ME.code;if(!c)return;try{localStorage.setItem("sm-th-"+c,g)}catch(e){}if(MYG[c])return;meCacheSet(c,r=>r.theme=g);mePost({action:"ptheme",code:c,theme:g}).catch(()=>{});}
+function meFromApi(r){return{av:r.av||null,theme:r.theme||"",gender:r.gender||"",owner:r.owner||r.ownerEn,ownerEn:r.ownerEn||r.owner,motors:(r.motors||[]).map(m=>{const p=all.find(q=>q.handle===m.h);if(!p)return null;const iv=meInterval(p);
  return{h:m.h,vin:m.vin,bought:m.bought,warrM:m.warrM||24,km:m.km||0,first:iv[0],every:iv[1],everyM:iv[2],shop:[m.shop||"",SHOP_EN[m.shop]||m.shop||""],parts:mePartsFn(p),log:(m.log||[]).map(l=>[l[0],l[1],l[2],l[3]||l[2]])};}).filter(Boolean)};}
 function remCode(){try{return localStorage.getItem("sm-mycode")||""}catch(e){return ""}}
 (function(){const kp=$("kp"),keys=$("kpKeys"),L1=$("kpL1"),L2=$("kpL2"),lcd=$("kpLcd"),led=$("kpLed");let code="",busy=false;
@@ -1828,15 +1839,16 @@ function remCode(){try{return localStorage.getItem("sm-mycode")||""}catch(e){ret
  function check(){if(busy)return;const c=code;const R=MYG[c];
   if(R&&R.motors.some(m=>all.some(p=>p.handle===m.h))){grant(R,c);return;}
   if(c.length!==8||!luhn(c)){deny(tx("ПОГРЕШЕН КОД","WRONG CODE"));return;}
-  const cached=meCached(c);if(cached){const R0=meFromApi(cached);if(R0.motors.length){grant(R0,c);meFetch(c).then(r=>{if(!(ME&&ME.code===c)||!r)return;if(r.ok){const R1=meFromApi(r);R1.code=c;if(R1.motors.length){Object.assign(ME,R1);catTag();return;}}if(!r.err){try{if(remCode()===c)localStorage.removeItem("sm-mycode")}catch(e){}closeGarage();}}).catch(()=>{});return;}}
+  const cached=meCached(c);if(cached){const R0=meFromApi(cached);if(R0.motors.length){grant(R0,c);meFetch(c).then(r=>{if(!(ME&&ME.code===c)||!r)return;if(r.ok){const R1=meFromApi(r);R1.code=c;if(R1.motors.length){const avc=JSON.stringify(ME.av)!==JSON.stringify(R1.av);Object.assign(ME,R1);catTag();if(avc)avApply();return;}}if(!r.err){try{if(remCode()===c)localStorage.removeItem("sm-mycode")}catch(e){}closeGarage();}}).catch(()=>{});return;}}
   busy=true;L1.textContent=tx("ПРОВЕРУВАМ...","CHECKING...");lcd.classList.remove("err");
   meFetch(c).then(r=>{if(r&&r.ok){const R2=meFromApi(r);if(R2.motors.length){grant(R2,c);return;}deny(tx("НЕМА МОТОР","NO BIKE"));}
    else if(r&&r.status==="free")deny(tx("НЕАКТИВНА КАРТИЧКА","CARD NOT ACTIVE"));
    else if(r&&r.err==="busy")deny(tx("ПРОБАЈ ПОДОЦНА","TRY LATER"));
    else deny(tx("ПОГРЕШЕН КОД","WRONG CODE"));}).catch(()=>deny(tx("НЕМА ВРСКА","NO CONNECTION")));}
- function open(pre){reset();kp.hidden=false;meWarmup();if(pre){code=(""+pre).replace(/\D/g,"").slice(0,8);draw();if(code.length===8)setTimeout(check,500);}}
+ function open(pre){reset();kp.hidden=false;meWarmup();$("kpOther").hidden=!remCode();if(pre){code=(""+pre).replace(/\D/g,"").slice(0,8);draw();if(code.length===8)L1.textContent=tx("ПРИТИСНИ OK","PRESS OK");}}
  function close(){kp.hidden=true;}
  window.kpOpen=open;
+ $("kpOther").onclick=()=>{try{localStorage.removeItem("sm-mycode")}catch(e){}$("myKey").classList.remove("rem");$("kpOther").hidden=true;$("kpRem").checked=false;code="";busy=false;lcd.classList.remove("err","ok");L1.textContent=tx("ВНЕСИ КОД","ENTER CODE");draw();tone(330,.08);};
  keys.onclick=e=>{unlockA();const b=e.target.closest("button");if(b)press(b.dataset.k);};
  $("kpX").onclick=close;kp.onclick=e=>{if(e.target===kp)close();};
  addEventListener("keydown",e=>{if(kp.hidden)return;e.stopPropagation();if(/^[0-9]$/.test(e.key))press(e.key);else if(e.key==="Enter")press("#");else if(e.key==="Backspace"){code=code.slice(0,-1);tone(330,.05);draw();}else if(e.key==="Escape")close();},true);
@@ -1844,7 +1856,7 @@ function remCode(){try{return localStorage.getItem("sm-mycode")||""}catch(e){ret
  $("myKey").classList.toggle("rem",!!remCode());
  try{const q=new URLSearchParams(location.search).get("kod");if(q)setTimeout(()=>open(q),900);}catch(e){}
 })();
-function enterMe(R){ME=R;meTab=0;setTimeout(avApply,0);if(R.gender==="f"||R.gender==="m"){const want=R.gender==="f",pk=document.documentElement.classList.contains("pink");if(want!==pk){document.documentElement.classList.toggle("pink",want);try{localStorage.setItem("sinpeks-moto-neon",want?"pink":"green")}catch(e){}themeUI();}}const G=$("garage");
+function enterMe(R){ME=R;meTab=0;setTimeout(avApply,0);let th="";try{th=localStorage.getItem("sm-th-"+R.code)||""}catch(e){}th=R.theme||th||R.gender;if(th==="f"||th==="m"){const want=th==="f",pk=document.documentElement.classList.contains("pink");if(want!==pk){document.documentElement.classList.toggle("pink",want);try{localStorage.setItem("sinpeks-moto-neon",want?"pink":"green")}catch(e){}themeUI();}}const G=$("garage");
  if(opened){build(false);return;}
  G.classList.add("notr");build(false);setTimeout(()=>G.classList.remove("notr"),60);openGarage();}
 
