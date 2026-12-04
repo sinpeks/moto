@@ -2535,10 +2535,12 @@ async function post(body,ms){const ctl=new AbortController(),tm=setTimeout(()=>c
 async function api(action,data,btn){if(btn){btn.classList.add("busy");btn.disabled=true;}
  try{const body=Object.assign({token:AUTH&&AUTH.token,action},data||{});let j;
   try{j=await post(body)}catch(e){if(READS[action]){await new Promise(r=>setTimeout(r,800));j=await post(body)}else throw e}
-  if(j.auth){logout(j.err);throw new Error(j.err)}if(!j.ok)throw new Error(j.err||"Грешка");return j;}
+  for(let k=0;k<3&&j&&!j.ok&&/зафатена/.test(j.err||"");k++){if(btn)btn.dataset.wait=1;await new Promise(r=>setTimeout(r,2500+k*1500));j=await post(body);}
+  if(btn)delete btn.dataset.wait;
+  if(j.auth){logout(j.err);throw new Error(j.err)}if(!j.ok)throw new Error((j.err||"Грешка")+(/зафатена/.test(j.err||"")?" Провери ја историјата пред повторно да зачуваш.":""));return j;}
  finally{if(btn){btn.classList.remove("busy");btn.disabled=false;}}}
 function applyAuth(){const L=$("login");if(!AUTH){L.classList.remove("hide");setTimeout(()=>$("lgU").focus(),50);return;}
- L.classList.add("hide");$("who").textContent=(AUTH.name||AUTH.user||"")+" · ";$("roleT").textContent={admin:"АДМИН",prodazba:"ПРОДАВАЧ",servis:"СЕРВИС"}[AUTH.role]||"АДМИН";const tabs=AUTH.tabs||["serv"];
+ L.classList.add("hide");$("who").textContent=(AUTH.user||AUTH.name||"")+" · ";$("roleT").textContent={admin:"АДМИН",prodazba:"ПРОДАВАЧ",servis:"СЕРВИС"}[AUTH.role]||"АДМИН";const tabs=AUTH.tabs||["serv"];
  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("hide",tabs.indexOf(b.dataset.s)<0));
  $("nav").style.gridTemplateColumns="repeat("+tabs.length+",1fr)";const cur=document.querySelector("nav button.on");if(!cur||cur.classList.contains("hide"))document.querySelector('nav [data-s="'+tabs[0]+'"]').click();}
 function canTab(t){return !!(AUTH&&(AUTH.tabs||[]).indexOf(t)>=0);}
