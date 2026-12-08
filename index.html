@@ -3,7 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="dark">
+<meta name="supported-color-schemes" content="dark">
+<meta name="darkreader-lock">
 <meta name="theme-color" content="#e9e4da">
 <title>Синпекс Мото – 3D мото гаража | мотори, скутери, ATV, кациги, делови</title>
 <meta name="description" content="Влези во гаражата на Синпекс Мото: мотоцикли, скутери, мопеди, ATV, електрични возила, кациги и резервни делови – со цени и залиха во живо. Migliori, QJ Motor, Linhai, Tailg.">
@@ -1296,8 +1298,9 @@ html.light .menuBtn{border-color:#b9bcc0}
 #garage.panning #cube>.mef{visibility:hidden!important}
 #app.cMe #garage.mePan #cube>:is(.mef,.sc-me){visibility:visible!important}
 #garage.mePan :is(.neonL,.neonS){opacity:0;transition:none}
+#app.cMe #cube .avImg{transform-box:fill-box;transform-origin:50% 100%;transform:scale(.86)}
 .neonS :is(.avImg,.meLogo,.meSignT,.meOwnerT){display:none}
-@media (min-width:1000px) and (orientation:landscape){#app.cMe #cube .meTube{transform:translateY(52px)}}
+@media (min-width:1000px) and (orientation:landscape){#app.cMe :is(#cube,.neonS) .meTube{transform:translateY(52px)}}
 #app.cMe #garage.meNoP .sc-me :is(.ped,.glow){opacity:0!important;transition:opacity .15s!important}
 #app.cMe #garage:not(.meNoP) .sc-me :is(.ped,.glow){transition:opacity .3s!important}
 #app.cMe .mef :is(.svScene,.pkScene,.drScene){opacity:1!important;transform:none!important;transition:none!important;z-index:7!important}
@@ -1328,12 +1331,25 @@ html.light .menuBtn{border-color:#b9bcc0}
 .svScene .svw::before{content:"";position:absolute;left:-8%;right:-8%;top:-18%;bottom:-6%;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 60% 70% at 50% 35%,rgba(255,250,235,.16),rgba(255,250,235,.05) 55%,transparent 75%)}
 .svScene .svw>*{filter:drop-shadow(0 0 18px rgba(255,248,230,.10))}
 .svScene .svwr{height:22%!important;max-width:17%}.svScene .svbook{max-width:24%}.svScene .svtool{max-width:22%}
-.svScene .svtop{z-index:2;padding:0 9%!important;gap:3%!important;margin-bottom:calc(-1*clamp(9px,1.6cqh,15px))}
+.svScene .svtop{z-index:2;padding:0 9%!important;gap:3%!important;margin-bottom:clamp(5px,1cqh,10px)}
 .svScene .svtab{height:clamp(20px,3cqh,30px);border-radius:2px 2px 4px 4px;background:linear-gradient(#6e4a2d,#4f331c 60%,#3a2412);box-shadow:inset 0 2px 0 rgba(255,220,170,.25),0 12px 22px rgba(0,0,0,.65)}
 .svScene .svtab::before{content:"";position:absolute;left:-1.2%;right:-1.2%;bottom:100%;height:clamp(14px,2.4cqh,24px);background:linear-gradient(#3f2a19,#8a5f3b 70%,#a4734a);clip-path:polygon(3% 0,97% 0,100% 100%,0 100%)}
 .svScene .svtab::after{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:rgba(255,225,180,.35)}
 .svScene .sleg{width:clamp(14px,1.5cqw,20px);background:linear-gradient(90deg,#22272c,#5a636b 45%,#22272c);border-radius:0 0 3px 3px}
 .svScene .svb::after{content:"";position:absolute;left:6%;right:6%;bottom:22%;height:clamp(6px,.9cqh,9px);border-radius:2px;background:linear-gradient(#4a5259,#262b30);box-shadow:0 4px 8px rgba(0,0,0,.5)}
+
+/* исто изгледа без разлика на dark/light режимот на телефонот */
+:root{color-scheme:dark;forced-color-adjust:none}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark}html,body{background-color:#0b0d0e}}
+@media (prefers-color-scheme:light){:root{color-scheme:dark}}
+@container app (max-width:820px){
+ #app.cMe.cScn .stage{opacity:0!important;pointer-events:none}
+}
+@container app (max-width:600px){
+ #app.cMe .mePanel header .mpx{font-size:0!important}
+ #app.cMe .mePanel header .mpx::before{content:attr(data-tab);font:800 15px "Saira Condensed",sans-serif;letter-spacing:.08em;color:var(--neonc)}
+ #app.cMe .mePanel header .mpx::after{font-size:13px}
+}
 /* ===== Моја гаража – телефон и таблет исправено ===== */
 @container app (max-width:820px){
 #app.cMe .mePanel{position:absolute;left:8px;right:8px;top:auto;bottom:8px;width:auto;height:min(56cqh,calc(100cqh - 300px));transform:none;display:flex;flex-direction:column;border-radius:16px;background:rgba(10,13,15,.92)}
@@ -2247,9 +2263,9 @@ function svScene(R,P,v){const el=$("svScene");if(!el)return;const bk=(ME.bk||[])
   +'<button type="button" class="svwar'+(v.wDl<0?" exp":"")+'" data-sv="war"><div class="svwi"><b>'+tx("ГАРАНЦИЈА","WARRANTY")+'</b><span>'+esc(nm(P.name))+'</span><strong>'+(v.wDl<0?tx("истечена","expired"):tx("до ","until ")+meDate(v.wEnd))+'</strong><div class="mbar"><i style="width:'+Math.round((1-v.wUsed)*100)+'%"></i></div><i class="seal">★</i></div></button>'
   +'<div class="svg"><svg viewBox="0 0 100 70"><path d="M10 54A40 40 0 0 1 90 54" fill="none" stroke="#23282c" stroke-width="9" stroke-linecap="round"/><path d="M10 54A40 40 0 0 1 '+A(Math.max(.001,v.kmPct))+'" fill="none" stroke="'+(v.kmPct>.9?"#ff4d4d":v.kmPct>.75?"#ffd23f":"var(--neonc)")+'" stroke-width="9" stroke-linecap="round" style="filter:drop-shadow(0 0 3px currentColor)"/><text x="50" y="45" text-anchor="middle" fill="#fff" font-size="13" font-weight="800">'+nf(left)+'</text><text x="50" y="57" text-anchor="middle" fill="#9aa3aa" font-size="6.5" font-weight="700">'+tx("KM ДО СЕРВИС","KM TO SERVICE")+'</text></svg><small>'+tx("Сега: ","Now: ")+nf(R.km)+' km</small></div></div>'
   +'<div class="svb"><div class="svtop"><button type="button" class="svbook" data-sv="log"><i class="clipb"></i><b>'+tx("СЕРВИСНА КНИШКА","SERVICE BOOK")+'</b><span>'+(lg.length?lg.length+' '+tx(lg.length===1?"запис":"записи",lg.length===1?"entry":"entries")+' · '+tx("последен ","last ")+meDate(lg[lg.length-1][0]):tx("сè уште празна","still empty"))+'</span><i class="lines"></i></button>'
-  +'<svg class="svtool" viewBox="0 0 120 70" aria-hidden="true"><rect x="8" y="22" width="104" height="44" rx="4" fill="#c0222b"/><rect x="8" y="22" width="104" height="10" rx="3" fill="#a31a22"/><path d="M42 22V12h36v10" fill="none" stroke="#2b2f33" stroke-width="5"/><rect x="52" y="34" width="16" height="6" rx="2" fill="#d9dde0"/><rect x="8" y="46" width="104" height="2" fill="#8f141b"/></svg>'
-  +'<svg class="svoil" viewBox="0 0 50 70" aria-hidden="true"><rect x="8" y="18" width="34" height="48" rx="4" fill="#ffd23f"/><rect x="18" y="8" width="14" height="12" rx="2" fill="#2b2f33"/><rect x="12" y="32" width="26" height="20" fill="#1a1d20"/><text x="25" y="45" text-anchor="middle" fill="#ffd23f" font-size="8" font-weight="800">OIL</text></svg>'
-  +'<svg class="svwr" viewBox="0 0 120 30" aria-hidden="true"><path d="M14 8a9 9 0 1 0 6 13l84-4a5 5 0 0 0 0-10L20 9a9 9 0 0 0-6-1z" fill="#aeb7bf"/><circle cx="12" cy="15" r="4" fill="#3a2618"/></svg></div><div class="svtab"></div><i class="sleg l"></i><i class="sleg r"></i></div>';}
+  +'<svg class="svtool" viewBox="0 0 120 70" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><rect x="8" y="22" width="104" height="48" rx="4" fill="#c0222b"/><rect x="8" y="22" width="104" height="10" rx="3" fill="#a31a22"/><path d="M42 22V12h36v10" fill="none" stroke="#2b2f33" stroke-width="5"/><rect x="52" y="34" width="16" height="6" rx="2" fill="#d9dde0"/><rect x="8" y="46" width="104" height="2" fill="#8f141b"/></svg>'
+  +'<svg class="svoil" viewBox="0 0 50 70" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><rect x="8" y="18" width="34" height="52" rx="4" fill="#ffd23f"/><rect x="18" y="8" width="14" height="12" rx="2" fill="#2b2f33"/><rect x="12" y="32" width="26" height="20" fill="#1a1d20"/><text x="25" y="45" text-anchor="middle" fill="#ffd23f" font-size="8" font-weight="800">OIL</text></svg>'
+  +'<svg class="svwr" viewBox="0 0 120 30" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><path d="M14 8a9 9 0 1 0 6 13l84-4a5 5 0 0 0 0-10L20 9a9 9 0 0 0-6-1z" fill="#aeb7bf"/><circle cx="12" cy="15" r="4" fill="#3a2618"/></svg></div><div class="svtab"></div><i class="sleg l"></i><i class="sleg r"></i></div>';}
 function svLog(R){const lg=R.log;gModal('<h3>📒 '+tx("Сервисна книшка","Service book")+' <small class="trm">'+lg.length+'</small></h3>'+(lg.length?'<div class="svlog">'+lg.slice().reverse().map(e=>'<div class="mserv"><b>'+(e[4]?'<i class="mtype">'+esc(tx(e[4],STYPE_EN[e[4]]||e[4]))+'</i>':'')+meDate(e[0])+' · '+nf(e[1])+' km</b><small>'+esc(tx(e[2],e[3]))+'</small>'+(e[5]?'<small class="mx">'+tx("Делови: ","Parts: ")+esc(e[5])+'</small>':'')+(e[6]?'<small class="mx">'+tx("Препорака: ","Recommended: ")+esc(e[6])+'</small>':'')+(e[8]?'<small class="mx mrated">'+tx("Твоја оцена: ","Your rating: ")+stars(e[8])+'</small>':'')+'</div>').join("")+'</div>':'<p class="mnote">'+tx("Сè уште нема сервиси. По првиот сервис тука ќе се појави запис.","No services yet. The first one will appear here.")+'</p>'));}
 function svWar(R,P){const e=addM(R.bought,R.warrM),dl=Math.ceil((new Date(e)-new Date())/864e5);gModal('<div class="trv"><div class="svcert"><b>'+tx("ГАРАНЦИЈА","WARRANTY")+'</b><span>'+esc(nm(P.name))+'</span><small>'+tx("Рама: ","Frame: ")+esc(R.vin)+'</small><small>'+tx("Купен: ","Bought: ")+meDate(R.bought)+' · '+esc(tx(R.shop[0],R.shop[1]))+'</small><strong>'+R.warrM+tx(" месеци · до "," months · until ")+meDate(e)+'</strong><i class="seal">★</i></div><p>'+(dl<0?tx("Гаранцијата истече.","The warranty has expired."):'✅ '+tx("Важи уште ","Valid for ")+Math.max(0,Math.round(dl/30.4))+tx(" месеци."," more months."))+'</p><p class="mnote">'+tx("Гаранцијата важи со редовни сервиси во овластен сервис на Синпекс.","Warranty requires regular servicing at an authorised Sinpeks service.")+'</p></div>');}
 // натпревар
@@ -2403,10 +2419,10 @@ const nf=n=>n.toLocaleString(L==="en"?"en-GB":"mk-MK");
 function meRender(){if(!ME)return;const P=list[mi]||list[0];if(!P)return;const R=ME.motors.find(m=>m.h===P.handle)||ME.motors[0];
  const own=tx(ME.owner,ME.ownerEn);$("mpOwner").textContent=own;
  document.querySelectorAll(".meOwnerT").forEach(t=>t.textContent=own.toUpperCase());document.querySelectorAll(".meSignT").forEach(t=>t.textContent=tx("МОЈА ГАРАЖА","MY GARAGE"));
- $("mpTitle").textContent=tx("МОЈА ГАРАЖА","MY GARAGE");$("mpCardT").textContent=tx("Картичка","Card");$("mpInstT").textContent=tx("Апликација","App");instShow();$("mpAvT").textContent=tx("Графит","Graffiti");$("mpDemo").textContent=tx("ДЕМО · измислени податоци","DEMO · sample data");$("mpDemo").hidden=!MYG[ME.code];
+ $("mpTitle").textContent=tx("МОЈА ГАРАЖА","MY GARAGE");$("mpTitle").dataset.tab=[tx("МОТОР","BIKE"),tx("СЕРВИС","SERVICE"),tx("ДЕЛОВИ","PARTS"),tx("ВОЗАЧ","RIDER")][meTab]||"";$("mpCardT").textContent=tx("Картичка","Card");$("mpInstT").textContent=tx("Апликација","App");instShow();$("mpAvT").textContent=tx("Графит","Graffiti");$("mpDemo").textContent=tx("ДЕМО · измислени податоци","DEMO · sample data");$("mpDemo").hidden=!MYG[ME.code];
  const fg=$("mpForget");let saved="";try{saved=localStorage.getItem("sm-mycode")||""}catch(e){}fg.hidden=false;fg.textContent=tx("🔒 Заборави ме на овој уред","🔒 Forget me on this device");
  $("meExit").textContent="⟵ "+tx("Излез од мојата гаража","Leave my garage");
- const tb=document.querySelectorAll(".mtabs button"),mcb=document.querySelectorAll("#meCatList .cat");[tx("Мотор","Bike"),tx("Сервис","Service"),tx("Делови","Parts"),tx("Возач","Rider")].forEach((t,k)=>{tb[k].textContent=t;tb[k].classList.toggle("on",k===meTab);mcb[k].querySelector("span").textContent=t;mcb[k].classList.toggle("on",k===meTab);mcb[k].setAttribute("aria-selected",k===meTab);});
+ const tb=document.querySelectorAll(".mtabs button"),mcb=document.querySelectorAll("#meCatList .cat");{const ms=document.querySelector("#cats .sil-moto"),b0=mcb[0];if(ms&&b0&&!b0.querySelector(".sil")){const sv=b0.querySelector("svg");if(sv)sv.replaceWith(ms.cloneNode(true));}}[tx("Мотор","Bike"),tx("Сервис","Service"),tx("Делови","Parts"),tx("Возач","Rider")].forEach((t,k)=>{tb[k].textContent=t;tb[k].classList.toggle("on",k===meTab);mcb[k].querySelector("span").textContent=t;mcb[k].classList.toggle("on",k===meTab);mcb[k].setAttribute("aria-selected",k===meTab);});
  if(meTab===1)bkSeenSet();const nbN=bkUnseen().length;tb[1].classList.toggle("nb",nbN>0);if(nbN)tb[1].dataset.nb=nbN;
  drvCheck();$("app").classList.toggle("cDrv",meTab===3);$("app").classList.toggle("cPrt",meTab===2);$("app").classList.toggle("cSrv",meTab===1);$("app").classList.toggle("cScn",meTab>0);[null,"svScene","pkScene","drScene"].forEach((id,k)=>{const e=id&&$(id);if(e){e.style.setProperty("--off",k<meTab?-1:1);e.classList.toggle("act",k===meTab);}});if(meTab===3)drScene();
  const rgD=ME.motors.map(m=>m.reg?Math.ceil((new Date(m.reg+"T12:00")-new Date())/864e5):999).filter(d=>d<=30).length;tb[0].classList.toggle("nb",rgD>0&&meTab!==0);if(rgD)tb[0].dataset.nb="!";tb.forEach((b,k)=>{mcb[k].classList.toggle("nb",b.classList.contains("nb"));if(b.dataset.nb)mcb[k].dataset.nb=b.dataset.nb;});
@@ -2496,7 +2512,7 @@ let tabSnd=0;const ME_ROT=[2,1,3,4];function meRot(tab,instant){const g=$("garag
  if(instant){g.classList.add("notr");g.style.setProperty("--pan",t);void g.offsetWidth;g.classList.remove("notr");return;}
  g.style.setProperty("--pan",t);g.classList.remove("mePan");void g.offsetWidth;g.classList.add("mePan","meNoP");clearTimeout(meRot.t);clearTimeout(meRot.p);meRot.t=setTimeout(()=>g.classList.remove("mePan"),1000);meRot.p=setTimeout(()=>g.classList.remove("meNoP"),tab===0?620:1000);try{swoosh()}catch(e){}}
 function meGo(k){k=(k+4)%4;if(k===meTab||!ME)return;meTab=k;meRender();meRot(k);const t=Date.now();if(t-tabSnd>140){tabSnd=t;try{swClick(0)}catch(e){}}
- if(AW()<=600){$("app").classList.toggle("meOpen",k!==0);layout();}}
+ if(AW()<=600){$("app").classList.remove("meOpen");layout();}}
 document.querySelectorAll(".mtabs button,#meCatList .cat").forEach(b=>b.onclick=()=>meGo(+b.dataset.m));
 $("mePrev").onclick=()=>meGo(meTab-1);$("meNext").onclick=()=>meGo(meTab+1);
 function meSheet(o){const a=$("app");if(AW()>600)return;a.classList.toggle("meOpen",o===undefined?!a.classList.contains("meOpen"):o);layout();}
