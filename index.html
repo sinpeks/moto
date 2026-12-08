@@ -771,7 +771,7 @@ html.pink .lt-m,html:not(.pink) .lt-f{opacity:.18;box-shadow:none}
 .sc-h{--off:-1}.sc-p{--off:1}
 #garage.sideH .side.r,#garage.sideP .side.l{visibility:hidden;pointer-events:none}
 .cube{position:absolute;inset:0;z-index:1;perspective:50cqw;perspective-origin:50% 50%}
-.face{position:absolute;inset:0;overflow:hidden;transform-origin:50% 50% 50cqw;rotate:y calc((var(--off,0) - var(--pan,0)) * 90deg);backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:rotate 1.1s cubic-bezier(.6,0,.35,1)}
+.face{position:absolute;inset:0;overflow:hidden;transform-origin:50% 50% 50cqw;rotate:y calc((var(--off,0) - var(--pan,0)) * 90deg + var(--spin,0deg));backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:rotate 1.1s cubic-bezier(.6,0,.35,1)}
 .room{--off:0}
 #garage.panning .cube{animation:cubezoom 1.1s cubic-bezier(.6,0,.35,1)}
 @keyframes cubezoom{0%,100%{transform:scale(1)}50%{transform:scale(1)}}
@@ -1215,6 +1215,82 @@ html.light .menuBtn{border-color:#b9bcc0}
  .mt label{flex-direction:column;align-items:flex-start;gap:1px}
  .mt label b{max-width:100%}
 }
+
+/* картичка = иста како од админ панелот */
+.lcwrap .ccard{position:relative;width:calc(85.6*var(--u));height:calc(54*var(--u));border-radius:calc(3.2*var(--u));overflow:hidden;background:#0c1013;color:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact;box-shadow:0 0 0 calc(.2*var(--u)) #555;flex:none;font-family:"Saira Condensed",sans-serif}
+.lcwrap .ccard .bg{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.045) 0 calc(.25*var(--u)),transparent calc(.25*var(--u)) calc(4.2*var(--u))),repeating-linear-gradient(90deg,rgba(255,255,255,.03) 0 calc(.25*var(--u)),transparent calc(.25*var(--u)) calc(8.4*var(--u))),radial-gradient(calc(60*var(--u)) calc(30*var(--u)) at 30% 0,rgba(57,255,20,.18),transparent)}
+.lcwrap .ccard .fr{position:absolute;inset:calc(2.2*var(--u));border:calc(.55*var(--u)) solid var(--n);border-radius:calc(2.2*var(--u));box-shadow:0 0 calc(1.6*var(--u)) var(--n),inset 0 0 calc(1.6*var(--u)) rgba(57,255,20,.6)}
+.lcwrap .ccard .lg{position:absolute;left:calc(5*var(--u));top:calc(4.6*var(--u));height:calc(6.2*var(--u))}
+.lcwrap .ccard .tt{position:absolute;left:calc(5*var(--u));top:calc(11.8*var(--u));width:calc(46*var(--u));white-space:nowrap;overflow:hidden;font:800 italic calc(5.7*var(--u))/1 "Saira Condensed","Arial Narrow",sans-serif;color:var(--n);text-shadow:0 0 calc(1.2*var(--u)) rgba(57,255,20,.8);letter-spacing:calc(.2*var(--u))}
+.lcwrap .ccard .st2{position:absolute;left:calc(5.2*var(--u));top:calc(19.4*var(--u));font:600 calc(2.2*var(--u))/1.2 "Saira Semi Condensed","Arial Narrow",sans-serif;color:#cfd8dd;width:calc(46*var(--u));white-space:nowrap;overflow:hidden}
+.lcwrap .ccard .lcd{position:absolute;left:calc(5*var(--u));top:calc(28.6*var(--u));width:calc(46*var(--u));height:calc(9.4*var(--u));border-radius:calc(1.2*var(--u));background:#9fb88a;box-shadow:inset 0 calc(.5*var(--u)) calc(1*var(--u)) rgba(0,0,0,.45),0 0 0 calc(.5*var(--u)) #111;display:grid;place-items:center;color:#1d2916;font:400 calc(3.9*var(--u)) "Press Start 2P",monospace;letter-spacing:calc(.35*var(--u))}
+.lcwrap .ccard .lcdl{position:absolute;left:calc(5.2*var(--u));top:calc(25.6*var(--u));font:400 calc(1.6*var(--u)) "Press Start 2P",monospace;color:#9aa5ad}
+.lcwrap .ccard .hint{position:absolute;left:calc(5.2*var(--u));bottom:calc(4.4*var(--u));width:calc(47*var(--u));font:600 calc(2*var(--u))/1.25 "Saira Semi Condensed",sans-serif;color:#aeb8be}
+.lcwrap .ccard .qr{position:absolute;right:calc(5*var(--u));top:50%;transform:translateY(-50%);width:calc(27*var(--u));height:calc(27*var(--u));background:#fff;border-radius:calc(1.4*var(--u));padding:calc(1.6*var(--u));box-shadow:0 0 0 calc(.5*var(--u)) var(--n),0 0 calc(2*var(--u)) rgba(57,255,20,.7)}
+.lcwrap .ccard .qr svg{width:100%;height:100%;display:block}
+.lcwrap .ccard .qrl{position:absolute;right:calc(5*var(--u));bottom:calc(3.6*var(--u));width:calc(27*var(--u));text-align:center;font:800 calc(2.2*var(--u)) "Saira Condensed",sans-serif;color:var(--n);letter-spacing:calc(.3*var(--u))}
+.lcwrap .ccard .demo{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-14deg);font:800 calc(9*var(--u)) "Saira Condensed",sans-serif;color:rgba(255,60,60,.55);border:calc(1*var(--u)) solid rgba(255,60,60,.55);padding:0 calc(3*var(--u));border-radius:calc(2*var(--u))}
+.lcwrap .ccard:nth-child(n+7){display:none}
+.lcwrap .ccard.pink{--n:#ff2bd6}
+.lcwrap .ccard.pink .bg{background:repeating-linear-gradient(0deg,rgba(255,255,255,.045) 0 calc(.25*var(--u)),transparent calc(.25*var(--u)) calc(4.2*var(--u))),repeating-linear-gradient(90deg,rgba(255,255,255,.03) 0 calc(.25*var(--u)),transparent calc(.25*var(--u)) calc(8.4*var(--u))),radial-gradient(calc(60*var(--u)) calc(30*var(--u)) at 30% 0,rgba(255,43,214,.2),transparent)}
+.lcwrap .ccard.pink .fr{box-shadow:0 0 calc(1.6*var(--u)) var(--n),inset 0 0 calc(1.6*var(--u)) rgba(255,43,214,.6)}
+.lcwrap .ccard.pink .tt{text-shadow:0 0 calc(1.2*var(--u)) rgba(255,43,214,.8)}
+.lcwrap .ccard.pink .qr{box-shadow:0 0 0 calc(.5*var(--u)) var(--n),0 0 calc(2*var(--u)) rgba(255,43,214,.7)}
+.lcwrap .ccard{break-inside:avoid;page-break-inside:avoid;box-shadow:0 0 0 calc(.15*var(--u)) #999}
+.lcwrap{container-type:inline-size;width:100%;margin:0 auto}.lcwrap .ccard{--n:var(--neonc,#39ff14);--u:calc(100cqi / 85.6);width:100cqi!important;height:calc(54*var(--u))!important;box-shadow:0 0 30px color-mix(in srgb,var(--n) 45%,transparent),0 20px 50px rgba(0,0,0,.6)!important;animation:lcin .45s cubic-bezier(.2,1.3,.4,1)}
+.lcwrap .ccard.pink{--n:#ff2bd6}
+/* ===== v27: вртење ѕидови, картичка, Дај гас само на Мотор, мобилен лист ===== */
+@property --spin{syntax:"<angle>";inherits:true;initial-value:0deg}
+#garage.meSwL{animation:meSwL 1.1s cubic-bezier(.6,0,.35,1)}#garage.meSwR{animation:meSwR 1.1s cubic-bezier(.6,0,.35,1)}
+#garage:is(.meSwL,.meSwR) .face{transition:none}
+@keyframes meSwL{0%{--spin:0deg}48%{--spin:-42deg}100%{--spin:0deg}}
+@keyframes meSwR{0%{--spin:0deg}48%{--spin:42deg}100%{--spin:0deg}}
+#app.cMe.cScn .acts .gas{display:none!important}
+#app.cMe #mpForget:not([hidden]){display:inline-block}
+.mcardrow{display:flex;align-items:center;gap:12px;width:100%;margin:2px 0 8px;padding:9px 12px;border-radius:10px;border:1px solid color-mix(in srgb,var(--neonc) 55%,transparent);background:linear-gradient(135deg,rgba(255,255,255,.07),rgba(255,255,255,.02));color:#eef1f3;cursor:pointer;text-align:left;font:inherit}
+.mcardrow small{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:#aeb5ba}.mcardrow b{font:800 17px "Saira Condensed",sans-serif;letter-spacing:.08em}
+.mcardrow em{margin-left:auto;font:700 13px "Saira Condensed",sans-serif;font-style:normal;color:var(--neonc);white-space:nowrap}
+.mcmini{width:44px;height:28px;border-radius:5px;background:linear-gradient(135deg,#1c2a1c,#0b0d0e);border:1px solid var(--neonc);position:relative;flex:none}.mcmini i{position:absolute;right:4px;top:5px;width:16px;height:16px;background:repeating-linear-gradient(90deg,#fff 0 2px,transparent 2px 4px),repeating-linear-gradient(0deg,#fff 0 2px,transparent 2px 4px);background-blend-mode:difference;opacity:.85;border-radius:2px}
+.gmod.lcm .gmodb{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;width:min(600px,94vw)!important;max-width:none!important;width:min(560px,94vw);background:transparent;border:0;box-shadow:none;padding:0}
+.lcard{container-type:inline-size;position:relative;aspect-ratio:1.586;border-radius:clamp(14px,3vw,22px);overflow:hidden;color:#fff;background:linear-gradient(135deg,#0d1410 0%,#121a14 45%,#0a0c0d 100%);border:2px solid var(--neonc);box-shadow:0 0 30px color-mix(in srgb,var(--neonc) 45%,transparent),0 20px 50px rgba(0,0,0,.6);display:flex;flex-direction:column;padding:4.5% 5.5%;animation:lcin .45s cubic-bezier(.2,1.3,.4,1)}
+@keyframes lcin{from{transform:scale(.6) rotate(-6deg);opacity:0}}
+.lcbg{position:absolute;inset:0;background:radial-gradient(120% 90% at 100% 0,color-mix(in srgb,var(--neonc) 25%,transparent),transparent 55%),repeating-linear-gradient(115deg,rgba(255,255,255,.025) 0 2px,transparent 2px 14px);pointer-events:none}
+.lctop{position:relative;display:flex;justify-content:space-between;align-items:center}.lctop img{height:7cqi}
+.lctop span{font:800 italic 4.6cqi "Saira Condensed",sans-serif;color:var(--neonc);text-shadow:0 0 10px var(--neonc);letter-spacing:.04em}
+.lcmid{position:relative;flex:1;min-height:0;display:flex;align-items:center;gap:5cqi;margin-top:2.5cqi}
+.lcqr{width:36cqi;height:36cqi;flex:none;box-sizing:border-box;background:#fff;border-radius:8px;padding:2%;display:grid;place-items:center}.lcqr svg{width:100%;height:100%;display:block}
+.lcspin{display:block;margin:30% auto;width:30%;aspect-ratio:1;border-radius:50%;border:3px solid #ccc;border-top-color:#333;animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.lcinfo{display:grid;gap:.4cqi;min-width:0;flex:1}.lcinfo small{font:600 2.6cqi "Saira Semi Condensed",sans-serif;text-transform:uppercase;letter-spacing:.1em;color:#9aa39a;margin-top:1.5cqi}
+.lcinfo b{font:800 5.4cqi/1.1 "Saira Condensed",sans-serif;overflow-wrap:anywhere}
+.lccode{font-family:ui-monospace,Menlo,Consolas,monospace!important;letter-spacing:.12em;color:var(--neonc)}
+.lcfoot{position:relative;margin-top:2cqi;font:700 2.2cqi ui-monospace,monospace;letter-spacing:.3em;color:#6f786f;text-align:right}
+.lchint{margin:14px 4px 0!important;text-align:center;color:#e4ece2;font-size:15px!important}
+.gmod.lcm .kpx{top:10px;right:10px;z-index:3}
+@container app (max-width:600px){
+ #app.cMe .mePanel{height:60px!important;transition:height .35s cubic-bezier(.3,0,.2,1)}
+ #app.cMe.meOpen .mePanel{height:min(58cqh,calc(100cqh - 300px))!important}
+ #app.cMe .mePanel header{cursor:pointer;min-height:44px;position:relative}
+ #app.cMe .mePanel header::after{content:"";position:absolute;left:50%;top:4px;translate:-50% 0;width:40px;height:4px;border-radius:2px;background:rgba(255,255,255,.4)}
+ #app.cMe .mePanel header .mpx::after{content:"  ▲";color:var(--neonc)}
+ #app.cMe.meOpen .mePanel header .mpx::after{content:"  ▼"}
+ #app.cMe:not(.meOpen) .mePanel :is(.mbody,.mdemo){visibility:hidden}
+ #app.cMe .mePanel{bottom:94px}
+ #app.cMe .mdemo{padding:4px 12px 10px!important}
+ #app.cMe .stage,#app.cMe .ped,#app.cMe .glow{transition:width .35s,height .35s,bottom .35s}
+ #app.cMe .acts{grid-template-columns:1fr 1fr;align-items:end}
+ #app.cMe .acts .gas{height:84px!important;width:100%;background:none!important;border:0!important;border-radius:0!important;overflow:visible!important}
+ #app.cMe .mePanel header{justify-content:flex-start!important}
+ #app.cMe .acts .gas .gimg{inset:0 auto 0 50%!important;width:150px;translate:-50% 0}
+ #app.cMe .acts .gas .gtag{bottom:2px}
+ #app.cMe.cScn .acts{grid-template-columns:1fr}
+ #app.cMe .acts #back{height:56px;min-height:56px;margin-bottom:4px}
+ #app.cMe .bottom{bottom:calc(4px + env(safe-area-inset-bottom))}
+}
+@container app (max-width:600px){
+ #app.cMe .panel:not(.open) #mus{display:none!important}
+ #app.cMe .panel:not(.open) #mcat{flex:1;min-width:0;display:block;overflow:visible;text-align:center;font:400 clamp(30px,10cqw,42px)/1 "AnotherTag","Rubik Spray Paint","Permanent Marker",sans-serif!important;color:#f4f4f0!important;transform:rotate(-3deg);white-space:nowrap;text-overflow:clip;text-transform:none;padding:2px 4px 0;text-shadow:2px 2px 0 #0b0d0e,-1px -1px 0 #0b0d0e,1px -1px 0 #0b0d0e,-1px 1px 0 #0b0d0e,3px 4px 0 rgba(0,0,0,.55)!important}
+}
+@container app (max-width:820px){#app.cMe :is(#mpCard,#mpCardRow){display:none!important}}
 /* ===== Моја гаража – телефон и таблет исправено ===== */
 @container app (max-width:820px){
 #app.cMe .mePanel{position:absolute;left:8px;right:8px;top:auto;bottom:8px;width:auto;height:min(56cqh,calc(100cqh - 300px));transform:none;display:flex;flex-direction:column;border-radius:16px;background:rgba(10,13,15,.92)}
@@ -1244,7 +1320,7 @@ html.light .menuBtn{border-color:#b9bcc0}
 @container app (max-width:820px){
 #app.cMe #meCats .arr{display:none}
 #app.cMe #mpForget{font-size:13px;padding:6px 10px;border:1px solid rgba(255,255,255,.25);border-radius:8px;text-decoration:none}
-#app.cMe #mpAv{margin-left:auto}#app.cMe #mpInst{margin-left:6px}
+#app.cMe #mpAv{margin-left:auto}#app.cMe :is(#mpInst,#mpCard){margin-left:6px}
 #app.cMe #garage{overflow:hidden}
 #app.cMe .bottom{position:absolute!important;top:auto!important;left:8px;right:8px;bottom:calc(6px + env(safe-area-inset-bottom));padding:0!important;gap:0;z-index:5}
 #app.cMe .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:stretch}
@@ -1256,8 +1332,6 @@ html.light .menuBtn{border-color:#b9bcc0}
 #app.cMe .more{display:none!important}
 #app.cMe #meCats .catlist{justify-content:space-between;gap:4px}
 #app.cMe #meCats .cat{flex:1 1 0;width:auto;min-width:0}
-#app.cMe .stage{transform-origin:50% 100%;transform:translateY(calc(-60cqh - 40px)) scale(.55)}
-#app.cMe .ped{transform-origin:50% 100%;transform:translateX(-50%) translateY(calc(-60cqh - 40px)) scale(.55)}
 #app.cMe:not(.cScn) #mpBody{display:grid;grid-template-columns:1fr 1fr;gap:6px;align-content:start}
 #app.cMe:not(.cScn) #mpBody>*{grid-column:1/-1}
 #app.cMe:not(.cScn) #mpBody>.mrow{grid-column:auto;margin:0}
@@ -1505,7 +1579,7 @@ html.light .menuBtn{border-color:#b9bcc0}
   </div>
   <div class="model intro"><div class="meName" id="meName" aria-hidden="true"></div><div class="br" id="mBrand"></div><span class="newtag" id="mNew" hidden>NEW</span><h1 class="nfs" id="mName"></h1><div class="cnt" id="mCnt"></div></div>
   <div class="stats intro" id="stats"></div>
-  <section class="mePanel" id="mePanel" aria-label="Моја гаража"><header><span class="mpx" id="mpTitle">МОЈА ГАРАЖА</span><b id="mpOwner"></b><button class="mav" id="mpAv" type="button">📷 <span id="mpAvT">Графит</span></button><button class="mav minst" id="mpInst" type="button" hidden>📲 <span id="mpInstT">Апликација</span></button></header><div class="mtabs" role="tablist"><button class="on" data-m="0" type="button">Мотор</button><button data-m="1" type="button">Сервис</button><button data-m="2" type="button">Делови</button><button data-m="3" type="button">Возач</button></div><div class="mbody" id="mpBody"></div><div class="mdemo"><span id="mpDemo">ДЕМО · измислени податоци</span><button class="mforget" id="mpForget" type="button" hidden>Заборави ме</button></div></section>
+  <section class="mePanel" id="mePanel" aria-label="Моја гаража"><header><span class="mpx" id="mpTitle">МОЈА ГАРАЖА</span><b id="mpOwner"></b><button class="mav" id="mpAv" type="button">📷 <span id="mpAvT">Графит</span></button><button class="mav mcardb" id="mpCard" type="button">💳 <span id="mpCardT">Картичка</span></button><button class="mav minst" id="mpInst" type="button" hidden>📲 <span id="mpInstT">Апликација</span></button></header><div class="mtabs" role="tablist"><button class="on" data-m="0" type="button">Мотор</button><button data-m="1" type="button">Сервис</button><button data-m="2" type="button">Делови</button><button data-m="3" type="button">Возач</button></div><div class="mbody" id="mpBody"></div><div class="mdemo"><span id="mpDemo">ДЕМО · измислени податоци</span><button class="mforget" id="mpForget" type="button" hidden>Заборави ме</button></div></section>
   <div class="side l"><button class="arr" id="prev" aria-label="Претходна сцена"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 5l-7 7 7 7"/></svg></button></div>
   <div class="side r"><button class="arr" id="next" aria-label="Следна сцена"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 5l7 7-7 7"/></svg></button></div>
   <div class="bottom">
@@ -1889,7 +1963,7 @@ function holeOn(){const L=$("landing"),c=document.querySelector(".frame .clip");
  const g=$("garage");g.classList.remove("lit","off");g.classList.add("on");void g.offsetWidth;g.classList.add("lit","boot");if(g.classList.contains("sideH"))swClick(1.35);clearTimeout(holeOn.b);holeOn.b=setTimeout(()=>g.classList.remove("boot"),2800);L.classList.remove("ldark");L.classList.add("thru");}
 function lampUp(){const L=$("landing");if(!L.classList.contains("ldark"))return;L.classList.remove("ldark","thru");void L.offsetWidth;L.classList.add("lboot","lfast");clearTimeout(holeOff.t);holeOff.t=setTimeout(()=>L.classList.remove("lboot","lfast"),1300);}
 function holeOff(){const L=$("landing");L.classList.remove("thru");lampUp();}
-$("openBtn").onclick=openGarage;$("home").onclick=closeGarage;$("ttlHome").onclick=closeGarage;$("back").onclick=()=>closeGarage();
+$("openBtn").onclick=()=>{if(ME&&!opened){ME=null;const G=$("garage");G.classList.add("notr");build(false);setTimeout(()=>G.classList.remove("notr"),60);}openGarage();};$("home").onclick=closeGarage;$("ttlHome").onclick=closeGarage;$("back").onclick=()=>closeGarage();
 
 
 // ---------- controls ----------
@@ -2020,7 +2094,8 @@ function layout(){
   if(scroll&&md.parentNode!==pr){pr.appendChild(md);pr.classList.add("wm");}}
  const pB=(panel.classList.contains("open")&&closedPB?closedPB:panel.getBoundingClientRect().bottom-AY)*ZF;
  let bT;
- if(scroll){const pr=bot.querySelector(".price"),mo=bot.querySelector(".more");bT=H-pr.offsetHeight-(mo?mo.offsetHeight+6:0)-14;bot.style.top=bT+"px";}
+ if(scroll&&ME){bT=H-94-60-6;}
+ else if(scroll){const pr=bot.querySelector(".price"),mo=bot.querySelector(".more");bT=H-pr.offsetHeight-(mo?mo.offsetHeight+6:0)-14;bot.style.top=bT+"px";}
  else bT=ZF*(Math.min(...[...bot.children].filter(c=>c.offsetParent).map(c=>c.getBoundingClientRect().top))-AY);
  const [ped,glow,stage,model,sl,sr]=LAY;
  if(scroll){const g=$("garage");g.style.setProperty("--wt",(pB+8)+"px");}
@@ -2260,7 +2335,7 @@ document.addEventListener("click",async e=>{const b=e.target.closest("button");i
  else if(b.id==="gModX")gModalClose();
  else if(b.id==="rateCm"){const t=$("rateTx").value.trim();if(!t){gModalClose();return}const q=new URLSearchParams(location.search);try{await mePost({action:"rate",code:q.get("kod"),id:q.get("ocena"),s:+q.get("s"),c:t});}catch(x){}$("gModB").innerHTML='<h3>'+tx("Благодариме! 🙏","Thank you! 🙏")+'</h3>';setTimeout(gModalClose,1600);}
 });
-function gModal(h,cls){let m=$("gMod");if(!m){m=document.createElement("div");m.id="gMod";m.className="gmod";m.innerHTML='<div class="gmodb"><button type="button" class="kpx" id="gModX" aria-label="Затвори">✕</button><div id="gModB"></div></div>';document.body.appendChild(m);m.addEventListener("click",e=>{if(e.target===m)gModalClose()});}$("gModB").innerHTML=h;m.classList.toggle("top",cls==="top");m.classList.add("on");}
+function gModal(h,cls){let m=$("gMod");if(!m){m=document.createElement("div");m.id="gMod";m.className="gmod";m.innerHTML='<div class="gmodb"><button type="button" class="kpx" id="gModX" aria-label="Затвори">✕</button><div id="gModB"></div></div>';document.body.appendChild(m);m.addEventListener("click",e=>{if(e.target===m)gModalClose()});}$("gModB").innerHTML=h;m.classList.toggle("top",cls==="top");m.classList.toggle("lcm",cls==="lcm");m.classList.add("on");}
 function gModalClose(){const m=$("gMod");if(m)m.classList.remove("on");if(RC){if(RC.on)raceStop();RC=null;document.removeEventListener("keydown",raceKey);document.removeEventListener("keyup",raceKey);}}
 // оцена и одјава од линк во е-пошта
 setTimeout(async()=>{const q=new URLSearchParams(location.search);
@@ -2282,8 +2357,8 @@ const nf=n=>n.toLocaleString(L==="en"?"en-GB":"mk-MK");
 function meRender(){if(!ME)return;const P=list[mi]||list[0];if(!P)return;const R=ME.motors.find(m=>m.h===P.handle)||ME.motors[0];
  const own=tx(ME.owner,ME.ownerEn);$("mpOwner").textContent=own;
  document.querySelectorAll(".meOwnerT").forEach(t=>t.textContent=own.toUpperCase());document.querySelectorAll(".meSignT").forEach(t=>t.textContent=tx("МОЈА ГАРАЖА","MY GARAGE"));
- $("mpTitle").textContent=tx("МОЈА ГАРАЖА","MY GARAGE");$("mpInstT").textContent=tx("Апликација","App");instShow();$("mpAvT").textContent=tx("Графит","Graffiti");$("mpDemo").textContent=tx("ДЕМО · измислени податоци","DEMO · sample data");$("mpDemo").hidden=!MYG[ME.code];
- const fg=$("mpForget");fg.textContent=tx("🔒 Заборави ме на овој телефон","🔒 Forget me on this phone");let saved="";try{saved=localStorage.getItem("sm-mycode")||""}catch(e){}fg.hidden=saved!==ME.code;
+ $("mpTitle").textContent=tx("МОЈА ГАРАЖА","MY GARAGE");$("mpCardT").textContent=tx("Картичка","Card");$("mpInstT").textContent=tx("Апликација","App");instShow();$("mpAvT").textContent=tx("Графит","Graffiti");$("mpDemo").textContent=tx("ДЕМО · измислени податоци","DEMO · sample data");$("mpDemo").hidden=!MYG[ME.code];
+ const fg=$("mpForget");let saved="";try{saved=localStorage.getItem("sm-mycode")||""}catch(e){}fg.hidden=false;fg.textContent=tx("🔒 Заборави ме на овој уред","🔒 Forget me on this device");
  $("meExit").textContent="⟵ "+tx("Излез од мојата гаража","Leave my garage");
  const tb=document.querySelectorAll(".mtabs button"),mcb=document.querySelectorAll("#meCatList .cat");[tx("Мотор","Bike"),tx("Сервис","Service"),tx("Делови","Parts"),tx("Возач","Rider")].forEach((t,k)=>{tb[k].textContent=t;tb[k].classList.toggle("on",k===meTab);mcb[k].querySelector("span").textContent=t;mcb[k].classList.toggle("on",k===meTab);mcb[k].setAttribute("aria-selected",k===meTab);});
  if(meTab===1)bkSeenSet();const nbN=bkUnseen().length;tb[1].classList.toggle("nb",nbN>0);if(nbN)tb[1].dataset.nb=nbN;
@@ -2294,7 +2369,7 @@ function meRender(){if(!ME)return;const P=list[mi]||list[0];if(!P)return;const R
  const kmPct=Math.min(1,Math.max(0,(R.km-lastKm)/(nextKm-lastKm||1)));let h="";const shop=tx(R.shop[0],R.shop[1]);if(meTab===1)svScene(R,P,{nextKm,nextD,kmPct,wEnd,wDl,wUsed,shop});
  if(meTab===3){h=drvHtml(R,P);}
  else if(meTab===0){h='<div class="mrow"><span>'+tx("Модел","Model")+'</span><b>'+esc(nm(P.name))+'</b></div><div class="mrow"><span>'+tx("Број на рама","Frame no.")+'</span><b>'+R.vin+'</b></div>'+(R.eng?'<div class="mrow"><span>'+tx("Број на мотор","Engine no.")+'</span><b>'+esc(R.eng)+'</b></div>':'')+(R.color||R.year?'<div class="mrow"><span>'+tx("Боја / година","Colour / year")+'</span><b>'+esc([R.color,R.year].filter(Boolean).join(" · "))+'</b></div>':'')+'<div class="mrow"><span>'+tx("Купен","Bought")+'</span><b>'+meDate(R.bought)+' · '+esc(shop)+'</b></div><div class="mrow"><span>'+tx("Километража","Mileage")+'</span><b>'+nf(R.km)+' km</b></div>'
-  +regHtml(R)
+  +'<button type="button" class="mcardrow" id="mpCardRow"><span class="mcmini"><i></i></span><span><small>'+tx("Твојата картичка","Your card")+'</small><b>'+(ME.code||"").replace(/^(\d{4})(\d{4})$/,"$1-$2")+'</b></span><em>'+tx("Прикажи QR ›","Show QR ›")+'</em></button>'+regHtml(R)
   +'<div class="mrow" style="display:block;border:0"><span>'+tx("Гаранција до ","Warranty until ")+meDate(wEnd)+'</span><div class="mbar"><i style="width:'+Math.round((1-wUsed)*100)+'%"></i></div><div class="mnote">'+(wDl<0?tx("Гаранцијата истече","Warranty has expired"):wDl<=30?'':tx("Преостануваат ","Remaining: ")+Math.max(0,Math.round(wDl/30.4))+tx(" месеци"," months"))+'</div>'+(wDl>=0&&wDl<=30?'<div class="mwarn">⚠ '+tx("Гаранцијата истекува за "+wDl+(wDl===1?" ден":" дена")+". Закажи проверка во сервис додека е под гаранција.","Warranty expires in "+wDl+(wDl===1?" day":" days")+". Book a check-up while it is still covered.")+'</div>':'')+'</div>'
   +'<div class="mrow" style="display:block;border:0"><span>'+tx("Следен сервис: ","Next service: ")+nf(nextKm)+' km '+tx("или","or")+' '+meDate(nextD)+'</span><div class="mbar"><i style="width:'+Math.round(kmPct*100)+'%"></i></div><div class="mnote">'+tx("Уште ","")+nf(Math.max(0,nextKm-R.km))+tx(" km"," km to go")+'</div></div>'+('<button class="mwallet'+(ME.wal?'':' soon')+'" type="button" id="mpWallet"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="15" rx="3" fill="#4285f4"/><rect x="2" y="8" width="20" height="4" fill="#34a853"/><rect x="2" y="12" width="20" height="4" fill="#fbbc04"/><rect x="2" y="16" width="20" height="4" rx="2" fill="#ea4335"/></svg>'+tx("Додај во Google Wallet","Add to Google Wallet")+(ME.wal?'':'<em>'+tx("наскоро","soon")+'</em>')+'</button><div class="mnote" id="mpWalletM" style="text-align:center"></div>');}
  else if(meTab===1&&meBk){h=meBkHtml(R);}
@@ -2363,11 +2438,20 @@ $("mpInst").onclick=async()=>{if(ME&&ME.code&&!MYG[ME.code]){try{localStorage.se
  gModal('<h3>'+tx("Моја гаража на телефон","My garage on your phone")+'</h3><p>'+tx("1. Притисни <b>Сподели</b> <span style=\"font-size:18px\">⬆️</span> долу во Safari.<br>2. Избери <b>Додај на почетен екран</b>.<br>3. Притисни <b>Додај</b>.<br><br>Иконата „Моја гаража“ ќе ти биде на телефонот и ќе влегуваш директно, без код.","1. Tap <b>Share</b> ⬆️ in Safari.<br>2. Choose <b>Add to Home Screen</b>.<br>3. Tap <b>Add</b>.<br><br>The “My garage” icon will open your garage directly, no code needed.")+'</p>');};
 if("serviceWorker" in navigator&&location.protocol==="https:")addEventListener("load",()=>setTimeout(()=>navigator.serviceWorker.register("sw.js").catch(()=>{}),2500));
 {const g=$("garage"),mb=$("moreBtn");const tog=()=>{const op=g.scrollTop>40;g.scrollTo({top:op?0:g.scrollHeight,behavior:"smooth"});};mb.onclick=tog;mb.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();tog();}};g.addEventListener("scroll",()=>g.classList.toggle("shOpen",g.scrollTop>40),{passive:true});}
-$("mpForget").onclick=()=>{try{localStorage.removeItem("sm-mycode")}catch(e){}$("myKey").classList.remove("rem");meRender();};
-let tabSnd=0;function meGo(k){k=(k+4)%4;if(k===meTab||!ME)return;const dir=k>meTab?1:-1;meTab=k;meRender();const bd=$("mpBody");bd.classList.remove("slL","slR");void bd.offsetWidth;bd.classList.add(dir>0?"slL":"slR");const t=Date.now();if(t-tabSnd>140){tabSnd=t;try{swClick(0)}catch(e){}}}
+function qrGen(){return window.qrcode?Promise.resolve(window.qrcode):new Promise((ok,no)=>{const sc=document.createElement("script");sc.src="qrgen.js";sc.onload=()=>ok(window.qrcode);sc.onerror=no;document.head.appendChild(sc);});}
+function meCard(){if(!ME)return;const c=ME.code||"",cf=c.replace(/^(\d{4})(\d{4})$/,"$1-$2"),url=location.origin+location.pathname+"?kod="+c;
+ const pk=document.documentElement.classList.contains("pink")?" pink":"";
+ gModal('<div class="lcwrap"><div class="ccard'+pk+'"><div class="bg"></div><div class="fr"></div><img class="lg" src="'+document.querySelector(".lgw").src+'" alt=""><div class="tt">'+tx("МОЈА ГАРАЖА","MY GARAGE")+'</div><div class="st2">'+tx("Твојот мотор, сервис и делови – онлајн","Your bike, service and parts – online")+'</div><div class="lcdl">'+tx("ТВОЈ КОД","YOUR CODE")+'</div><div class="lcd">'+cf+'</div><div class="hint">'+tx("Скенирај го QR кодот или внеси го кодот на панелот до вратата на гаражата.","Scan the QR code or enter the code on the panel next to the garage door.")+'</div><div class="qr" id="lcQr"><i class="lcspin"></i></div><div class="qrl">'+tx("СКЕНИРАЈ","SCAN")+'</div></div></div><p class="lchint">'+tx("📱 Скенирај го QR кодот со телефонот и влегуваш директно во гаражата – без да ја бараш физичката картичка.","📱 Scan the QR with your phone to enter the garage directly – no need for the physical card.")+'</p>',"lcm");
+ qrGen().then(q=>{const el=$("lcQr");if(!el)return;const g=q(0,"M");g.addData(url);g.make();el.innerHTML=g.createSvgTag({cellSize:4,margin:2,scalable:true});}).catch(()=>{const el=$("lcQr");if(el)el.innerHTML='<b style="font-size:13px;color:#111">'+cf+'</b>';});}
+document.addEventListener("click",e=>{if(e.target.closest("#mpCard,#mpCardRow"))meCard();});
+$("mpForget").onclick=()=>{try{localStorage.removeItem("sm-mycode");localStorage.removeItem("sm-instask")}catch(e){}$("myKey").classList.remove("rem");closeGarage();};
+let tabSnd=0;function meGo(k){k=(k+4)%4;if(k===meTab||!ME)return;const dir=k>meTab?1:-1;meTab=k;meRender();{const g=$("garage");if(!matchMedia("(prefers-reduced-motion: reduce)").matches){g.classList.remove("meSwL","meSwR","panning");void g.offsetWidth;g.classList.add(dir>0?"meSwL":"meSwR","panning");clearTimeout(meGo.t);meGo.t=setTimeout(()=>g.classList.remove("meSwL","meSwR","panning"),1100);try{swoosh()}catch(e){}}}
+ if(AW()<=600){$("app").classList.toggle("meOpen",k!==0);layout();}const bd=$("mpBody");bd.classList.remove("slL","slR");void bd.offsetWidth;bd.classList.add(dir>0?"slL":"slR");const t=Date.now();if(t-tabSnd>140){tabSnd=t;try{swClick(0)}catch(e){}}}
 document.querySelectorAll(".mtabs button,#meCatList .cat").forEach(b=>b.onclick=()=>meGo(+b.dataset.m));
 $("mePrev").onclick=()=>meGo(meTab-1);$("meNext").onclick=()=>meGo(meTab+1);
-{let sx=0,sy=0,ok=0;const P=$("mePanel");P.addEventListener("touchstart",e=>{const t=e.touches[0];sx=t.clientX;sy=t.clientY;ok=!e.target.closest("input,select,textarea,.noswipe");},{passive:true});P.addEventListener("touchend",e=>{if(!ok)return;const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;if(Math.abs(dx)>60&&Math.abs(dy)<45)meGo(meTab+(dx<0?1:-1));},{passive:true});}
+function meSheet(o){const a=$("app");if(AW()>600)return;a.classList.toggle("meOpen",o===undefined?!a.classList.contains("meOpen"):o);layout();}
+$("mePanel").querySelector("header").addEventListener("click",e=>{if(e.target.closest("button"))return;meSheet();});
+{let sx=0,sy=0,ok=0;const P=$("mePanel");P.addEventListener("touchstart",e=>{const t=e.touches[0];sx=t.clientX;sy=t.clientY;ok=!e.target.closest("input,select,textarea,.noswipe");},{passive:true});P.addEventListener("touchend",e=>{if(!ok)return;const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;if(Math.abs(dx)>60&&Math.abs(dy)<45)meGo(meTab+(dx<0?1:-1));else if(Math.abs(dy)>50&&Math.abs(dx)<40&&(dy>0?!$("mpBody").scrollTop||e.target.closest("header"):e.target.closest("header")||!$("app").classList.contains("meOpen")))meSheet(dy<0);},{passive:true});}
 setTimeout(()=>{const f=document.querySelector(".sc-me"),gl=document.querySelector(".room .glow"),pd=document.querySelector(".room .ped");if(!f||!pd)return;if(gl)f.insertBefore(gl.cloneNode(true),f.querySelector(".beam"));const c=pd.cloneNode(true);c.querySelectorAll("[id]").forEach(e=>e.removeAttribute("id"));f.insertBefore(c,f.querySelector(".beam"));const cd=c.querySelector(".disc"),gc=f.querySelector(".glow");(function sync(){if(ME&&cd){cd.style.setProperty("--a",disc.style.getPropertyValue("--a"));if(c.style.cssText!==pd.style.cssText)c.style.cssText=pd.style.cssText;if(gl&&gc&&gc.style.cssText!==gl.style.cssText)gc.style.cssText=gl.style.cssText;}requestAnimationFrame(sync);})();},0);
 $("meExit").onclick=()=>{ME=null;build(false);};
 // keypad
@@ -2436,7 +2520,7 @@ function remCode(){try{return localStorage.getItem("sm-mycode")||""}catch(e){ret
   if(q&&!Q.get("ocena")&&!Q.get("odjava")&&/^\d{8}$/.test(q))setTimeout(()=>window.kpAuto(q),900);else if(q)setTimeout(()=>open(q),900);
   else if(app&&remCode())setTimeout(()=>window.kpAuto(remCode()),700);}catch(e){}
 })();
-function enterMe(R){ME=R;meTab=0;meBk=false;meAllS=false;trk("mg","");setTimeout(avApply,0);let th="";try{th=localStorage.getItem("sm-th-"+R.code)||""}catch(e){}th=R.theme||th||R.gender;if(th==="f"||th==="m"){const want=th==="f",pk=document.documentElement.classList.contains("pink");if(want!==pk){document.documentElement.classList.toggle("pink",want);try{localStorage.setItem("sinpeks-moto-neon",want?"pink":"green")}catch(e){}themeUI();}}const G=$("garage");
+function enterMe(R){ME=R;meTab=0;$("app").classList.remove("meOpen");meBk=false;meAllS=false;trk("mg","");setTimeout(avApply,0);let th="";try{th=localStorage.getItem("sm-th-"+R.code)||""}catch(e){}th=R.theme||th||R.gender;if(th==="f"||th==="m"){const want=th==="f",pk=document.documentElement.classList.contains("pink");if(want!==pk){document.documentElement.classList.toggle("pink",want);try{localStorage.setItem("sinpeks-moto-neon",want?"pink":"green")}catch(e){}themeUI();}}const G=$("garage");
  if(opened){build(false);return;}
  G.classList.add("notr");build(false);setTimeout(()=>G.classList.remove("notr"),60);openGarage();}
 
