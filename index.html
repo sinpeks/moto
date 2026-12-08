@@ -1172,6 +1172,7 @@ html.light .menuBtn{border-color:#b9bcc0}
 #app{overflow:clip}
 .meCats{display:none}
 #app.cMe #meCats.meCats{display:flex!important}
+#meCats .arr{display:none!important}
 #app.cMe .mePanel .mtabs{display:none!important}
 .meCats .catlist{justify-content:space-around}
 .meCats .cat{position:relative}
@@ -1295,19 +1296,19 @@ html.light .menuBtn{border-color:#b9bcc0}
 #garage.panning #cube>.mef{visibility:hidden!important}
 #app.cMe #garage.mePan #cube>:is(.mef,.sc-me){visibility:visible!important}
 #garage.mePan :is(.neonL,.neonS){opacity:0;transition:none}
-#cube .mef .avImg{opacity:.28!important;filter:saturate(.6) brightness(.8)!important}
+.neonS :is(.avImg,.meLogo,.meSignT,.meOwnerT){display:none}
 @media (min-width:1000px) and (orientation:landscape){#app.cMe #cube .meTube{transform:translateY(52px)}}
-#app.cMe #garage.mePan .sc-me :is(.ped,.glow){opacity:0!important;transition:opacity .18s!important}
-#app.cMe #garage:not(.mePan) .sc-me :is(.ped,.glow){transition:opacity .45s .05s!important}
+#app.cMe #garage.meNoP .sc-me :is(.ped,.glow){opacity:0!important;transition:opacity .15s!important}
+#app.cMe #garage:not(.meNoP) .sc-me :is(.ped,.glow){transition:opacity .3s!important}
 #app.cMe .mef :is(.svScene,.pkScene,.drScene){opacity:1!important;transform:none!important;transition:none!important;z-index:7!important}
 #app.cMe .mef.act :is(.svScene,.pkScene,.drScene){pointer-events:auto}
 #app.cMe:not(.cScn) .mef :is(.svScene,.pkScene,.drScene){pointer-events:none}
 @media (min-width:1000px) and (orientation:landscape){
  #app.cMe.cScn .sc-me .ped{opacity:1!important}
  #app.cMe.cScn .stage{opacity:0!important;transform:none!important;transition:opacity .25s!important}
- #app.cMe:not(.cScn) .stage{transition:opacity .4s 1.35s!important}
+ #app.cMe:not(.cScn) .stage{transition:opacity .3s .78s!important}
  #app.cMe.cScn .meLogo{opacity:0!important;transition:opacity .2s!important}
- #app.cMe:not(.cScn) .meLogo{transition:opacity .5s .7s!important}
+ #app.cMe:not(.cScn) .meLogo{transition:opacity .35s .6s!important}
 }
 
 /* ===== v28: каталог телефон – долги имиња, категории, уреди на влез ===== */
@@ -1326,7 +1327,8 @@ html.light .menuBtn{border-color:#b9bcc0}
 .svScene .svw{position:relative}
 .svScene .svw::before{content:"";position:absolute;left:-8%;right:-8%;top:-18%;bottom:-6%;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 60% 70% at 50% 35%,rgba(255,250,235,.16),rgba(255,250,235,.05) 55%,transparent 75%)}
 .svScene .svw>*{filter:drop-shadow(0 0 18px rgba(255,248,230,.10))}
-.svScene .svtop{z-index:2;margin-bottom:calc(-1*clamp(9px,1.6cqh,15px))}
+.svScene .svwr{height:22%!important;max-width:17%}.svScene .svbook{max-width:24%}.svScene .svtool{max-width:22%}
+.svScene .svtop{z-index:2;padding:0 9%!important;gap:3%!important;margin-bottom:calc(-1*clamp(9px,1.6cqh,15px))}
 .svScene .svtab{height:clamp(20px,3cqh,30px);border-radius:2px 2px 4px 4px;background:linear-gradient(#6e4a2d,#4f331c 60%,#3a2412);box-shadow:inset 0 2px 0 rgba(255,220,170,.25),0 12px 22px rgba(0,0,0,.65)}
 .svScene .svtab::before{content:"";position:absolute;left:-1.2%;right:-1.2%;bottom:100%;height:clamp(14px,2.4cqh,24px);background:linear-gradient(#3f2a19,#8a5f3b 70%,#a4734a);clip-path:polygon(3% 0,97% 0,100% 100%,0 100%)}
 .svScene .svtab::after{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:rgba(255,225,180,.35)}
@@ -2492,7 +2494,7 @@ $("mpForget").onclick=()=>{try{localStorage.removeItem("sm-mycode");localStorage
 let tabSnd=0;const ME_ROT=[2,1,3,4];function meRot(tab,instant){const g=$("garage");let cur=g._mr===undefined?2:g._mr,t=ME_ROT[tab];while(t-cur>2)t-=4;while(cur-t>2)t+=4;if(t===cur&&g._mr!==undefined)return;g._mr=t;
  document.querySelectorAll("#cube .sc-me,#cube .mef").forEach(f=>f.classList.toggle("act",+f.dataset.t===tab));
  if(instant){g.classList.add("notr");g.style.setProperty("--pan",t);void g.offsetWidth;g.classList.remove("notr");return;}
- g.style.setProperty("--pan",t);g.classList.remove("mePan");void g.offsetWidth;g.classList.add("mePan");clearTimeout(meRot.t);meRot.t=setTimeout(()=>g.classList.remove("mePan"),1150);try{swoosh()}catch(e){}}
+ g.style.setProperty("--pan",t);g.classList.remove("mePan");void g.offsetWidth;g.classList.add("mePan","meNoP");clearTimeout(meRot.t);clearTimeout(meRot.p);meRot.t=setTimeout(()=>g.classList.remove("mePan"),1000);meRot.p=setTimeout(()=>g.classList.remove("meNoP"),tab===0?620:1000);try{swoosh()}catch(e){}}
 function meGo(k){k=(k+4)%4;if(k===meTab||!ME)return;meTab=k;meRender();meRot(k);const t=Date.now();if(t-tabSnd>140){tabSnd=t;try{swClick(0)}catch(e){}}
  if(AW()<=600){$("app").classList.toggle("meOpen",k!==0);layout();}}
 document.querySelectorAll(".mtabs button,#meCatList .cat").forEach(b=>b.onclick=()=>meGo(+b.dataset.m));
