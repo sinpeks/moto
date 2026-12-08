@@ -1459,6 +1459,21 @@ html.light .menuBtn{border-color:#b9bcc0}
  #app:not(.cMe) #garage.sideH .sc-h>svg{height:calc(100% - 12cqh)!important}
  #app:not(.cMe) #garage.sideH .sc-h{background:#3f5761}
 }
+@media (max-width:600px){.bd.l{background-image:url("a/bdL-m.4d8382b1.webp")!important}.bd.r{background-image:url("a/bdR-m.9e934e3a.webp")!important}}
+@container app (max-width:600px){#landing .mykey{visibility:hidden}#landing .rrow .mykey{visibility:visible!important;opacity:1!important}}
+/* ===== БРЗИНА: лесен режим за телефон (html.mlite) ===== */
+html.mlite #app.gOn #landing{visibility:hidden!important}
+html.mlite #app.gOn #landing *{animation-play-state:paused!important}
+html.mlite .gcrown g[filter]{filter:none!important}
+html.mlite .meTube{filter:drop-shadow(0 0 7px var(--neonc))!important}
+html.mlite .meLogo{filter:brightness(.8)!important}
+html.mlite .hp,html.mlite .pkc{animation:none!important}
+html.mlite .face{rotate:none!important;transition:opacity .32s ease!important;will-change:opacity}
+html.mlite #garage .face:not(.act){opacity:0}
+html.mlite #garage .face.act{opacity:1}
+html.mlite #garage.panning .cube,html.mlite #garage.mePan .cube{animation:none!important}
+html.mlite .stage,html.mlite .bottom,html.mlite .panel{will-change:transform}
+html.mlite .mePanel{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 /* ===== Моја гаража – телефон и таблет исправено ===== */
 @container app (max-width:820px){
 #app.cMe .mePanel{position:absolute;left:8px;right:8px;top:auto;bottom:8px;width:auto;height:min(56cqh,calc(100cqh - 300px));transform:none;display:flex;flex-direction:column;border-radius:16px;background:rgba(10,13,15,.92)}
@@ -1507,7 +1522,7 @@ html.light .menuBtn{border-color:#b9bcc0}
 }
 @container app (max-width:820px) and (min-height:900px){#app.cMe .mePanel{height:min(58cqh,620px)}}
 </style>
-<script>try{if(localStorage.getItem("sinpeks-moto-neon")==="pink")document.documentElement.classList.add("pink")}catch(e){}</script>
+<script>(function(){var d=document.documentElement,f=function(){d.classList.toggle("mlite",(window.innerWidth||1000)<=600)};f();addEventListener("resize",f);})();try{if(localStorage.getItem("sinpeks-moto-neon")==="pink")document.documentElement.classList.add("pink")}catch(e){}</script>
 </head>
 <body>
 <audio id="au" loop preload="none"></audio>
@@ -1547,7 +1562,7 @@ html.light .menuBtn{border-color:#b9bcc0}
 </section>
 
 <!-- ========== GARAGE ========== -->
-<main id="garage" aria-label="Гаража"><div class="gdark" id="gdark" aria-hidden="true"></div><svg class="neonS nsH" viewBox="0 0 1800 940" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg><svg class="neonS nsP" viewBox="0 0 1800 940" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg><svg class="neonS nsM" viewBox="0 0 1800 940" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg><div class="neonL" aria-hidden="true"><div class="nw n6"><div class="back"><div class="wmap wcl"><img class="wm" src="a/wallM.56cc15fc.webp" alt=""><img class="wf" src="a/wallF.231d0396.webp" alt=""></div></div><div class="nspill"></div><div class="spotV"></div></div><div class="nw n1"><div class="tube t1"></div></div><div class="nw n2"><div class="tube t2"></div></div><div class="nw n3"><div class="tube v1"></div></div><div class="nw n4"><div class="tube v2"></div></div><div class="nw n5"><svg class="gcrown" viewBox="0 0 300 260" aria-hidden="true"><g filter="url(#spray)">
+<main id="garage" aria-label="Гаража"><div class="gdark" id="gdark" aria-hidden="true"></div><svg class="neonS nsH" viewBox="0 0 1800 940" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg><svg class="neonS nsP" viewBox="0 0 1800 940" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg><svg class="neonS nsM" viewBox="0 0 1800 940" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg><div class="neonL" aria-hidden="true"><div class="nw n6"><div class="back"><div class="wmap wcl"><img class="wm" src="a/wallM.56cc15fc.webp" srcset="a/wallM-m.949c2121.webp 760w, a/wallM.56cc15fc.webp 1376w" sizes="(max-width:600px) 100vw, 70vw" alt=""><img class="wf" src="a/wallF.231d0396.webp" srcset="a/wallF-m.1299f799.webp 760w, a/wallF.231d0396.webp 1400w" sizes="(max-width:600px) 100vw, 70vw" alt=""></div></div><div class="nspill"></div><div class="spotV"></div></div><div class="nw n1"><div class="tube t1"></div></div><div class="nw n2"><div class="tube t2"></div></div><div class="nw n3"><div class="tube v1"></div></div><div class="nw n4"><div class="tube v2"></div></div><div class="nw n5"><svg class="gcrown" viewBox="0 0 300 260" aria-hidden="true"><g filter="url(#spray)">
 <path d="M30 190 L18 60 L85 120 L150 30 L215 120 L282 60 L270 190 Z" fill="none" stroke="#06200a" stroke-width="26" stroke-linejoin="round"/>
 <path d="M30 190 L18 60 L85 120 L150 30 L215 120 L282 60 L270 190 Z" fill="rgba(57,255,20,.18)" stroke="#39ff14" stroke-width="12" stroke-linejoin="round"/>
 <path d="M30 190 L18 60 L85 120 L150 30 L215 120 L282 60 L270 190 Z" fill="none" stroke="#eaffdf" stroke-width="3" stroke-linejoin="round" opacity=".8"/>
@@ -1580,7 +1595,7 @@ html.light .menuBtn{border-color:#b9bcc0}
 
  <div class="sw-l"></div><div class="sw-r"></div><div class="back">
  <div class="ceil"></div>
- <div class="wmap" aria-hidden="true"><img class="wm" src="a/wallM.56cc15fc.webp" alt=""><img class="wf" src="a/wallF.231d0396.webp" alt=""><div class="splash" id="splash"></div></div>
+ <div class="wmap" aria-hidden="true"><img class="wm" src="a/wallM.56cc15fc.webp" srcset="a/wallM-m.949c2121.webp 760w, a/wallM.56cc15fc.webp 1376w" sizes="(max-width:600px) 100vw, 70vw" alt=""><img class="wf" src="a/wallF.231d0396.webp" srcset="a/wallF-m.1299f799.webp 760w, a/wallF.231d0396.webp 1400w" sizes="(max-width:600px) 100vw, 70vw" alt=""><div class="splash" id="splash"></div></div>
 
  <div class="grafs" aria-hidden="true"><svg class="gp gD" viewBox="0 0 640 140" aria-hidden="true"><defs><filter id="spray" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4"/></filter>
 <linearGradient id="gA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2ff8c"/><stop offset=".55" stop-color="#8fe03a"/><stop offset="1" stop-color="#2f9e2a"/></linearGradient>
@@ -1666,7 +1681,7 @@ html.light .menuBtn{border-color:#b9bcc0}
 <linearGradient id="scWood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a5a32"/><stop offset="1" stop-color="#5b3a1f"/></linearGradient>
 <linearGradient id="scBox" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9a06a"/><stop offset="1" stop-color="#a27c4a"/></linearGradient></defs><rect class="scW" width="1800" height="610"/><g class="scBr" stroke-width="2"><path d="M0 120H1800M0 240H1800M0 360H1800M0 480H1800"/></g>
 <rect y="600" width="1800" height="340" fill="url(#scFl)"/><g stroke="rgba(0,0,0,.35)" stroke-width="2"><path d="M0 660H1800M0 735H1800M0 830H1800"/><path d="M900 600V940M700 600L560 940M500 600L220 940M300 600L-120 940M1100 600L1240 940M1300 600L1580 940M1500 600L1920 940"/></g>
-<rect y="596" width="1800" height="6" style="fill:var(--neonc)" opacity=".8"/><image class="hw hwm" href="a/hwM.5fda5ee5.webp" x="672" y="222" width="456" height="402" preserveAspectRatio="xMidYMid meet"/><image class="hw hwf" href="a/hwF.ac6e8c2d.webp" x="672" y="222" width="456" height="402" preserveAspectRatio="xMidYMid meet"/>
+<rect y="596" width="1800" height="6" style="fill:var(--neonc)" opacity=".8"/><image class="hw hwm" href="a/hwM.5fda5ee5.webp" data-m="a/hwM-m.2f7d53d0.webp" x="672" y="222" width="456" height="402" preserveAspectRatio="xMidYMid meet"/><image class="hw hwf" href="a/hwF.ac6e8c2d.webp" data-m="a/hwF-m.a9dd27cb.webp" x="672" y="222" width="456" height="402" preserveAspectRatio="xMidYMid meet"/>
 <g transform="translate(110 0)"><rect x="0" y="250" width="14" height="470" fill="#2a2e33"/><rect x="436" y="250" width="14" height="470" fill="#2a2e33"/><rect x="-6" y="360" width="462" height="16" fill="#4a5058"/><rect x="-6" y="376" width="462" height="5" fill="#15181b"/><rect x="0" y="379" width="450" height="3" style="fill:var(--neonc)" opacity=".7"/><rect x="-6" y="490" width="462" height="16" fill="#4a5058"/><rect x="-6" y="506" width="462" height="5" fill="#15181b"/><rect x="0" y="509" width="450" height="3" style="fill:var(--neonc)" opacity=".7"/><rect x="-6" y="620" width="462" height="16" fill="#4a5058"/><rect x="-6" y="636" width="462" height="5" fill="#15181b"/><rect x="0" y="639" width="450" height="3" style="fill:var(--neonc)" opacity=".7"/></g><g transform="translate(1240 0)"><rect x="0" y="250" width="14" height="470" fill="#2a2e33"/><rect x="436" y="250" width="14" height="470" fill="#2a2e33"/><rect x="-6" y="360" width="462" height="16" fill="#4a5058"/><rect x="-6" y="376" width="462" height="5" fill="#15181b"/><rect x="0" y="379" width="450" height="3" style="fill:var(--neonc)" opacity=".7"/><rect x="-6" y="490" width="462" height="16" fill="#4a5058"/><rect x="-6" y="506" width="462" height="5" fill="#15181b"/><rect x="0" y="509" width="450" height="3" style="fill:var(--neonc)" opacity=".7"/><rect x="-6" y="620" width="462" height="16" fill="#4a5058"/><rect x="-6" y="636" width="462" height="5" fill="#15181b"/><rect x="0" y="639" width="450" height="3" style="fill:var(--neonc)" opacity=".7"/></g>
 <g id="shelfImgs"></g>
 <polygon points="850,0 950,0 1130,800 670,800" fill="url(#scSpot)"/>
@@ -1824,7 +1839,7 @@ function cleanImgs(a){ // drop shared promo banners, keep real product angles
  if(r.length>1){const code=u=>u.split("/").pop().split(/[_-]/)[0];const m={};r.forEach(u=>m[code(u)]=(m[code(u)]||0)+1);
   const top=Object.keys(m).sort((x,y)=>m[y]-m[x])[0];if(m[top]>1)r=r.filter(u=>code(u)===top);}
  return (r.length?r:a).slice(0,4);}
-const SRC=u=>/^(data:|img\d*\/)/.test(u)?u:u+"?width=1000";
+const SRC=u=>/^(data:|img\d*\/)/.test(u)?u:u+"?width="+((window.innerWidth||1000)<=600?760:1000);
 function helmKind(n){return /Dirt/i.test(n)?"dirt":/Пола/i.test(n)?"half":/Отворено/i.test(n)?"open":"full";}
 function num(s){const m=String(s||"").replace(",",".").match(/\d+(?:\.\d+)?/);return m?+m[0]:0;}
 function power(s){s=String(s||"").replace(/,/g,".");let kw=0,ks=0;const a=s.match(/(\d+(?:\.\d+)?)\s*kW/i),b=s.match(/(\d+(?:\.\d+)?)\s*(?:KS|КС|HP|PS)/i),w=s.match(/(\d+(?:\.\d+)?)\s*W\b/);
@@ -2115,8 +2130,8 @@ function rumble(){try{audio();const len=ac.sampleRate*1.5,buf=ac.createBuffer(1,
 let opened=false;
 function openGarage(){if(opened)return;opened=true;trk("open","");window._openT=Date.now();$("openBtn").classList.add("go");setTimeout(()=>$("openBtn").classList.remove("go"),2900);beep2();
  setTimeout(()=>{doorSound(false);holeOn();$("door").classList.add("up");},420);
- firstGesture=true;setTimeout(()=>{if(musPref)music(true);$("landing").classList.add("zoom");$("garage").classList.add("on");layout();setTimeout(layout,800);},1150);}
-function closeGarage(){if(!opened)return;opened=false;music(false);const g=$("garage");if(g.classList.contains("sideH"))swClick(.3);g.classList.add("off");
+ firstGesture=true;setTimeout(()=>{if(musPref)music(true);$("landing").classList.add("zoom");$("garage").classList.add("on");layout();setTimeout(layout,800);},1150);clearTimeout(openGarage.h);openGarage.h=setTimeout(()=>{if(opened)$("app").classList.add("gOn")},2600);}
+function closeGarage(){if(!opened)return;$("app").classList.remove("gOn");clearTimeout(openGarage.h);opened=false;music(false);const g=$("garage");if(g.classList.contains("sideH"))swClick(.3);g.classList.add("off");
  // 1) main light off, 2) neons off one by one (inside), 3) camera backs out, 4) door falls
  clearTimeout(closeGarage.z);closeGarage.z=setTimeout(()=>{if(!opened){const L=$("landing");L.classList.add("ldark");L.classList.remove("lboot");L.classList.remove("zoom");}},1550);
  clearTimeout(closeGarage.d);closeGarage.d=setTimeout(()=>{if(opened)return;doorSound(true);$("door").classList.remove("up");},1700);
@@ -2134,6 +2149,7 @@ function holeOff(){const L=$("landing");L.classList.remove("thru");lampUp();}
 (function devRow(){const k=$("myKey"),b=$("openBtn");if(!k||!b)return;const home=[k.parentNode,k.nextSibling],row=document.createElement("div");row.className="rrow";
  function place(){const m=(window.innerWidth||1000)<=600;if(m&&k.parentNode!==row){b.parentNode.insertBefore(row,b);row.appendChild(b);row.appendChild(k);}else if(!m&&k.parentNode===row){row.parentNode.insertBefore(b,row);row.remove();home[0].insertBefore(k,home[1]);}}
  place();addEventListener("resize",place);})();
+if(document.documentElement.classList.contains("mlite"))document.querySelectorAll("image[data-m]").forEach(i=>i.setAttribute("href",i.dataset.m));
 $("openBtn").onclick=()=>{if(ME&&!opened){ME=null;const G=$("garage");G.classList.add("notr");build(false);setTimeout(()=>G.classList.remove("notr"),60);}openGarage();};$("home").onclick=closeGarage;$("ttlHome").onclick=closeGarage;$("back").onclick=()=>closeGarage();
 
 
@@ -2187,10 +2203,10 @@ document.addEventListener("keydown",e=>{
 function themeUI(){const pk=document.documentElement.classList.contains("pink");["thm","thm0"].forEach(id=>{const b=$(id);if(b){b.title=pk?T[L].ngreen:T[L].npink;b.setAttribute("aria-label",b.title);b.setAttribute("aria-pressed",pk);}});const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=pk?"#2a0f24":"#13200d";}
 function themeFx(){const g=$("garage");
  if(!g.classList.contains("on")){const l=$("landing"),sp=$("lsplash");l.classList.remove("flip");void l.offsetWidth;l.classList.add("flip");setTimeout(()=>l.classList.remove("flip"),1000);
-  sp.innerHTML="";for(let i=0;i<12;i++){const b=document.createElement("i");const r=8+Math.random()*20;Object.assign(b.style,{width:r+"%",height:(r*1.6)+"%",left:(i%2?Math.random()*Math.max(0,20-r*.6):76+Math.random()*Math.max(0,22-r))+"%",top:(5+Math.random()*75)+"%",animationDelay:(i*.04)+"s"});sp.appendChild(b);}
+  sp.innerHTML="";for(let i=0;i<(document.documentElement.classList.contains("mlite")?6:12);i++){const b=document.createElement("i");const r=8+Math.random()*20;Object.assign(b.style,{width:r+"%",height:(r*1.6)+"%",left:(i%2?Math.random()*Math.max(0,20-r*.6):76+Math.random()*Math.max(0,22-r))+"%",top:(5+Math.random()*75)+"%",animationDelay:(i*.04)+"s"});sp.appendChild(b);}
   setTimeout(()=>sp.innerHTML="",1300);const out=S();if(out){const T0=ac.currentTime,n=noise(.6),f=ac.createBiquadFilter(),gg=ac.createGain();f.type="highpass";f.frequency.value=2500;gg.gain.setValueAtTime(.35,T0);gg.gain.exponentialRampToValueAtTime(.001,T0+.55);n.connect(f).connect(gg).connect(out);n.start(T0);}
   return;}g.classList.remove("flip");void g.offsetWidth;g.classList.add("flip");setTimeout(()=>g.classList.remove("flip"),1000);
- const sp=$("splash");sp.innerHTML="";for(let i=0;i<9;i++){const b=document.createElement("i");const r=20+Math.random()*45;Object.assign(b.style,{width:r+"%",height:r+"%",left:(Math.random()*80)+"%",top:(Math.random()*70)+"%",animationDelay:(i*.05)+"s"});sp.appendChild(b);}
+ const sp=$("splash");sp.innerHTML="";for(let i=0;i<(document.documentElement.classList.contains("mlite")?5:9);i++){const b=document.createElement("i");const r=20+Math.random()*45;Object.assign(b.style,{width:r+"%",height:r+"%",left:(Math.random()*80)+"%",top:(Math.random()*70)+"%",animationDelay:(i*.05)+"s"});sp.appendChild(b);}
  setTimeout(()=>sp.innerHTML="",1300);
  const out=S();if(out){const T0=ac.currentTime,n=noise(.6),f=ac.createBiquadFilter(),gg=ac.createGain();f.type="highpass";f.frequency.value=2500;gg.gain.setValueAtTime(.35,T0);gg.gain.exponentialRampToValueAtTime(.001,T0+.55);n.connect(f).connect(gg).connect(out);n.start(T0);}}
 ["thm","thm0"].forEach(id=>$(id).onclick=()=>{themeFx();const pk=document.documentElement.classList.toggle("pink");try{localStorage.setItem("sinpeks-moto-neon",pk?"pink":"green")}catch(e){}themeUI();if(ME)meSaveGender(pk?"f":"m");});
@@ -2612,7 +2628,7 @@ $("mpInst").onclick=async()=>{if(ME&&ME.code&&!MYG[ME.code]){try{localStorage.se
  if(instEv){instEv.prompt();try{await instEv.userChoice}catch(e){}instEv=null;instShow();return;}
  gModal('<h3>'+tx("Моја гаража на телефон","My garage on your phone")+'</h3><p>'+tx("1. Притисни <b>Сподели</b> <span style=\"font-size:18px\">⬆️</span> долу во Safari.<br>2. Избери <b>Додај на почетен екран</b>.<br>3. Притисни <b>Додај</b>.<br><br>Иконата „Моја гаража“ ќе ти биде на телефонот и ќе отвораш со еден допир – кодот е запамтен, само притиснеш OK.","1. Tap <b>Share</b> ⬆️ in Safari.<br>2. Choose <b>Add to Home Screen</b>.<br>3. Tap <b>Add</b>.<br><br>The “My garage” icon will open your garage directly, no code needed.")+'</p>');};
 if("serviceWorker" in navigator&&location.protocol==="https:")addEventListener("load",()=>setTimeout(()=>navigator.serviceWorker.register("sw.js").catch(()=>{}),2500));
-{const g=$("garage"),mb=$("moreBtn");const tog=()=>{const op=g.scrollTop>40;g.scrollTo({top:op?0:g.scrollHeight,behavior:"smooth"});};mb.onclick=tog;mb.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();tog();}};g.addEventListener("click",e=>{if(ME||AW()>600||g.scrollTop<40)return;if(e.target.closest(".bottom,.panel,.side,button,a,input,select"))return;g.scrollTo({top:0,behavior:"smooth"});});
+{const g=$("garage"),mb=$("moreBtn");const tog=()=>{const op=g.scrollTop>40;g.scrollTo({top:op?0:g.scrollHeight,behavior:"smooth"});};mb.onclick=tog;mb.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();tog();}};g.addEventListener("click",e=>{if(ME||AW()>600||g.scrollTop<40)return;if(e.target.closest(".bottom,.panel,.side.l,.side.r,button,a,input,select"))return;g.scrollTo({top:0,behavior:"smooth"});});
 let snT=0;g.addEventListener("scroll",()=>{clearTimeout(snT);snT=setTimeout(()=>{if(!ME&&AW()<=600&&g.scrollTop>0&&g.scrollTop<90)g.scrollTo({top:0,behavior:"smooth"});},140);g.classList.toggle("shOpen",g.scrollTop>40);g.style.setProperty("--sy",(ME||AW()>600?0:g.scrollTop)+"px");},{passive:true});}
 function qrGen(){return window.qrcode?Promise.resolve(window.qrcode):new Promise((ok,no)=>{const sc=document.createElement("script");sc.src="qrgen.js";sc.onload=()=>ok(window.qrcode);sc.onerror=no;document.head.appendChild(sc);});}
 function meCard(){if(!ME)return;const c=ME.code||"",cf=c.replace(/^(\d{4})(\d{4})$/,"$1-$2"),url=location.origin+location.pathname+"?kod="+c;
@@ -2680,7 +2696,7 @@ function remCode(){try{return localStorage.getItem("sm-mycode")||""}catch(e){ret
    else deny(tx("ПОГРЕШЕН КОД","WRONG CODE"));}).catch(()=>deny(tx("НЕМА ВРСКА","NO CONNECTION")));}
  function open(pre){reset();kp.hidden=false;meWarmup();$("kpOther").hidden=!remCode();if(pre){code=(""+pre).replace(/\D/g,"").slice(0,8);draw();if(code.length===8)L1.textContent=tx("ПРИТИСНИ OK","PRESS OK");}}
  function close(){kp.hidden=true;}
- window.kpOpen=open;window.kpAuto=c=>{open(c);$("kpRem").checked=true;if(code.length===8)setTimeout(check,350);};
+ window.kpOpen=open;window.kpAuto=c=>{open(c);$("kpRem").checked=true;};
  const camOK=!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)&&(location.protocol==="https:"||location.hostname==="localhost");$("kpScan").hidden=!camOK;
  function qrLib(){return window.jsQR?Promise.resolve(window.jsQR):new Promise((ok,no)=>{const sc=document.createElement("script");sc.src="jsqr.js";sc.onload=()=>ok(window.jsQR);sc.onerror=()=>{const s2=document.createElement("script");s2.src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js";s2.onload=()=>ok(window.jsQR);s2.onerror=no;document.head.appendChild(s2);};document.head.appendChild(sc);});}
  function qrCode(t){t=String(t||"");try{const u=new URL(t);const k=u.searchParams.get("kod");if(k)return k.replace(/\D/g,"");}catch(e){}const d=t.replace(/\D/g,"");return d.length>=8?d.slice(-8):"";}
