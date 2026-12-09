@@ -2754,24 +2754,26 @@ function meCard(){if(!ME)return;const c=ME.code||"",cf=c.replace(/^(\d{4})(\d{4}
  qrGen().then(q=>{const el=$("lcQr");if(!el)return;const g=q(0,"M");g.addData(url);g.make();el.innerHTML=g.createSvgTag({cellSize:4,margin:2,scalable:true});}).catch(()=>{const el=$("lcQr");if(el)el.innerHTML='<b style="font-size:13px;color:#111">'+cf+'</b>';});}
 document.addEventListener("click",e=>{if(e.target.closest("#mpCard,#mpCardRow"))meCard();});
 // ===== 📸 Фотосесија и споделување (база) =====
-const FS={bg:"road",li:"g",ang:0,flip:0,zoom:0,name:1,bdg:1,fmt:null};
+const FS={bg:"neon",li:"g",flip:0,name:1,bdg:1,fmt:null};
 const FSBG=[["neon","Неон гаража","Neon garage"],["wall","Графити ѕид","Graffiti wall"],["road","Зајдисонце","Sunset road"],["studio","Студио","Studio"],["city","Ноќен град","Night city"]];
 const FSLI=[["g","#39ff14","Зелен неон","Green neon"],["p","#ff3cc8","Розов неон","Pink neon"],["b","#3cc8ff","Сино","Blue"],["n","","Без светло","No light"]];
 function fsImg(u){return new Promise(r=>{if(!u)return r(null);const i=new Image();if(/^https?:/.test(u)&&new URL(u,location.href).origin!==location.origin)i.crossOrigin="anonymous";i.onload=()=>r(i);i.onerror=()=>r(null);i.src=u;});}
 async function fsFonts(){try{await Promise.all(['400 60px "AnotherTag"','italic 800 60px "Saira Condensed"','600 30px "Saira Semi Condensed"'].map(f=>document.fonts.load(f)));}catch(e){}}
 function fsMot(){const P=list[mi]||list[0];const R=ME&&(ME.motors.find(m=>m.h===(P&&P.handle))||ME.motors[0]);return{P,R};}
-function fsBg(x,W,H,k,img,nt){x.save();
- if(k==="wall"&&img){const s=Math.max(W/img.width,H/img.height),dw=img.width*s,dh=img.height*s;x.drawImage(img,(W-dw)*.35,(H-dh)*.4,dw,dh);x.fillStyle="rgba(0,0,0,.55)";x.fillRect(0,0,W,H);const v=x.createRadialGradient(W/2,H*.55,W*.3,W/2,H*.55,H*.75);v.addColorStop(0,"rgba(0,0,0,0)");v.addColorStop(1,"rgba(0,0,0,.6)");x.fillStyle=v;x.fillRect(0,0,W,H);}
- else if(k==="road"){let g=x.createLinearGradient(0,0,0,H*.62);g.addColorStop(0,"#ff7a5c");g.addColorStop(1,"#f0a07a");x.fillStyle=g;x.fillRect(0,0,W,H);
-  x.fillStyle="#ffe9c4";x.beginPath();x.arc(W*.74,H*.38,W*.1,0,7);x.fill();
-  [["#5b4a5e",.44,.06],["#43384a",.52,.05],["#2f2836",.6,.04]].forEach(([c,y,a],n)=>{x.fillStyle=c;x.beginPath();x.moveTo(0,H);for(let i=0;i<=24;i++){const px=W*i/24;x.lineTo(px,H*y-Math.sin(i*.9+n*2)*H*a-Math.sin(i*.37+n)*H*a*.7);}x.lineTo(W,H);x.fill();});
-  x.fillStyle="#2a2430";x.fillRect(0,H*.72,W,H);x.fillStyle="#3b3540";x.beginPath();x.moveTo(W*.47,H*.6);x.lineTo(W*.53,H*.6);x.lineTo(W*.75,H);x.lineTo(W*.25,H);x.fill();}
+function fsCover(x,W,H,img,fy){const s=Math.max(W/img.width,H/img.height),dw=img.width*s,dh=img.height*s;x.drawImage(img,(W-dw)/2,Math.max(H-dh,Math.min(0,H*(fy||.5)-dh*(fy||.5))),dw,dh);}
+function fsBg(x,W,H,k,im,nt){im=im||{};x.save();const st=H>1500;
+ if(k==="wall"&&im.wall){fsCover(x,W,H,im.wall,.4);x.fillStyle="rgba(0,0,0,.55)";x.fillRect(0,0,W,H);const v=x.createRadialGradient(W/2,H*.55,W*.3,W/2,H*.55,H*.75);v.addColorStop(0,"rgba(0,0,0,0)");v.addColorStop(1,"rgba(0,0,0,.6)");x.fillStyle=v;x.fillRect(0,0,W,H);}
+ else if(k==="road"&&im.bg){fsCover(x,W,H,im.bg,st?.55:1);x.fillStyle="rgba(0,0,0,.12)";x.fillRect(0,0,W,H);}
+ else if(k==="city"&&im.bg){fsCover(x,W,H,im.bg,.52);x.fillStyle="rgba(0,0,0,.2)";x.fillRect(0,0,W,H);}
  else if(k==="studio"){const g=x.createRadialGradient(W/2,H*.55,10,W/2,H*.55,H*.75);g.addColorStop(0,"#ffffff");g.addColorStop(.6,"#d9dcd8");g.addColorStop(1,"#9fa59d");x.fillStyle=g;x.fillRect(0,0,W,H);}
- else if(k==="city"){const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,"#0b0a24");g.addColorStop(.55,"#1c1540");g.addColorStop(1,"#07060c");x.fillStyle=g;x.fillRect(0,0,W,H);
-  let sd=7;const rnd=()=>(sd=(sd*9301+49297)%233280)/233280;x.fillStyle="#0e0c1e";for(let i=0;i<14;i++){const bw=W*(.06+rnd()*.08),bh=H*(.18+rnd()*.3),bx=i*W/13-bw/3;x.fillRect(bx,H*.7-bh,bw,bh+H);}
-  for(let i=0;i<46;i++){const c=["#ffbe3c","#ff3ca0","#3cc8ff","#ffdc50","#b45aff"][i%5];const px=rnd()*W,py=H*(.08+rnd()*.55),r=4+rnd()*7;const gg=x.createRadialGradient(px,py,0,px,py,r*6);gg.addColorStop(0,c);gg.addColorStop(1,"transparent");x.globalAlpha=.55;x.fillStyle=gg;x.fillRect(px-r*6,py-r*6,r*12,r*12);}x.globalAlpha=1;}
- else{x.fillStyle="#0a0d0a";x.fillRect(0,0,W,H);x.strokeStyle="rgba(255,255,255,.04)";x.lineWidth=3;for(let y=0;y<H;y+=52){x.beginPath();x.moveTo(0,y);x.lineTo(W,y);x.stroke();for(let xx=(y/52%2)*52;xx<W;xx+=104){x.beginPath();x.moveTo(xx,y);x.lineTo(xx,y+52);x.stroke();}}
-  if(!nt){const nc=FS.li==="p"?"#ff3cc8":FS.li==="b"?"#3cc8ff":"#39ff14";x.shadowColor=nc;x.shadowBlur=40;x.fillStyle="#e9ffe0";[[W*.08,W*.36],[W*.56,W*.36]].forEach(([a,w])=>{x.beginPath();x.roundRect?x.roundRect(a,H*.11,w,14,7):x.rect(a,H*.11,w,14);x.fill();});x.shadowBlur=0;}}
+ else{const nc=FS.li==="p"?"#ff3cc8":FS.li==="b"?"#3cc8ff":(document.documentElement.classList.contains("pink")?"#ff3cc8":"#39ff14");
+  const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,"#121512");g.addColorStop(.62,"#0c0f0c");g.addColorStop(.63,"#1a1e1a");g.addColorStop(1,"#0a0c0a");x.fillStyle=g;x.fillRect(0,0,W,H);
+  x.strokeStyle="rgba(255,255,255,.045)";x.lineWidth=3;const wb=H*.63;for(let y=0;y<wb;y+=48){x.beginPath();x.moveTo(0,y);x.lineTo(W,y);x.stroke();for(let xx=(y/48%2)*60;xx<W;xx+=120){x.beginPath();x.moveTo(xx,y);x.lineTo(xx,Math.min(y+48,wb));x.stroke();}}
+  if(!nt){const ty=st?330:258;
+   const sp=x.createRadialGradient(W/2,ty,10,W/2,ty+H*.25,H*.45);sp.addColorStop(0,"rgba(255,255,255,.10)");sp.addColorStop(1,"rgba(255,255,255,0)");x.fillStyle=sp;x.beginPath();x.moveTo(W*.4,ty);x.lineTo(W*.6,ty);x.lineTo(W*.85,wb);x.lineTo(W*.15,wb);x.fill();
+   const lg=im.wl;if(lg){const isAv=!!im.av,mw=W*(isAv?.86:.7),mh=H*(st?.2:.26),s=Math.min(mw/lg.width,mh/lg.height),dw=lg.width*s,dh=lg.height*s,cy=st?H*.33:H*.37;x.save();x.globalAlpha=isAv?1:.36;if(isAv){x.shadowColor=nc;x.shadowBlur=26;}x.drawImage(lg,(W-dw)/2,cy-dh/2,dw,dh);x.restore();}
+   x.shadowColor=nc;x.shadowBlur=36;x.fillStyle="#eaffe0";const tb=(a,b,c,d)=>{x.beginPath();x.roundRect?x.roundRect(a,b,c,d,Math.min(c,d)/2):x.rect(a,b,c,d);x.fill();};
+   tb(W*.1,ty,W*.36,13);tb(W*.54,ty,W*.36,13);tb(W*.05,ty+44,12,H*(st?.3:.32));tb(W*.95-12,ty+44,12,H*(st?.3:.32));x.shadowBlur=0;}}
  x.restore();}
 function fsBar(x,W,H,logo){const g=x.createLinearGradient(0,H-260,0,H);g.addColorStop(0,"rgba(0,0,0,0)");g.addColorStop(.45,"rgba(0,0,0,.8)");g.addColorStop(1,"rgba(0,0,0,.92)");x.fillStyle=g;x.fillRect(0,H-260,W,260);
  if(logo){const h=74,w=logo.width*h/logo.height;x.drawImage(logo,50,H-50-h,w,h);}
@@ -2781,16 +2783,20 @@ function fsTag(x,t,cx,cy,max,col,rot){x.save();x.translate(cx,cy);x.rotate(rot||
  x.textAlign="center";x.textBaseline="middle";x.shadowColor=col;[60,30,12].forEach(b=>{x.shadowBlur=b;x.fillStyle=col;x.fillText(t,0,0);});x.shadowBlur=4;x.fillStyle="#f2fff0";x.fillText(t,0,0);x.restore();}
 function fsPill(x,t,rx,y){x.font='600 32px "Saira Semi Condensed",sans-serif';const w=x.measureText(t).width+44;x.fillStyle="rgba(0,0,0,.66)";x.strokeStyle="#39ff14";x.lineWidth=3;x.beginPath();x.roundRect?x.roundRect(rx-w,y,w,56,28):x.rect(rx-w,y,w,56);x.fill();x.stroke();x.fillStyle="#eaffe3";x.fillText(t,rx-w+22,y+39);return w;}
 async function fsRender(){const st=FS.fmt==="s",W=1080,H=st?1920:1350,c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");await fsFonts();
- const {P}=fsMot(),pk=document.documentElement.classList.contains("pink");
- const [bike,wall,logo]=await Promise.all([fsImg(P&&P.imgs&&P.imgs[FS.ang]&&SRC(P.imgs[FS.ang])),FS.bg==="wall"?fsImg((document.querySelector(pk?"img.wf":"img.wm")||{}).currentSrc||(document.querySelector(pk?"img.wf":"img.wm")||{}).src):null,fsImg((document.querySelector(".lgw")||{}).src)]);
- fsBg(x,W,H,FS.bg,wall);const lc=(FSLI.find(l=>l[0]===FS.li)||FSLI[0])[1];const fy=st?H*.74:H*.76;
+ const {P}=fsMot(),pk=document.documentElement.classList.contains("pink");const av=document.querySelector('.avImg.on[data-v="'+(pk?"f":"m")+'"]'),avu=av&&av.getAttribute("href");
+ const wsel=document.querySelector(pk?"img.wf":"img.wm");
+ const [bike,wall,logo,bg,wl,bl]=await Promise.all([fsImg(P&&P.imgs&&P.imgs[0]&&SRC(P.imgs[0])),FS.bg==="wall"&&wsel?fsImg(wsel.currentSrc||wsel.src):null,fsImg((document.querySelector(".lgw")||{}).src),FS.bg==="road"?fsImg("a/fsSunset.47d3aa5f.webp"):FS.bg==="city"?fsImg("a/fsNight.8058f398.webp"):null,FS.bg==="neon"?(avu&&avu.length>6?fsImg(avu):null):null,fsImg(P&&BLOGO[P.brand])]);
+ let wlogo=wl;if(FS.bg==="neon"&&!wlogo)wlogo=await fsImg((document.querySelector(".lgw")||{}).src);
+ fsBg(x,W,H,FS.bg,{wall,bg,wl:wlogo,av:!!wl});const lc=(FSLI.find(l=>l[0]===FS.li)||FSLI[0])[1];const fy=st?H*.74:H*.76;
  if(lc){const g=x.createRadialGradient(W/2,fy,10,W/2,fy,W*.62);g.addColorStop(0,lc+"cc");g.addColorStop(.45,lc+"33");g.addColorStop(1,lc+"00");x.save();x.translate(0,fy);x.scale(1,.22);x.translate(0,-fy);x.fillStyle=g;x.fillRect(0,fy-W,W,W*2);x.restore();}
  else{const g=x.createRadialGradient(W/2,fy,10,W/2,fy,W*.5);g.addColorStop(0,"rgba(0,0,0,.55)");g.addColorStop(1,"rgba(0,0,0,0)");x.save();x.translate(0,fy);x.scale(1,.2);x.translate(0,-fy);x.fillStyle=g;x.fillRect(0,fy-W,W,W*2);x.restore();}
- if(bike){const z=FS.zoom?1.35:1,bw=W*.94*z,bh=bike.height*bw/bike.width;x.save();x.shadowColor="rgba(0,0,0,.6)";x.shadowBlur=40;x.shadowOffsetY=24;x.translate(W/2,fy+bh*.04);if(FS.flip)x.scale(-1,1);x.drawImage(bike,-bw/2,-bh,bw,bh);x.restore();}
- const own=(ME&&(ME.ownerEn||ME.owner))||"";if(FS.name&&own)fsTag(x,own,W/2,st?H*.27:H*.25,W*.84,lc||"#39ff14");
- x.fillStyle="#39ff14";x.font='600 30px "Saira Semi Condensed",sans-serif';x.fillText(String((P&&P.brand)||"").toUpperCase(),52,st?120:92);
- x.fillStyle=FS.bg==="studio"?"#111":"#fff";x.font='italic 800 56px "Saira Condensed",sans-serif';x.fillText(tx("МОЈОТ","MY"),50,st?178:150);x.fillText(nm(P?P.name:"").replace(new RegExp("^"+((P&&P.brand)||"")+"\\s*","i"),"").slice(0,22),50,st?236:208);
- if(FS.bdg&&ME){const S=drvStats(),L0=LVL[S.li];let rx=W-46;rx-=fsPill(x,"🏆 "+S.won+"/"+S.tr.length,rx,st?84:56)+12;fsPill(x,tx("Ниво ","Level ")+(S.li+1)+" · "+tx(L0[1],L0[2]),rx,st?84:56);}
+ if(bike){const bw=W*.94,bh=bike.height*bw/bike.width;x.save();x.shadowColor="rgba(0,0,0,.6)";x.shadowBlur=40;x.shadowOffsetY=24;x.translate(W/2,fy+bh*.04);if(FS.flip)x.scale(-1,1);x.drawImage(bike,-bw/2,-bh,bw,bh);x.restore();}
+ const own=(ME&&(ME.ownerEn||ME.owner))||"";if(FS.name&&own)fsTag(x,own,W/2,FS.bg==="neon"?(st?H-330:H-232):(st?H*.27:H*.25),W*.84,lc||"#39ff14");
+ const ty0=st?86:52;let my=ty0;
+ if(bl){const h=58,w=Math.min(300,bl.width*h/bl.height);x.save();x.shadowColor="rgba(0,0,0,.45)";x.shadowBlur=14;x.fillStyle="#fff";x.beginPath();x.roundRect?x.roundRect(46,ty0,w+36,h+22,12):x.rect(46,ty0,w+36,h+22);x.fill();x.restore();x.drawImage(bl,64,ty0+11,w,w*bl.height/bl.width>h?h:w*bl.height/bl.width);my=ty0+h+22;}
+ else{x.fillStyle="#39ff14";x.font='600 30px "Saira Semi Condensed",sans-serif';x.fillText(String((P&&P.brand)||"").toUpperCase(),52,ty0+30);my=ty0+40;}
+ x.save();x.fillStyle=FS.bg==="studio"?"#111":"#fff";x.shadowColor="rgba(0,0,0,.6)";x.shadowBlur=FS.bg==="studio"?0:10;x.font='italic 800 52px "Saira Condensed",sans-serif';x.fillText(tx("МОЈОТ","MY"),50,my+54);x.fillText(nm(P?P.name:"").replace(new RegExp("^"+((P&&P.brand)||"")+"\\s*","i"),"").slice(0,24),50,my+108);x.restore();
+ if(FS.bdg&&ME){const S=drvStats(),L0=LVL[S.li];let rx=W-46;rx-=fsPill(x,"🏆 "+S.won+"/"+S.tr.length,rx,ty0+4)+12;fsPill(x,tx("Ниво ","Level ")+(S.li+1)+" · "+tx(L0[1],L0[2]),rx,ty0+4);}
  fsBar(x,W,H,logo);return c;}
 async function fsCard(k,d){const W=1080,H=1350,c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");await fsFonts();const logo=await fsImg((document.querySelector(".lgw")||{}).src);
  const lc=document.documentElement.classList.contains("pink")?"#ff3cc8":"#39ff14";
@@ -2821,13 +2827,13 @@ function fsShare(c,k){const nmf="moja-garaza-"+(k||"foto")+".jpg",u=location.ori
   try{await navigator.clipboard.writeText(u)}catch(e){}gToast("⬇ "+tx("Сликата се симна, а линкот е копиран. Тагирај нè <b>@migliori.mk</b> – најдобрите слики ги споделуваме на нашиот профил 🔥","Image downloaded and link copied. Tag us <b>@migliori.mk</b> – we share the best photos on our profile 🔥"),6500);},"image/jpeg",.9);}
 function fsPrev(c){const p=$("fsPv");if(!p)return;p.innerHTML="";c.className="fscv";p.appendChild(c);p.classList.toggle("st",c.height>1500);}
 let fsT=0,fsC=null;async function fsUpd(){const n=++fsT;const c=await fsRender();if(n!==fsT)return;fsC=c;fsPrev(c);}
-function fsOpen(){if(!ME)return;if(FS.fmt===null)FS.fmt=(window.innerWidth||1000)<=600?"s":"p";const {P}=fsMot(),na=Math.min(4,(P&&P.imgs||[]).length||1);if(FS.ang>=na)FS.ang=0;
+function fsOpen(){if(!ME)return;if(FS.fmt===null)FS.fmt=(window.innerWidth||1000)<=600?"s":"p";
  const ch=(g,a,v)=>a.map(o=>'<button type="button" class="fsc'+(FS[g]===o[0]?' on':'')+'" data-g="'+g+'" data-v="'+o[0]+'">'+(o[3]!==undefined&&g==="li"?'<i style="background:'+(o[1]||"#ddd")+'"></i>':'')+esc(g==="li"?tx(o[2],o[3]):tx(o[1],o[2]))+'</button>').join("");
  const tg=(g,t)=>'<button type="button" class="fst'+(FS[g]?' on':'')+'" data-t="'+g+'"><span></span>'+t+'</button>';
  let m=$("fsMod");if(!m){m=document.createElement("div");m.id="fsMod";m.className="fsmod";document.body.appendChild(m);m.addEventListener("click",fsClick);}
  m.innerHTML='<div class="fsb"><button type="button" class="kpx" id="fsX" aria-label="Затвори">×</button><h3>📸 '+tx("Фотосесија на мојот мотор","My bike photo shoot")+'</h3><div class="fsg"><div class="fspw"><div class="fspv" id="fsPv"><i class="lcspin"></i></div></div><div class="fsct">'
   +'<div class="fsl">'+tx("Позадина","Background")+'</div><div class="fsr">'+ch("bg",FSBG)+'</div>'
-  +'<div class="fsl">'+tx("Агол","Angle")+'</div><div class="fsr">'+Array.from({length:na},(_,i)=>'<button type="button" class="fsc'+(FS.ang===i?' on':'')+'" data-g="ang" data-v="'+i+'">'+(i+1)+'</button>').join("")+tg("flip",tx("Огледало","Mirror"))+tg("zoom",tx("Одблиску","Close-up"))+'</div>'
+  +'<div class="fsl">'+tx("Агол","Angle")+'</div><div class="fsr">'+tg("flip",tx("Огледало","Mirror"))+'</div>'
   +'<div class="fsl">'+tx("Светло","Light")+'</div><div class="fsr">'+ch("li",FSLI)+'</div>'
   +'<div class="fsl">'+tx("На сликата","On the photo")+'</div><div class="fsr">'+tg("name",tx("Моето име","My name"))+tg("bdg",tx("Ниво и трофеи","Level & trophies"))+'</div>'
   +'<div class="fsl">'+tx("Формат","Format")+'</div><div class="fsr">'+ch("fmt",[["p","Објава 4:5","Post 4:5"],["s","Story 9:16","Story 9:16"]])+'</div>'
