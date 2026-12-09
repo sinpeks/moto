@@ -1531,9 +1531,10 @@ html.mlite #app.cMe #cube .glow{display:none!important}
  #app:not(.cMe) #garage:not(.shOpen) .bottom .more svg{rotate:180deg}
 }
 /* v38: мазно менување модели и мени на телефон */
-html.mlite .spin{transition:transform .26s cubic-bezier(.4,0,.2,1),opacity .22s!important;will-change:transform,opacity}
-html.mlite .spin.outL{transform:translateX(-45cqw)!important;filter:none!important}
-html.mlite .spin.outR{transform:translateX(45cqw)!important;filter:none!important}
+html.mlite .spin{transition:transform .34s cubic-bezier(.33,0,.2,1),opacity .28s ease!important;will-change:transform,opacity}
+html.mlite .spin.noT{transition:none!important}
+html.mlite .spin.outL{transform:translateX(-60cqw)!important;filter:none!important}
+html.mlite .spin.outR{transform:translateX(60cqw)!important;filter:none!important}
 @container app (max-width:600px){
  #app .panel.open #mLbl{display:none!important}
  .panel.open .lang{order:7!important}
@@ -2011,7 +2012,7 @@ show.n=0;function show(dir){if(ME)setTimeout(meRender,0);setTimeout(preNb,400);
   void sp.offsetWidth;sp.classList.remove("noT","outL","outR");};
  if(!lite){setTimeout(run,300);return;}
  const im=new Image();im.src=SRC(p.imgs[0]);const dec=Promise.race([im.decode?im.decode().catch(()=>{}):Promise.resolve(),new Promise(r=>setTimeout(r,450))]);
- Promise.all([dec,new Promise(r=>setTimeout(r,170))]).then(run);}
+ Promise.all([dec,new Promise(r=>setTimeout(r,230))]).then(run);}
 function posters(){const n=list.length,one=n<2;
  [["A",-1],["B",1]].forEach(([k,d])=>{const el=$("post"+k);el.style.visibility=one?"hidden":"visible";if(one)return;
   const q=list[(mi+d+n)%n];$("p"+k).src=SRC(q.imgs[0]);$("p"+k).alt=nm(q.name);$("p"+k+"t").innerHTML=esc(d<0?T[L].prevm:T[L].nextm)+'<i class="dot '+(q.stock?"in":"out")+'"></i>';
@@ -2259,7 +2260,7 @@ function onBike(e){const im=imA;if(!im.naturalWidth)return false;const r=im.getB
 st.addEventListener("pointerdown",e=>{drag={x:e.clientX,y:e.clientY,moved:false,id:e.pointerId};});
 st.addEventListener("pointermove",e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
  if(!drag.moved&&Math.abs(dx)>8&&Math.abs(dx)>Math.abs(dy)){drag.moved=true;try{st.setPointerCapture(drag.id)}catch(x){}}
- if(drag.moved)dragX=dx*ZF*.6;});
+ if(drag.moved&&e.pointerType!=="touch")dragX=dx*ZF*.6;});
 st.addEventListener("pointerup",e=>{if(!drag)return;const dx=e.clientX-drag.x;
  if(drag.moved){if(Math.abs(dx)>50&&e.pointerType!=="touch")step(dx<0?1:-1);}else if(list[mi]&&onBike(e))window.open(utm(list[mi].url),"_blank","noopener");
  drag=null;dragX=0;});
