@@ -1570,7 +1570,7 @@ html.mlite .spin.outR{transform:translateX(60cqw)!important;filter:none!importan
 .fsn{font-size:12.5px;opacity:.75;margin:14px 0 0;line-height:1.4}
 .fsbt{display:flex;justify-content:flex-end;margin-top:14px}
 .fsgo{background:var(--neonc,#39ff14);color:#0a0c0a;border:0;border-radius:12px;padding:12px 22px;font:italic 800 19px "Saira Condensed",sans-serif;text-transform:uppercase;cursor:pointer;box-shadow:0 0 18px color-mix(in srgb,var(--neonc,#39ff14) 55%,transparent)}
-.fsgo.sm{font-size:15px;padding:9px 16px;margin-top:10px}
+.fsbtns{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}.fsgo{white-space:nowrap}.fsqr{width:230px;height:230px;margin:6px auto 10px;background:#fff;border-radius:12px;padding:10px;display:grid;place-items:center}.fsqr svg{width:100%;height:100%}.fsol{margin:0;padding-left:20px;font-size:14px;line-height:1.5}.fsol li{margin-bottom:4px}.fsgo.alt{background:none;color:var(--neonc,#39ff14);border:2px solid var(--neonc,#39ff14);box-shadow:none}#gMod .fsbtns .fsgo{flex:1;width:auto;padding:12px 10px;font-size:16px}.fsgo.sm{font-size:15px;padding:9px 16px;margin-top:10px}
 #gMod .fscw{width:100%;aspect-ratio:4/5;border-radius:10px;overflow:hidden;margin:4px 0 12px;border:1.5px solid color-mix(in srgb,var(--neonc,#39ff14) 45%,transparent)}
 #gMod .fsgo{width:100%}
 .shb{background:none;border:1.5px solid var(--neonc,#39ff14);color:var(--neonc,#39ff14);border-radius:9px;padding:6px 12px;font:700 13px "Saira Semi Condensed",sans-serif;cursor:pointer;margin-top:8px}
@@ -1580,7 +1580,7 @@ html.mlite .spin.outR{transform:translateX(60cqw)!important;filter:none!importan
  .fsg{grid-template-columns:1fr;gap:12px;overflow:auto;flex:1;min-height:0;scrollbar-width:none}
  .fspv,.fspv.st{width:auto;height:min(52vh,560px);margin:0 auto}
  .fsbt{position:sticky;bottom:0;margin:0 -14px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:#0d110d;border-top:1px solid rgba(255,255,255,.1)}
- .fsgo{width:100%}
+ .fsbtns{flex-wrap:nowrap;flex:1;width:100%}.fsbtns .fsgo{flex:1;width:auto;padding:12px 8px;font-size:16px;white-space:nowrap}
 }
 /* ===== Моја гаража – телефон и таблет исправено ===== */
 @container app (max-width:820px){
@@ -2778,7 +2778,7 @@ function fsBg(x,W,H,k,im,nt){im=im||{};x.save();const st=H>1500;
 function fsBar(x,W,H,logo){const g=x.createLinearGradient(0,H-260,0,H);g.addColorStop(0,"rgba(0,0,0,0)");g.addColorStop(.45,"rgba(0,0,0,.8)");g.addColorStop(1,"rgba(0,0,0,.92)");x.fillStyle=g;x.fillRect(0,H-260,W,260);
  if(logo){const h=74,w=logo.width*h/logo.height;x.drawImage(logo,50,H-50-h,w,h);}
  x.textAlign="right";x.fillStyle="#fff";x.font='italic 800 50px "Saira Condensed",sans-serif';x.fillText(tx("#МојаГаража","#MyGarage"),W-50,H-82);
- x.fillStyle="#39ff14";x.font='600 32px "Saira Semi Condensed",sans-serif';x.fillText("@migliori.mk  ·  "+(location.host||"sinpeks.github.io"),W-50,H-44);x.textAlign="left";}
+ x.fillStyle="#39ff14";x.font='600 32px "Saira Semi Condensed",sans-serif';x.fillText("@migliori.mk  ·  sinpeksmoto.mk",W-50,H-44);x.textAlign="left";}
 function fsTag(x,t,cx,cy,max,col,rot){x.save();x.translate(cx,cy);x.rotate(rot||-.07);let fs=150;x.font='400 '+fs+'px "AnotherTag","Rubik Spray Paint",sans-serif';while(x.measureText(t).width>max&&fs>50){fs-=6;x.font='400 '+fs+'px "AnotherTag","Rubik Spray Paint",sans-serif';}
  x.textAlign="center";x.textBaseline="middle";x.shadowColor=col;[60,30,12].forEach(b=>{x.shadowBlur=b;x.fillStyle=col;x.fillText(t,0,0);});x.shadowBlur=4;x.fillStyle="#f2fff0";x.fillText(t,0,0);x.restore();}
 function fsPill(x,t,rx,y){x.font='600 32px "Saira Semi Condensed",sans-serif';const w=x.measureText(t).width+44;x.fillStyle="rgba(0,0,0,.66)";x.strokeStyle="#39ff14";x.lineWidth=3;x.beginPath();x.roundRect?x.roundRect(rx-w,y,w,56,28):x.rect(rx-w,y,w,56);x.fill();x.stroke();x.fillStyle="#eaffe3";x.fillText(t,rx-w+22,y+39);return w;}
@@ -2819,14 +2819,35 @@ async function fsCard(k,d){const W=1080,H=1350,c=document.createElement("canvas"
   x.fillStyle="#222";x.textAlign="center";x.font='italic 800 60px "Saira Condensed",sans-serif';x.fillText(String(d.p||"").slice(0,24),0,310);x.font='600 34px "Saira Semi Condensed",sans-serif';x.fillStyle="#555";x.fillText(d.t||"",0,370);x.textAlign="left";x.fillStyle="rgba(220,210,170,.9)";x.fillRect(-60,-460,120,50);x.restore();}
  const own=(ME&&(ME.ownerEn||ME.owner))||"";if(own)fsTag(x,own,W/2,k==="ride"?1110:k==="race"?1160:1135,k==="race"?W*.55:W*.7,lc,-.05);
  fsBar(x,W,H,logo);return c;}
-function fsShare(c,k){const nmf="moja-garaza-"+(k||"foto")+".jpg",u=location.origin+location.pathname+"?utm_source=share&utm_medium=social&utm_campaign="+(k||"fotosesija");
- try{trk("share",k||"foto")}catch(e){}
- c.toBlob(async b=>{if(!b)return;const f=new File([b],nmf,{type:"image/jpeg"});
-  if(navigator.canShare&&navigator.canShare({files:[f]})){try{gToast("🔥 "+tx("Тагирај нè <b>@migliori.mk</b> – најдобрите слики ги споделуваме на нашиот профил!","Tag us <b>@migliori.mk</b> – we share the best photos on our profile!"),6500);await navigator.share({files:[f],text:tx("#МојаГаража #СинпексМото @migliori.mk ","#MyGarage #SinpeksMoto @migliori.mk ")+u});return}catch(e){if(e&&e.name==="AbortError")return;}}
-  const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=nmf;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);
-  try{await navigator.clipboard.writeText(u)}catch(e){}gToast("⬇ "+tx("Сликата се симна, а линкот е копиран. Тагирај нè <b>@migliori.mk</b> – најдобрите слики ги споделуваме на нашиот профил 🔥","Image downloaded and link copied. Tag us <b>@migliori.mk</b> – we share the best photos on our profile 🔥"),6500);},"image/jpeg",.9);}
+const fsPC=()=>!(matchMedia("(pointer:coarse)").matches||/Android|iPhone|iPad|Mobi/i.test(navigator.userAgent));
+const fsUrl=k=>location.origin+location.pathname+"?utm_source=share&utm_medium=social&utm_campaign="+(k||"fotosesija");
+const fsTagMsg=()=>tx("Тагирај нè <b>@migliori.mk</b> – најдобрите слики ги споделуваме на нашиот профил 🔥","Tag us <b>@migliori.mk</b> – we share the best photos on our profile 🔥");
+const fsBlob=(c,t)=>new Promise(r=>c.toBlob(r,t||"image/jpeg",.92));
+async function fsSave(c,k){const b=await fsBlob(c);if(!b)return;const nmf="moja-garaza-"+(k||"foto")+".jpg";try{trk("save",k||"foto")}catch(e){}
+ const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=nmf;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);
+ gToast("⬇ "+(fsPC()?tx("Сликата е зачувана во „Преземања“.","Saved to Downloads."):/iPhone|iPad/i.test(navigator.userAgent)?tx("За во Галерија: „📤 Сподели“ → „Зачувај слика“.","For Photos: “📤 Share” → “Save Image”."):tx("Сликата е зачувана во телефонот (Преземања / Галерија).","Saved to your phone (Downloads / Gallery).")),5000);}
+async function fsCopy(c,k){try{trk("copy",k||"foto")}catch(e){}
+ try{await navigator.clipboard.write([new ClipboardItem({"image/png":fsBlob(c,"image/png")})]);
+  gToast("📋 "+tx("Сликата е копирана! Отвори Viber, Facebook или Instagram и залепи ја со <b>Ctrl+V</b>. ","Image copied! Open Viber, Facebook or Instagram and paste with <b>Ctrl+V</b>. ")+fsTagMsg(),8000);}
+ catch(e){fsSave(c,k);}}
+let fsBusy=0;addEventListener("visibilitychange",()=>{if(!document.hidden)setTimeout(()=>fsBusy=0,400)});
+function fsPrep(c,k){c._k=k;c.toBlob(b=>{if(b)c._f=new File([b],"moja-garaza-"+(k||"foto")+".jpg",{type:"image/jpeg"})},"image/jpeg",.92);}
+async function fsShare(c,k){try{trk("share",k||"foto")}catch(e){}
+ if(fsPC())return fsCopy(c,k);
+ let f=c._f;if(!f){const b=await fsBlob(c);if(!b)return;f=c._f=new File([b],"moja-garaza-"+(k||"foto")+".jpg",{type:"image/jpeg"});}
+ if(navigator.canShare&&navigator.canShare({files:[f]})){if(fsBusy)return;fsBusy=1;gToast("🔥 "+fsTagMsg(),6500);
+  try{await navigator.share({files:[f]});}catch(e){if(e&&e.name!=="AbortError"&&e.name!=="InvalidStateError")fsSave(c,k);}finally{fsBusy=0;}return;}
+ fsSave(c,k);}
+function fsBtns(p){const pc=fsPC();return '<div class="fsbtns"><button type="button" class="fsgo" id="'+p+'Go">'+(pc?'📋 '+tx("Копирај","Copy"):'📤 '+tx("Сподели","Share"))+'</button><button type="button" class="fsgo alt" id="'+p+'Dl">⬇ '+(pc?tx("Зачувај слика","Save image"):tx("Зачувај","Save"))+'</button>'+(pc&&p==="fs"?'<button type="button" class="fsgo alt" id="fsQr">📱 '+tx("Сподели од телефон","Share from phone")+'</button>':'')+'</div>';}
+function fsQr(){if(!ME)return;const url=location.origin+location.pathname+"?kod="+ME.code+"&foto="+[FS.bg,FS.li,FS.flip?1:0,FS.name?1:0,FS.bdg?1:0].join(".");
+ gModal('<h3>📱 '+tx("Сподели од телефон","Share from your phone")+'</h3><div class="fsqr" id="fsQrB"><i class="lcspin"></i></div><ol class="fsol"><li>'+tx("Скенирај го кодот со камерата на телефонот.","Scan the code with your phone camera.")+'</li><li>'+tx("Притисни <b>OK</b> – се отвора фотосесијата со истите избори.","Press <b>OK</b> – the photo shoot opens with the same choices.")+'</li><li>'+tx("<b>📤 Сподели</b> → избери Instagram, Viber, Facebook… и сликата е веќе таму.","<b>📤 Share</b> → pick Instagram, Viber, Facebook… and the photo is already there.")+'</li></ol>');
+ qrGen().then(q=>{const el=$("fsQrB");if(!el)return;const g=q(0,"M");g.addData(url);g.make();el.innerHTML=g.createSvgTag({cellSize:4,margin:2,scalable:true});}).catch(()=>{const el=$("fsQrB");if(el)el.textContent=tx("QR не се вчита – пробај пак.","QR failed – try again.");});}
+(function(){try{const q=new URLSearchParams(location.search),f=q.get("foto");if(!f)return;const v=f.split(".");
+ if(FSBG.some(b=>b[0]===v[0]))FS.bg=v[0];if(FSLI.some(l=>l[0]===v[1]))FS.li=v[1];FS.flip=v[2]==="1"?1:0;FS.name=v[3]==="0"?0:1;FS.bdg=v[4]==="0"?0:1;
+ q.delete("foto");try{history.replaceState(null,"",location.pathname+(q.toString()?"?"+q:"")+location.hash)}catch(e){}
+ let n=0;const t=setInterval(()=>{n++;const a=$("app");if(ME&&a&&a.classList.contains("cMe")&&!a.classList.contains("cScn")){clearInterval(t);setTimeout(fsOpen,900);}else if(n>240)clearInterval(t);},500);}catch(e){}})();
 function fsPrev(c){const p=$("fsPv");if(!p)return;p.innerHTML="";c.className="fscv";p.appendChild(c);p.classList.toggle("st",c.height>1500);}
-let fsT=0,fsC=null;async function fsUpd(){const n=++fsT;const c=await fsRender();if(n!==fsT)return;fsC=c;fsPrev(c);}
+let fsT=0,fsC=null;async function fsUpd(){const n=++fsT;const c=await fsRender();if(n!==fsT)return;fsC=c;fsPrev(c);fsPrep(c,"fotosesija");}
 function fsOpen(){if(!ME)return;if(FS.fmt===null)FS.fmt=(window.innerWidth||1000)<=600?"s":"p";
  const ch=(g,a,v)=>a.map(o=>'<button type="button" class="fsc'+(FS[g]===o[0]?' on':'')+'" data-g="'+g+'" data-v="'+o[0]+'">'+(o[3]!==undefined&&g==="li"?'<i style="background:'+(o[1]||"#ddd")+'"></i>':'')+esc(g==="li"?tx(o[2],o[3]):tx(o[1],o[2]))+'</button>').join("");
  const tg=(g,t)=>'<button type="button" class="fst'+(FS[g]?' on':'')+'" data-t="'+g+'"><span></span>'+t+'</button>';
@@ -2838,14 +2859,14 @@ function fsOpen(){if(!ME)return;if(FS.fmt===null)FS.fmt=(window.innerWidth||1000
   +'<div class="fsl">'+tx("На сликата","On the photo")+'</div><div class="fsr">'+tg("name",tx("Моето име","My name"))+tg("bdg",tx("Ниво и трофеи","Level & trophies"))+'</div>'
   +'<div class="fsl">'+tx("Формат","Format")+'</div><div class="fsr">'+ch("fmt",[["p","Објава 4:5","Post 4:5"],["s","Story 9:16","Story 9:16"]])+'</div>'
   +'<p class="fsn">🔥 '+tx("Тагирај нè <b>@migliori.mk</b> на Instagram – најдобрите слики ги споделуваме на нашиот профил.","Tag us <b>@migliori.mk</b> on Instagram – we share the best photos on our profile.")+'</p><p class="fsn" style="margin-top:6px">🔒 '+tx("На сликата е само твоето име – без број на рама, код од картичката и презиме. Сликата се прави во твојот уред.","Only your name is on the photo – no frame number, card code or surname. The image is made on your device.")+'</p></div></div>'
-  +'<div class="fsbt"><button type="button" class="fsgo" id="fsGo">📤 '+tx("Сликај и сподели","Snap & share")+'</button></div></div>';
+  +'<div class="fsbt">'+fsBtns("fs")+'</div></div>';
  m.classList.add("on");fsUpd();}
 function fsClick(e){const m=$("fsMod");if(e.target===m||e.target.closest("#fsX")){m.classList.remove("on");return}
- const b=e.target.closest("button");if(!b)return;if(b.id==="fsGo"){if(fsC)fsShare(fsC,"fotosesija");return}
+ const b=e.target.closest("button");if(!b)return;if(b.id==="fsGo"){if(fsC)fsShare(fsC,"fotosesija");return}if(b.id==="fsDl"){if(fsC)fsSave(fsC,"fotosesija");return}if(b.id==="fsQr"){fsQr();return}
  if(b.dataset.g){const g=b.dataset.g;FS[g]=g==="ang"?+b.dataset.v:b.dataset.v;b.parentNode.querySelectorAll('[data-g="'+g+'"]').forEach(x=>x.classList.toggle("on",x===b));fsUpd();}
  else if(b.dataset.t){const t=b.dataset.t;FS[t]=FS[t]?0:1;b.classList.toggle("on",!!FS[t]);fsUpd();}}
-async function fsCardOpen(k,d){const c=await fsCard(k,d);gModal('<h3>📤 '+tx("Сподели","Share")+'</h3><div class="fscw"></div><button type="button" class="fsgo" id="fsCGo">📤 '+tx("Сподели","Share")+'</button><p class="fsn">'+tx("Тагирај нè <b>@migliori.mk</b> – најдобрите ги споделуваме! На телефон се отвора менито за споделување, на компјутер сликата се симнува.","Tag us <b>@migliori.mk</b> – we share the best ones! On a phone the share menu opens; on a computer the image downloads.")+'</p>');
- const w=document.querySelector("#gMod .fscw");if(w){c.className="fscv";w.appendChild(c);}const g=$("fsCGo");if(g)g.onclick=()=>fsShare(c,k);}
+async function fsCardOpen(k,d){const c=await fsCard(k,d);fsPrep(c,k);gModal('<h3>📤 '+tx("Сподели","Share")+'</h3><div class="fscw"></div>'+fsBtns("fsC")+'<p class="fsn">'+(fsPC()?tx("„Копирај“ ја става сликата во меморија – во Viber, Facebook или Instagram залепи ја со Ctrl+V. Тагирај нè <b>@migliori.mk</b>!","“Copy” puts the image on the clipboard – paste it in Viber, Facebook or Instagram with Ctrl+V. Tag us <b>@migliori.mk</b>!"):tx("Тагирај нè <b>@migliori.mk</b> – најдобрите ги споделуваме!","Tag us <b>@migliori.mk</b> – we share the best ones!"))+'</p>');
+ const w=document.querySelector("#gMod .fscw");if(w){c.className="fscv";w.appendChild(c);}const g=$("fsCGo");if(g)g.onclick=()=>fsShare(c,k);const dd=$("fsCDl");if(dd)dd.onclick=()=>fsSave(c,k);}
 document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||!ME)return;
  if(b.id==="mpFoto"){fsOpen();return}
  if(b.id==="shRace"&&ME.race){fsCardOpen("race",{s:ME.race.best,r:ME.race.rank});return}
