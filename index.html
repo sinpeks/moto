@@ -351,7 +351,7 @@ html.light .gD{mix-blend-mode:normal;opacity:.35}
 
 /* ---- landing backdrops left & right of the garage door ---- */
 .bd{position:absolute;top:0;bottom:0;width:44%;background-size:cover;background-repeat:no-repeat;pointer-events:none;z-index:0}
-.bd.l{left:0;background-image:url("a/bdL.321d8975.webp");background-position:50% 22%;-webkit-mask-image:linear-gradient(90deg,#000 40%,rgba(0,0,0,.6) 70%,transparent 98%);mask-image:linear-gradient(90deg,#000 40%,rgba(0,0,0,.6) 70%,transparent 98%)}
+.bd.l{left:0;background-image:url("a/bdL.9fa5b15f.webp");background-position:50% 22%;-webkit-mask-image:linear-gradient(90deg,#000 40%,rgba(0,0,0,.6) 70%,transparent 98%);mask-image:linear-gradient(90deg,#000 40%,rgba(0,0,0,.6) 70%,transparent 98%)}
 .bd.r{right:0;background-image:url("a/bdR.b9b015b3.webp");background-position:40% 30%;-webkit-mask-image:linear-gradient(270deg,#000 40%,rgba(0,0,0,.6) 70%,transparent 98%);mask-image:linear-gradient(270deg,#000 40%,rgba(0,0,0,.6) 70%,transparent 98%)}
 .bd::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,18,16,.35),transparent 30%,transparent 70%,rgba(20,18,16,.5))}
 html.light .bd::after{background:linear-gradient(180deg,rgba(233,228,218,.25),transparent 30%,transparent 72%,rgba(233,228,218,.6))}
@@ -663,14 +663,14 @@ html:not(.pink) .bd.l,html.pink .bd.r{filter:brightness(1.08) saturate(1.15) dro
 .ldim{position:absolute;left:0;right:0;top:-14px;bottom:0;z-index:2;pointer-events:none;background:rgba(0,0,0,.66);opacity:0}
 #landing.lboot .ldim{animation:doorOn 1.7s steps(1) .25s backwards}
 #landing.lboot .roll{animation:rollOn 1.7s steps(1) .25s backwards}#landing.ldark .roll{filter:brightness(.34)}#landing.lfast .roll{animation-duration:1.1s!important;animation-delay:0s!important}
-@keyframes rollOn{0%{filter:brightness(.34)}28%{filter:brightness(.92)}36%{filter:brightness(.34)}50%{filter:brightness(1)}57%{filter:brightness(.47)}68%,100%{filter:none}}
+@keyframes rollOn{0%{filter:brightness(.45)}28%{filter:brightness(.7)}36%{filter:brightness(.5)}50%{filter:brightness(.82)}57%{filter:brightness(.62)}68%,100%{filter:none}}
 #landing.lboot .lamp .bulb,#landing.lboot .lcone{animation:lampOn 1.7s steps(1) .25s backwards}
 #landing.ldark .lshade{opacity:1!important;transition:none!important}
 #landing.ldark .ldim{opacity:1!important;animation:none!important}
 #landing.ldark .lamp .bulb,#landing.ldark .lcone{opacity:.06!important;animation:none!important;transition:none!important}
 #landing.lfast .ldim,#landing.lfast .lamp .bulb,#landing.lfast .lcone{animation-duration:1.1s!important;animation-delay:0s!important}
-@keyframes lampOn{0%{opacity:.06}28%{opacity:.9}36%{opacity:.06}50%{opacity:1}57%{opacity:.2}68%,100%{opacity:1}}
-@keyframes doorOn{0%{opacity:1}28%{opacity:.12}36%{opacity:1}50%{opacity:0}57%{opacity:.8}68%,100%{opacity:0}}
+@keyframes lampOn{0%{opacity:.06}28%{opacity:.45}36%{opacity:.15}50%{opacity:.65}57%{opacity:.35}68%,100%{opacity:1}}
+@keyframes doorOn{0%{opacity:1}28%{opacity:.5}36%{opacity:.85}50%{opacity:.3}57%{opacity:.55}68%,100%{opacity:0}}
 @keyframes doorFlick{0%{opacity:0}10%{opacity:.9}20%{opacity:0}30%{opacity:.8}45%{opacity:0}55%{opacity:.65}70%{opacity:0}}
 
 @container app (max-width:600px){.lamp{width:84px;margin-left:-42px;top:-45px}.lcone{top:-16px}}
@@ -1464,7 +1464,11 @@ html.light .menuBtn{border-color:#b9bcc0}
  #app:not(.cMe) #garage.sideH .sc-h>svg{height:calc(100% - 12cqh)!important}
  #app:not(.cMe) #garage.sideH .sc-h{background:#3f5761}
 }
-@media (max-width:600px){.bd.l{background-image:url("a/bdL-m.fb16a46c.webp")!important}.bd.r{background-image:url("a/bdR-m.dfb8b662.webp")!important}}
+/* landing: една спојна слика (машко лево, женско десно), без темна лента на средина */
+.bd{left:0!important;right:0!important;width:100%!important;background-position:50% 50%!important}
+.bd.l{-webkit-mask-image:linear-gradient(90deg,#000 0,#000 43%,transparent 57%)!important;mask-image:linear-gradient(90deg,#000 0,#000 43%,transparent 57%)!important}
+.bd.r{background-image:url("a/bdL.9fa5b15f.webp")!important;-webkit-mask-image:linear-gradient(90deg,transparent 43%,#000 57%,#000 100%)!important;mask-image:linear-gradient(90deg,transparent 43%,#000 57%,#000 100%)!important}
+@media (max-width:600px){.bd.l,.bd.r{background-image:url("a/bdL-m.5ad30bee.webp")!important}}
 @container app (max-width:600px){#landing .mykey{visibility:hidden}#landing .rrow .mykey{visibility:visible!important;opacity:1!important}}
 /* ===== БРЗИНА: лесен режим за телефон (html.mlite) ===== */
 html.mlite #app.gOn #landing{visibility:hidden!important}
