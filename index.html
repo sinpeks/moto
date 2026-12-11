@@ -927,7 +927,7 @@ html.pink .side .arr{background:rgba(24,10,30,.75);color:#fff;border-color:#fff}
 .disc{box-shadow:0 0 0 7px #2a2b2d,0 0 0 26px #8b8a86,0 0 0 30px #c9c7c1,0 0 0 36px #1d1e20}
 /* ---- landing theme-switch animation ---- */
 #landing.flip .topLogo img{animation:tubeflick .9s steps(1) 1}
-#landing.flip .bd{animation:bdswap .9s ease-out 1,tubeflick .9s steps(1) 1}#landing.flip .ltube{animation:tubeflick .9s steps(1) 1}
+html:not(.pink) #landing.flip .bd.l,html.pink #landing.flip .bd.r{animation:bdswap .9s ease-out 1,tubeflick .9s steps(1) 1}#landing.flip .ltube{animation:tubeflick .9s steps(1) 1}
 @keyframes bdswap{0%{filter:brightness(2.4) saturate(0) blur(6px)}35%{filter:brightness(1.6) saturate(.6) blur(2px)}100%{}}
 .lsplash{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden}
 .lsplash i{position:absolute;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--neonc) 75%,transparent) 0,color-mix(in srgb,var(--neonc) 35%,transparent) 40%,transparent 70%);mix-blend-mode:screen;filter:blur(6px);opacity:0;animation:splat .9s ease-out forwards}
