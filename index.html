@@ -2717,7 +2717,7 @@ const STYPE_EN={"Прв сервис":"First service","Редовен серви
 function meDate(d){const [y,m,dd]=d.split("-");return dd+"."+m+"."+y;}
 function addM(d,m){const t=new Date(d);t.setMonth(t.getMonth()+m);return t.toISOString().slice(0,10);}
 const nf=n=>n.toLocaleString(L==="en"?"en-GB":"mk-MK");
-function meRender(){if(!ME)return;const P=list[mi]||list[0];if(!P)return;const R=ME.motors.find(m=>m.h===P.handle)||ME.motors[0];
+function meRender(){if(!ME)return;setTimeout(()=>{try{kmUI()}catch(e){}},0);const P=list[mi]||list[0];if(!P)return;const R=ME.motors.find(m=>m.h===P.handle)||ME.motors[0];
  const own=tx(ME.owner,ME.ownerEn);$("mpOwner").textContent=own;
  document.querySelectorAll(".meOwnerT").forEach(t=>t.textContent=own.toUpperCase());document.querySelectorAll(".meSignT").forEach(t=>t.textContent=tx("МОЈА ГАРАЖА","MY GARAGE"));
  $("mpTitle").textContent=tx("МОЈА ГАРАЖА","MY GARAGE");$("mnForgetT").textContent=tx("Заборави ме","Forget me");$("mnExitT").textContent=tx("Излез","Exit");$("mpTitle").dataset.tab=[tx("МОТОР","BIKE"),tx("СЕРВИС","SERVICE"),tx("ДЕЛОВИ","PARTS"),tx("ВОЗАЧ","RIDER")][meTab]||"";$("mpCardT").textContent=tx("Картичка","Card");$("mpInstT").textContent=tx("Апликација","App");instShow();$("mpAvT").textContent=tx("Графит","Graffiti");$("mpFotoT").textContent=tx("Фото","Photo");$("mpDemo").textContent=tx("ДЕМО · измислени податоци","DEMO · sample data");$("mpDemo").hidden=!MYG[ME.code];
