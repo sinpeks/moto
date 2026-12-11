@@ -1681,6 +1681,9 @@ html.mlite .spin.outR{transform:translateX(60cqw)!important;filter:none!importan
 .kmw .kmNote{font-size:12.5px;opacity:.65;margin-top:10px}
 .kmFloat{position:fixed;z-index:10001;left:50%;top:40%;transform:translateX(-50%);font:800 40px system-ui,sans-serif;color:#ffb02e;text-shadow:0 0 18px rgba(255,176,46,.8);pointer-events:none;animation:kmFl 1.6s ease-out forwards}
 @keyframes kmFl{0%{opacity:0;transform:translate(-50%,20px) scale(.6)}20%{opacity:1;transform:translate(-50%,0) scale(1.1)}100%{opacity:0;transform:translate(-50%,-90px) scale(1)}}
+
+/* hold */#kmIgn,#kmIgn *,#rcGo,#kmKey,#kmKey *,.kmw .kmWh,.kmw .kmWh *,#kmPill,.stage img,#mpFoto{-webkit-touch-callout:none!important;-webkit-user-select:none!important;user-select:none!important;-webkit-tap-highlight-color:transparent}
+#kmKey svg,.kmw .kmIgn *{pointer-events:none}
 </style>
 <script>(function(){var d=document.documentElement,f=function(){d.classList.toggle("mlite",(window.innerWidth||1000)<=600)};f();addEventListener("resize",f);})();try{if(localStorage.getItem("sinpeks-moto-neon")==="pink")document.documentElement.classList.add("pink")}catch(e){}</script>
 </head>
@@ -3039,6 +3042,7 @@ function kmNorm(k){if(!k||!ME)return k;const now=Date.now(),c=ME.code;
  const sp=+LS.g(TK("spin",c))||0;if(sp&&sp>=(k.until.ign||0)-H)k.spin=false;
  return k}
 function kmLeft(a){const k=ME&&ME.km,ms=k&&k.until?(k.until[a]||0)-Date.now():0;if(ms<=0)return "";const h=Math.floor(ms/36e5),m=Math.ceil(ms%36e5/6e4);return tx("пак за ","again in ")+(h?h+tx("ч ","h "):"")+(m===60?"59":m)+tx("мин","min")}
+window.kmLeft=kmLeft;
 function K(){if(!ME)return null;if(!ME.km&&demo()){let o=null;try{o=JSON.parse(LS.g("km-demo2-"+ME.code)||"null")}catch(e){}ME.km=o||Object.assign(JSON.parse(JSON.stringify(DEF)),{until:{},_cool:false});}return kmNorm(ME.km)}
 function kmDemoSave(){if(demo()&&ME.km)LS.s("km-demo2-"+ME.code,JSON.stringify(ME.km))}
 function kmFloat(t){const d=document.createElement("div");d.className="kmFloat";d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),1700)}
@@ -3144,6 +3148,7 @@ try{const o=enterMe;enterMe=function(R){const r=o.apply(this,arguments);setTimeo
 setInterval(()=>{if(!ME||!ME.km)return;const was=[ME.km.ignToday,ME.km.key,ME.km.share,ME.km.race].join();kmNorm(ME.km);if(was!==[ME.km.ignToday,ME.km.key,ME.km.share,ME.km.race].join())kmUI();},30000);
 function kmEnter(){kmUI();const k=K();if(!k||!k.on)return;const pk=SS.g("km-pk");if(pk&&pk.split("|")[0]===KD()&&!k.key){SS.s("km-pk","");kmCall("kmkey",{h:pk.split("|")[1]}).then(j=>{if(j.ok)gToast("🔑 "+tx("Клучот од каталогот: ","Key from the catalog: ")+"<b style='color:#ffb02e'>+"+j.got+" км</b>",4500)})}
  const ak="km-ask-"+ME.code,av=LS.g(ak),ag=av===null?1e15:Date.now()-(+av);if(!k.ignToday&&ag>3*36e5){LS.s(ak,String(Date.now()));setTimeout(()=>{if(ME&&!($("gMod")&&$("gMod").classList.contains("on"))&&!document.querySelector(".fsmod.on"))kmOpen("ign")},3200);}}
+document.addEventListener("contextmenu",e=>{if(e.target.closest&&e.target.closest("#kmIgn,#rcGo,#kmKey,.kmWh,.stage"))e.preventDefault();},{capture:true});
 function init(){const hud=document.querySelector("#garage .hud")||document.querySelector(".hud"),st=$("stage");if(!hud||!st)return;
  const p=document.createElement("button");p.id="kmPill";p.type="button";p.onclick=()=>kmOpen("home");hud.appendChild(p);
  const h=document.createElement("div");h.id="kmHint";h.setAttribute("role","status");h.onclick=()=>{SS.s("km-hx",KMD);kmKeyUpd()};hud.appendChild(h);
