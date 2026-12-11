@@ -2087,7 +2087,7 @@ function meters(p,d){
  M.forEach((m,k)=>{const el=box.children[k];el.querySelector("span").textContent=m[0];el.querySelector("b").textContent=m[1];
   el.querySelector(".gauge").style.visibility=m[2]===null?"hidden":"";if(m[2]!==null)el.querySelector("i").style.width=Math.max(2,Math.round(m[2]*100))+"%";el.setAttribute("aria-label",m[0]+": "+m[1]);});}
 function preNb(){if(!list.length)return;const L=list.length;[1,-1,2].forEach(o=>{const q=list[(mi+o+L)%L];if(q&&q.imgs&&q.imgs[0]){const im=new Image();im.decoding="async";im.src=SRC(q.imgs[0]);}});}
-show.n=0;function show(dir){if(ME)setTimeout(meRender,0);setTimeout(preNb,400);
+show.n=0;function show(dir){setTimeout(()=>{try{kmKeyUpd()}catch(e){}},60);if(ME)setTimeout(meRender,0);setTimeout(preNb,400);
  if(!list.length)return;clearTimeout(AN.vt);if(!ME){const pv=list[mi];AN.vt=setTimeout(()=>{if(pv===list[mi])trk("view",nm(pv.name))},2500);}
  const sp=$("spin"),p=list[mi],seq=++show.n;
  const go=()=>{imgs=p.imgs;loaded=imgs.map(()=>false);
@@ -2216,8 +2216,8 @@ const FPS=[];(function(){const n=navigator,c=n.connection||{};if((n.hardwareConc
 const imA=$("imA"),imB=$("imB"),shd=$("shd"),disc=$("disc");
 const ticks=$("ticks");ticks.innerHTML=Array.from({length:24},(_,i)=>{const a=i*15*Math.PI/180;return'<line x1="'+(200+176*Math.cos(a))+'" y1="'+(200+176*Math.sin(a))+'" x2="'+(200+184*Math.cos(a))+'" y2="'+(200+184*Math.sin(a))+'"/>'}).join("");
 function setImg(el,i){const u=imgs[i];if(!u)return;const s=SRC(u);if(el.dataset.k!==u.slice(-60)+i){el.dataset.k=u.slice(-60)+i;el.src=s;el.classList.toggle("soft",!/^(data:|img\d*\/)/.test(u)&&!/\.png$/i.test(u));}}
-function frame(t){const dt=Math.min(.05,(t-last)/1000);last=t;
- if(!opened){requestAnimationFrame(frame);return;}
+const GMO=document.getElementById("gMod");
+function frame(t){if(t-last<31||!opened||(GMO&&GMO.classList.contains("on"))){if(!opened)last=t;requestAnimationFrame(frame);return;}const dt=Math.min(.05,(t-last)/1000);last=t;
  FPS.push(dt);if(document.visibilityState==="visible")angle+=dt*24;                    // pedestal keeps turning
  if(imgs.length){
   const y=Math.sin(t/650)*9, sw=1-((y+9)/18)*.25;                         // bike floats up and down
@@ -2294,7 +2294,7 @@ function rumble(){try{audio();const len=ac.sampleRate*1.5,buf=ac.createBuffer(1,
 
 // ---------- landing ----------
 let opened=false;
-function openGarage(){if(opened)return;opened=true;trk("open","");window._openT=Date.now();$("openBtn").classList.add("go");setTimeout(()=>$("openBtn").classList.remove("go"),2900);beep2();
+function openGarage(){setTimeout(()=>{try{kmKeyUpd()}catch(e){}},1600);if(opened)return;opened=true;trk("open","");window._openT=Date.now();$("openBtn").classList.add("go");setTimeout(()=>$("openBtn").classList.remove("go"),2900);beep2();
  setTimeout(()=>{doorSound(false);holeOn();$("door").classList.add("up");},420);
  firstGesture=true;setTimeout(()=>{if(musPref)music(true);$("landing").classList.add("zoom");$("garage").classList.add("on");layout();setTimeout(layout,800);},1150);clearTimeout(openGarage.h);openGarage.h=setTimeout(()=>{if(opened)$("app").classList.add("gOn");if(!openGarage.pc){openGarage.pc=1;const f=()=>CATS.forEach(c=>{const q=all.find(p=>(c==="all"||p.cat===c)&&p.imgs&&p.imgs[0]);if(q){const im=new Image();im.src=SRC(q.imgs[0]);}});setTimeout(f,1500);}},2600);}
 function closeGarage(){if(!opened)return;try{menu(false)}catch(e){}$("app").classList.remove("gOn");clearTimeout(openGarage.h);opened=false;music(false);const g=$("garage");if(g.classList.contains("sideH"))swClick(.3);g.classList.add("off");
@@ -2947,7 +2947,7 @@ $("mePanel").querySelector("header").addEventListener("click",e=>{if(e.target.cl
  P.addEventListener("click",e=>{if(AW()>600||$("app").classList.contains("meOpen")||e.target.closest("button,a,input,select,textarea"))return;meSheet(true);});}
 (function meRooms(){const base=document.querySelector("#cube .sc-me");if(!base)return;base.dataset.t=0;
  [[1,1,"svScene"],[2,3,"pkScene"],[3,4,"drScene"]].forEach(([tab,off,sc])=>{const f=base.cloneNode(true);f.className="scene face mef";f.dataset.t=tab;f.style.setProperty("--off",off);f.querySelectorAll("[id]").forEach(e=>e.removeAttribute("id"));f.querySelectorAll(".ped,.glow").forEach(e=>e.remove());const S=$(sc);if(S)f.appendChild(S);base.parentNode.appendChild(f);});})();
-setTimeout(()=>{const f=document.querySelector(".sc-me"),gl=document.querySelector(".room .glow"),pd=document.querySelector(".room .ped");if(!f||!pd)return;if(gl)f.insertBefore(gl.cloneNode(true),f.querySelector(".beam"));const c=pd.cloneNode(true);c.querySelectorAll("[id]").forEach(e=>e.removeAttribute("id"));f.insertBefore(c,f.querySelector(".beam"));const cd=c.querySelector(".disc"),gc=f.querySelector(".glow");(function sync(){if(ME&&cd){cd.style.setProperty("--a",disc.style.getPropertyValue("--a"));if(c.style.cssText!==pd.style.cssText)c.style.cssText=pd.style.cssText;if(gl&&gc&&gc.style.cssText!==gl.style.cssText)gc.style.cssText=gl.style.cssText;}requestAnimationFrame(sync);})();},0);
+setTimeout(()=>{const f=document.querySelector(".sc-me"),gl=document.querySelector(".room .glow"),pd=document.querySelector(".room .ped");if(!f||!pd)return;if(gl)f.insertBefore(gl.cloneNode(true),f.querySelector(".beam"));const c=pd.cloneNode(true);c.querySelectorAll("[id]").forEach(e=>e.removeAttribute("id"));f.insertBefore(c,f.querySelector(".beam"));const cd=c.querySelector(".disc"),gc=f.querySelector(".glow");(function sync(){if(ME&&cd&&!document.hidden){const av=disc.style.getPropertyValue("--a");if(cd.style.getPropertyValue("--a")!==av)cd.style.setProperty("--a",av);if(c.style.cssText!==pd.style.cssText)c.style.cssText=pd.style.cssText;if(gl&&gc&&gc.style.cssText!==gl.style.cssText)gc.style.cssText=gl.style.cssText;requestAnimationFrame(sync);}else setTimeout(sync,400);})();},0);
 $("meExit").onclick=()=>{ME=null;build(false);};
 // keypad
 function unlockA(){try{S()}catch(e){}try{if(!WAM&&au.paused){au.muted=true;const p=au.play();if(p&&p.then)p.then(()=>{if(!opened)au.pause();au.muted=false;}).catch(()=>{au.muted=false;});else au.muted=false;}}catch(e){}}
@@ -3028,7 +3028,8 @@ const DEF={on:true,bal:1240,streak:5,ignToday:false,next:6,nextKm:40,spin:false,
  rew:[[300,"Пакет налепници Migliori / Sinpeks Moto","Sticker pack"],[600,"Бесплатна проверка (ланец, притисок, светла)","Free check-up"],[1000,"−10% на масло и потрошни делови (до 1.000 ден.)","−10% on oil and parts"],[1500,"Бесплатна работа за промена на масло","Free oil change labour"],[2500,"−15% на кацига или ракавици","−15% on a helmet or gloves"],[4000,"Migliori маица или капа","Migliori T-shirt or cap"],[6000,"Бесплатна работа за мал сервис","Free small service labour"],[10000,"Ваучер 1.500 ден. (купување над 6.000 ден.)","1,500 MKD voucher (over 6,000)"],[20000,"Ваучер 5.000 ден. за нов мотор","5,000 MKD voucher for a new bike"]].map((r,i)=>({id:"r"+(i+1),km:r[0],t:r[1],te:r[2]})),
  cfg:{ign:[10,15,20,25,30,40,50],key:50,share:30,race:10,serv:200,rate:50,buy:10,wheel:[[50,40],[75,20],[100,15],[150,10],[200,8],[300,4],[500,2.5],[1000,.5]]}};
 const demo=()=>ME&&typeof MYG!=="undefined"&&MYG[ME.code];
-function K(){if(!ME)return null;if(!ME.km&&demo()){let o=null;try{o=JSON.parse(LS.g("km-demo-"+ME.code)||"null")}catch(e){}if(!o)o={d:KD(),k:JSON.parse(JSON.stringify(DEF))};if(o.d!==KD()){const k=o.k;k.next=k.ignToday?k.streak+1:1;if(!k.ignToday)k.streak=0;k.nextKm=k.cfg.ign[Math.min(k.next,7)-1];k.ignToday=k.key=k.share=k.race=k.spin=false;o.d=KD()}ME.km=o.k;}return ME.km}
+function kmGuard(k){if(!k||!ME)return k;const c=ME.code,d=KD();if(LS.g("km-kmign-"+c)===d&&!k.ignToday){k.ignToday=true;if(k.streak<1)k.streak=1;}if(LS.g("km-kmspin-"+c)===d)k.spin=false;if(LS.g("km-kmkey-"+c)===d)k.key=true;if(LS.g("km-kmshare-"+c)===d)k.share=true;return k}
+function K(){if(!ME)return null;if(ME.km&&!demo())kmGuard(ME.km);if(!ME.km&&demo()){let o=null;try{o=JSON.parse(LS.g("km-demo-"+ME.code)||"null")}catch(e){}if(!o)o={d:KD(),k:JSON.parse(JSON.stringify(DEF))};if(o.d!==KD()){const k=o.k;k.next=k.ignToday?k.streak+1:1;if(!k.ignToday)k.streak=0;k.nextKm=k.cfg.ign[Math.min(k.next,7)-1];k.ignToday=k.key=k.share=k.race=k.spin=false;o.d=KD()}ME.km=o.k;}return ME.km}
 function kmDemoSave(){if(demo()&&ME.km)LS.s("km-demo-"+ME.code,JSON.stringify({d:KD(),k:ME.km}))}
 function kmFloat(t){const d=document.createElement("div");d.className="kmFloat";d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),1700)}
 function kmSnd(){try{if(!playSmp("vespa",1,.9))rev()}catch(e){try{rev()}catch(x){}}}
@@ -3040,7 +3041,7 @@ function kmCall(a,x){const k=K();if(!k)return Promise.resolve({ok:false});
   else if(a==="kmshare"){if(k.share)return Promise.resolve({ok:false,err:"done",km:k});got=c.share;k.share=true;}
   else if(a==="kmkey"){if(k.key)return Promise.resolve({ok:false,err:"done",km:k});got=c.key;k.key=true;}
   k.bal+=got;kmUI();kmDemoSave();return new Promise(r=>setTimeout(()=>r({ok:true,got,i,km:k}),350));}
- return mePost(Object.assign({action:a,code:ME.code},x||{})).then(j=>{if(j&&j.km)kmSet(j.km);return j||{ok:false}}).catch(()=>({ok:false,err:"net"}));}
+ const cd=ME.code;return mePost(Object.assign({action:a,code:cd},x||{})).then(j=>{if(j&&(j.ok||j.err==="done"||j.err==="nospin"))LS.s("km-"+a+"-"+cd,KD());if(j&&j.km)kmSet(j.km);return j||{ok:false}}).catch(()=>({ok:false,err:"net"}));}
 window.kmCall=kmCall;
 function kmUI(){const a=$("app"),k=K(),p=$("kmPill");if(!a||!p)return;const on=!!(ME&&k&&k.on);a.classList.toggle("kmOn",on);if(!on)return;
  p.innerHTML='<i>км</i><b>'+NF(k.bal)+'</b>';p.classList.toggle("dot",!k.ignToday||k.spin);p.title=tx("Мои километри","My km");}
@@ -3060,7 +3061,7 @@ function kmView(v){const w=$("kmW");if(!w)return;const k=K();
  if(VIEW==="rew"){h+=k.rew.map(r=>{const ok=k.bal>=r.km;return '<div class="kmRow '+(ok?"ok":(r===nx?"":"lk"))+'"><span>'+(ok?"✅ ":"")+esc(L==="en"?r.te:r.t)+'</span><em>'+NF(r.km)+'</em></div>'}).join("")
    +'<div class="kmNote">'+tx("Наградата ја користиш во продавница или сервис – покажи ја картичката. Км траат додека влегуваш барем еднаш годишно.","Use rewards in the shop or service – show your card. Km stay as long as you visit at least once a year.")+'</div>';}
  else{const c=k.cfg,mx=Math.max.apply(null,c.wheel.map(w=>w[0])),R=(i,t,v,d,act)=>'<div class="kmRow '+(d?"dn":"")+'"'+(act&&!d?' data-ka="'+act+'" style="cursor:pointer"':'')+'><span>'+i+' '+t+(d?' · ✓ '+(i==="⭐"?tx("оценето","rated"):tx("денес","today")):'')+'</span><em>'+(act&&!d?v+' ›':v)+'</em></div>';
-  h+=R("🔑",tx("Запали го моторот (секој ден)","Start your bike (daily)"),c.ign[0]+"–"+c.ign[6],k.ignToday,k.ignToday?"":"ign")+R("🗝️",tx("Најди го скриениот клуч во каталогот","Find the hidden key in the catalog"),"+"+c.key,k.key)
+  h+=R("🔑",tx("Запали го моторот (секој ден)","Start your bike (daily)"),c.ign[0]+"–"+c.ign[6],k.ignToday,k.ignToday?"":"ign")+R("🗝️",tx("Најди го скриениот клуч во каталогот","Find the hidden key in the catalog"),"+"+c.key,k.key,"kat")
    +R("📸",tx("Сподели слика од Фотосесија","Share a photo from the Photo shoot"),"+"+c.share,k.share,k.share?"":"foto")+R("🏁",tx("Игра „Дај гас“","„Full throttle“ game"),"+"+c.race,k.race,k.race?"":"race")
    +R("🎡",tx("Тркало на секој 7-ми ден од серијата","Wheel on every 7th day of the streak"),tx("до ","up to ")+NF(mx),false)+R("🔧",tx("Сервис кај нас – закажи термин","Service with us – book a slot"),"+"+c.serv,false,"book")
    +rateRow(R,c)+R("🛒",tx("Купување во продавница","Shopping in store"),"1 км / "+c.buy+" ден.",false)
@@ -3068,7 +3069,7 @@ function kmView(v){const w=$("kmW");if(!w)return;const k=K();
  w.innerHTML=h;
  w.querySelectorAll("[data-seg]").forEach(b=>b.onclick=()=>{VIEW=b.dataset.seg;kmView("home")});
  w.querySelectorAll("[data-kv]").forEach(b=>b.onclick=()=>kmView(b.dataset.kv));
- w.querySelectorAll("[data-ka]").forEach(b=>b.onclick=()=>{const a=b.dataset.ka;if(a==="ign")return kmView("ign");if(a==="log"){const m=unrated();if(m)return svLog(m);}gModalClose();setTimeout(()=>{try{if(a==="foto")$("mpFoto").click();if(a==="race")raceOpen();if(a==="book")kmBook();}catch(e){}},250)});}
+ w.querySelectorAll("[data-ka]").forEach(b=>b.onclick=()=>{const a=b.dataset.ka;if(a==="ign")return kmView("ign");if(a==="kat"){gModalClose();setTimeout(()=>{const x=$("meExit");if(x)x.click();setTimeout(()=>{kmKeyUpd();gToast("🔑 "+tx("Клучот е скриен некаде во каталогот – барај!","The key is hidden somewhere in the catalog – go find it!"),4000)},900)},250);return;}if(a==="log"){const m=unrated();if(m)return svLog(m);}gModalClose();setTimeout(()=>{try{if(a==="foto")$("mpFoto").click();if(a==="race")raceOpen();if(a==="book")kmBook();}catch(e){}},250)});}
 function unrated(){for(const m of (ME&&ME.motors)||[])if((m.log||[]).some(e=>e[7]&&!e[8]&&rateHtml(e)))return m;return null}
 function rateRow(R,c){const any=((ME&&ME.motors)||[]).some(m=>(m.log||[]).length),u=unrated();
  if(u)return R("⭐",tx("Оцени го сервисот – отвори ја книшката","Rate your service – open the book"),"+"+c.rate,false,"log");
@@ -3085,12 +3086,15 @@ function kmIgn(w,k){
   +'<div class="kmSt" id="kmSt">'+(k.streak?tx("СЕРИЈА","STREAK")+': '+k.streak+' '+tx("ДЕНА","DAYS")+' 🔥':tx("ПОЧНИ СЕРИЈА","START A STREAK"))+'</div>'+days(k)+'<div id="kmIb"><div class="kmRow ok"><span>'+tx("Денес добиваш","Today you get")+'</span><em>+'+k.nextKm+' км</em></div><div class="kmNote">'+tx("Прескокнат ден = серијата почнува од почеток","Miss a day = the streak starts over")+'</div></div>';
  const s=$("kmIgn"),ring=$("kmRing");let t=0,done=false;
  const reset=()=>{if(done)return;clearTimeout(t);ring.style.transition="stroke-dashoffset .25s";ring.style.strokeDashoffset=578};
- const go=()=>{if(done)return;done=true;s.classList.add("go");kmSnd();try{navigator.vibrate&&navigator.vibrate([30,40,60])}catch(e){}
-  kmCall("kmign").then(j=>{const kk=K(),b=$("kmIb");if(!b)return;if(!j.ok&&j.err!=="done"){b.innerHTML='<div class="kmNote">'+tx("Нема врска – пробај пак.","No connection – try again.")+'</div>';done=false;s.classList.remove("go");reset();return;}
-   $("kmSt").textContent=tx("СЕРИЈА","STREAK")+': '+kk.streak+' '+tx("ДЕНА","DAYS")+' 🔥';$("kmIh").textContent=tx("Моторот е запален!","Engine on!");
+ const show=(kk,got)=>{const b=$("kmIb");if(!b)return;$("kmSt").textContent=tx("СЕРИЈА","STREAK")+': '+kk.streak+' '+tx("ДЕНА","DAYS")+' 🔥';$("kmIh").textContent=tx("Моторот е запален!","Engine on!");
    const d=w.querySelector(".kmDays");if(d)d.outerHTML=days(kk);
-   b.innerHTML=(j.got?'<div class="kmGot">+'+j.got+' км</div>':'')+(kk.spin?'<button class="kmBtn o" data-b="wheel">🎡 '+tx("7 дена по ред – заврти го тркалото!","7 days in a row – spin the wheel!")+'</button>':'<button class="kmBtn" data-b="home">'+tx("Мои км","My km")+' · '+NF(kk.bal)+'</button>');
-   b.querySelector("[data-b]").onclick=e=>kmView(e.currentTarget.dataset.b);});};
+   b.innerHTML=(got?'<div class="kmGot">+'+got+' км</div>':'')+(kk.spin?'<button class="kmBtn o" data-b="wheel">🎡 '+tx("7 дена по ред – заврти го тркалото!","7 days in a row – spin the wheel!")+'</button>':'<button class="kmBtn" data-b="home">'+tx("Мои км","My km")+' · <span id="kmIbB">'+NF(kk.bal)+'</span></button>');
+   b.querySelector("[data-b]").onclick=e=>kmView(e.currentTarget.dataset.b);};
+ const go=()=>{if(done)return;done=true;s.classList.add("go");kmSnd();try{navigator.vibrate&&navigator.vibrate([30,40,60])}catch(e){}
+  const k0=JSON.parse(JSON.stringify(K())),opt=demo()?null:Object.assign({},k0,{ignToday:true,streak:k0.next,bal:k0.bal+k0.nextKm,spin:k0.next%7===0});
+  if(opt){ME.km=opt;kmUI();show(opt,k0.nextKm);}
+  kmCall("kmign").then(j=>{const kk=K();if(!j.ok&&j.err!=="done"){ME.km=k0;kmUI();const b=$("kmIb");if(b){b.innerHTML='<div class="kmNote">'+tx("Нема врска – пробај пак.","No connection – try again.")+'</div>';}done=false;s.classList.remove("go");reset();return;}
+   if(!opt||!$("kmIb")||!$("kmIb").querySelector(".kmGot"))show(kk,j.got);else{const x=$("kmIbB");if(x)x.textContent=NF(kk.bal);const sp=!!kk.spin;if(sp!==!!opt.spin)show(kk,j.got||0);}});};
  s.addEventListener("pointerdown",e=>{e.preventDefault();if(done)return;ring.style.transition="stroke-dashoffset 1.1s linear";ring.style.strokeDashoffset=0;clearTimeout(t);t=setTimeout(go,1100)});
  ["pointerup","pointerleave","pointercancel"].forEach(ev=>s.addEventListener(ev,reset));
  s.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" ")go()});s.setAttribute("tabindex","0");s.setAttribute("role","button");s.setAttribute("aria-label",tx("Запали го","Start it up"));}
@@ -3108,25 +3112,24 @@ function kmWheel(w,k){const W=k.cfg.wheel;
   setTimeout(()=>{kmSnd();const kk=K();b.innerHTML='<div class="kmGot">+'+NF(j.got)+' км'+(j.i===n-1?' 🏆':'')+'</div><button class="kmBtn" data-b="home">'+tx("Мои км","My km")+' · '+NF(kk.bal)+'</button>';b.querySelector("[data-b]").onclick=()=>kmView("home");},4700);});};}
 /* ---------- скриен клуч во каталогот ---------- */
 let KMH="",KMD="";
-const CN={moto:["мотоцикл","motorcycle"],scooter:["скутер","scooter"],moped:["мопед","moped"],atv:["ATV возило","ATV"],electric:["електричен мотор","e-bike"]};
+const CN={moto:["Мотоцикли","Motorcycles"],scooter:["Скутери","Scooters"],moped:["Мопеди","Mopeds"],atv:["ATV","ATV"],electric:["Електрични","Electric"],helmet:["Кациги","Helmets"],parts:["Резервни делови","Spare parts"]};
 function kmPick(h){const c=all.filter(p=>CN[p.cat]).sort((a,b)=>a.handle<b.handle?-1:1);if(!c.length)return "";if(h&&c.some(p=>p.handle===h))return h;let x=0;for(const ch of KMD)x=(x*31+ch.charCodeAt(0))>>>0;return c[x%c.length].handle;}
 function kmKeyUpd(){const k=$("kmKey"),hn=$("kmHint");if(!k||!hn)return;const found=LS.g("km-kf")===KMD,on=!!KMH&&!ME&&!found&&opened;
  const p=list[mi];k._h=p?p.handle:"";k.classList.toggle("on",on&&!!p&&p.handle===KMH);
  const pp=all.find(x=>x.handle===KMH);hn.classList.toggle("on",on&&SS.g("km-hx")!==KMD&&!!pp);
- if(pp)hn.innerHTML=KEY("#ffb02e")+'<span>'+tx("Денешниот клуч е скриен кај еден ","Today's key is hidden on a ")+(CN[pp.cat]||["",""])[L==="en"?1:0]+tx(" – најди го!"," – find it!")+'</span>';}
+ if(pp)hn.innerHTML=KEY("#ffb02e")+'<span>'+tx("Денес во каталогот е скриен клуч – најди го!","A key is hidden in the catalog today – find it!")+'</span>';}
 window.kmKeyUpd=kmKeyUpd;
 function kmKeyHit(e){e.stopPropagation();e.preventDefault();LS.s("km-kf",KMD);kmKeyUpd();kmSnd();kmFloat("🔑");const c=remCode(),h=KMH;
- if(c&&!(typeof MYG!=="undefined"&&MYG[c])){mePost({action:"kmkey",code:c,h:h}).then(j=>{if(j.ok)gToast("🔑 "+tx("Го најде клучот! ","You found the key! ")+"<b style='color:#ffb02e'>+"+j.got+" км</b>",4500);else if(j.err==="done")gToast(tx("Денешниот клуч веќе е земен – нов утре.","Today's key is already claimed – new one tomorrow."),4000);else gToast(tx("Нема врска – пробај пак.","No connection – try again."),3500)}).catch(()=>{})}
+ if(c&&!(typeof MYG!=="undefined"&&MYG[c])){gToast("🔑 "+tx("Го најде клучот! ","You found the key! ")+"<b style='color:#ffb02e'>+"+KC.key+" км</b>",4500);mePost({action:"kmkey",code:c,h:h}).then(j=>{if(j.ok)return;else if(j.err==="done")gToast(tx("Денешниот клуч веќе е земен – нов утре.","Today's key is already claimed – new one tomorrow."),4000);else gToast(tx("Нема врска – пробај пак.","No connection – try again."),3500)}).catch(()=>{})}
  else{SS.s("km-pk",KMD+"|"+h);gToast("🔑 "+tx("Го најде клучот! Отвори „Моја гаража“ со кодот од картичката и км се твои.","You found the key! Open „My garage“ with your card code to collect the km."),6500);}}
-function kmDay(){KMD=KD();const c=SS.g("km-day");if(c){try{const j=JSON.parse(c);if(j.d===KMD){if(j.on)KMH=kmPick(j.h);kmKeyUpd();return}}catch(e){}}
- if(typeof MG_API==="undefined"||!MG_API)return;fetch(MG_API+"?action=kmday").then(r=>r.json()).then(j=>{if(!j||!j.ok)return;j.d=KMD;SS.s("km-day",JSON.stringify(j));if(j.on)KMH=kmPick(j.h);kmKeyUpd()}).catch(()=>{});}
+let KC={key:50};
+function kmDay(){KMD=KD();const c=SS.g("km-day");if(c){try{const j=JSON.parse(c);if(j.d===KMD){if(j.key)KC.key=j.key;if(j.on)KMH=kmPick(j.h);kmKeyUpd();return}}catch(e){}}
+ if(typeof MG_API==="undefined"||!MG_API)return;fetch(MG_API+"?action=kmday").then(r=>r.json()).then(j=>{if(!j||!j.ok)return;j.d=KMD;SS.s("km-day",JSON.stringify(j));if(j.key)KC.key=j.key;if(j.on)KMH=kmPick(j.h);kmKeyUpd()}).catch(()=>{});}
 /* ---------- куки во постоечкиот код ---------- */
 function kmShare(k){const x=K();if(!x||!x.on||x.share||kmShare.b)return;kmShare.b=1;setTimeout(()=>kmCall("kmshare",{what:k||"foto"}).then(j=>{if(j.ok)kmFloat("+"+j.got+" км")}).finally(()=>kmShare.b=0),1200);}
 try{const o=fsShare;fsShare=function(){const r=o.apply(this,arguments);kmShare(arguments[1]);return r};}catch(e){}
 try{const o=fsCopy;fsCopy=function(){const r=o.apply(this,arguments);kmShare(arguments[1]);return r};}catch(e){}
 try{const o=mePost;mePost=function(b){return o.apply(this,arguments).then(j=>{if(j&&b&&(b.action==="race"||b.action==="rate")&&j.kmGot){if(j.km&&ME&&b.code===ME.code)kmSet(j.km);setTimeout(()=>kmFloat("+"+j.kmGot+" км"),600);}return j})};}catch(e){}
-try{const o=show;show=function(){const r=o.apply(this,arguments);setTimeout(kmKeyUpd,60);return r};}catch(e){}
-try{const o=openGarage;openGarage=function(){const r=o.apply(this,arguments);setTimeout(kmKeyUpd,1600);return r};}catch(e){}
 try{const o=enterMe;enterMe=function(R){const r=o.apply(this,arguments);setTimeout(kmEnter,50);return r};}catch(e){}
 function kmEnter(){kmUI();const k=K();if(!k||!k.on)return;const pk=SS.g("km-pk");if(pk&&pk.split("|")[0]===KD()&&!k.key){SS.s("km-pk","");kmCall("kmkey",{h:pk.split("|")[1]}).then(j=>{if(j.ok)gToast("🔑 "+tx("Клучот од каталогот: ","Key from the catalog: ")+"<b style='color:#ffb02e'>+"+j.got+" км</b>",4500)})}
  const ak="km-ask-"+ME.code;if(!k.ignToday&&LS.g(ak)!==KD()){LS.s(ak,KD());setTimeout(()=>{if(ME&&!($("gMod")&&$("gMod").classList.contains("on"))&&!document.querySelector(".fsmod.on"))kmOpen("ign")},3200);}}
