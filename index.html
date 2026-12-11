@@ -3028,20 +3028,30 @@ const DEF={on:true,bal:1240,streak:5,ignToday:false,next:6,nextKm:40,spin:false,
  rew:[[300,"Пакет налепници Migliori / Sinpeks Moto","Sticker pack"],[600,"Бесплатна проверка (ланец, притисок, светла)","Free check-up"],[1000,"−10% на масло и потрошни делови (до 1.000 ден.)","−10% on oil and parts"],[1500,"Бесплатна работа за промена на масло","Free oil change labour"],[2500,"−15% на кацига или ракавици","−15% on a helmet or gloves"],[4000,"Migliori маица или капа","Migliori T-shirt or cap"],[6000,"Бесплатна работа за мал сервис","Free small service labour"],[10000,"Ваучер 1.500 ден. (купување над 6.000 ден.)","1,500 MKD voucher (over 6,000)"],[20000,"Ваучер 5.000 ден. за нов мотор","5,000 MKD voucher for a new bike"]].map((r,i)=>({id:"r"+(i+1),km:r[0],t:r[1],te:r[2]})),
  cfg:{ign:[10,15,20,25,30,40,50],key:50,share:30,race:10,serv:200,rate:50,buy:10,wheel:[[50,40],[75,20],[100,15],[150,10],[200,8],[300,4],[500,2.5],[1000,.5]]}};
 const demo=()=>ME&&typeof MYG!=="undefined"&&MYG[ME.code];
-function kmGuard(k){if(!k||!ME)return k;const c=ME.code,d=KD();if(LS.g("km-kmign-"+c)===d&&!k.ignToday){k.ignToday=true;if(k.streak<1)k.streak=1;}if(LS.g("km-kmspin-"+c)===d)k.spin=false;if(LS.g("km-kmkey-"+c)===d)k.key=true;if(LS.g("km-kmshare-"+c)===d)k.share=true;return k}
-function K(){if(!ME)return null;if(ME.km&&!demo())kmGuard(ME.km);if(!ME.km&&demo()){let o=null;try{o=JSON.parse(LS.g("km-demo-"+ME.code)||"null")}catch(e){}if(!o)o={d:KD(),k:JSON.parse(JSON.stringify(DEF))};if(o.d!==KD()){const k=o.k;k.next=k.ignToday?k.streak+1:1;if(!k.ignToday)k.streak=0;k.nextKm=k.cfg.ign[Math.min(k.next,7)-1];k.ignToday=k.key=k.share=k.race=k.spin=false;o.d=KD()}ME.km=o.k;}return ME.km}
-function kmDemoSave(){if(demo()&&ME.km)LS.s("km-demo-"+ME.code,JSON.stringify({d:KD(),k:ME.km}))}
+const H=864e5,AC=["ign","key","share","race"],FL={ign:"ignToday",key:"key",share:"share",race:"race"},TK=(a,c)=>"km-t-"+a+"-"+c;
+function kmNorm(k){if(!k||!ME)return k;const now=Date.now(),c=ME.code;
+ if(!k.until){k.until={};const w=k.wait||{};AC.forEach(a=>{if(w[a])k.until[a]=now+w[a];else if(!k.wait&&k[FL[a]])k.until[a]=now+H/4;});k._cool=!!k.ignToday;}
+ AC.forEach(a=>{const t=+LS.g(TK(a,c))||0;if(t&&now-t<H)k.until[a]=Math.max(k.until[a]||0,t+H);});
+ const cool=(k.until.ign||0)>now;
+ if(!cool&&k._cool){const li=(k.until.ign||0)-H;if(now-li>2*H)k.streak=0;k.next=k.streak+1;k.nextKm=k.cfg.ign[Math.min(k.next,7)-1];}
+ if(cool&&!k._cool){k.streak=Math.max(k.streak,k.next);}
+ k._cool=cool;AC.forEach(a=>k[FL[a]]=(k.until[a]||0)>now);
+ const sp=+LS.g(TK("spin",c))||0;if(sp&&sp>=(k.until.ign||0)-H)k.spin=false;
+ return k}
+function kmLeft(a){const k=ME&&ME.km,ms=k&&k.until?(k.until[a]||0)-Date.now():0;if(ms<=0)return "";const h=Math.floor(ms/36e5),m=Math.ceil(ms%36e5/6e4);return tx("пак за ","again in ")+(h?h+tx("ч ","h "):"")+(m===60?"59":m)+tx("мин","min")}
+function K(){if(!ME)return null;if(!ME.km&&demo()){let o=null;try{o=JSON.parse(LS.g("km-demo2-"+ME.code)||"null")}catch(e){}ME.km=o||Object.assign(JSON.parse(JSON.stringify(DEF)),{until:{},_cool:false});}return kmNorm(ME.km)}
+function kmDemoSave(){if(demo()&&ME.km)LS.s("km-demo2-"+ME.code,JSON.stringify(ME.km))}
 function kmFloat(t){const d=document.createElement("div");d.className="kmFloat";d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),1700)}
 function kmSnd(){try{if(!playSmp("vespa",1,.9))rev()}catch(e){try{rev()}catch(x){}}}
-function kmSet(km){if(!ME||!km)return;ME.km=km;try{meCacheSet(ME.code,r=>r.km=km)}catch(e){}kmUI();}
-function kmCall(a,x){const k=K();if(!k)return Promise.resolve({ok:false});
+function kmSet(km){if(!ME||!km)return;km.until=null;ME.km=km;kmNorm(km);try{meCacheSet(ME.code,r=>{r.km=Object.assign({},km);delete r.km.until;})}catch(e){}kmUI();}
+function kmMark(a,c){LS.s(TK(a,c||(ME&&ME.code)),String(Date.now()))}
+function kmCall(a,x){const k=K();if(!k)return Promise.resolve({ok:false});const s=a.slice(2);
  if(demo()){const c=k.cfg;let got=0,i;
-  if(a==="kmign"){if(k.ignToday)return Promise.resolve({ok:false,err:"done",km:k});got=k.nextKm;k.ignToday=true;k.streak=k.next;k.spin=k.streak%7===0;}
+  if(a==="kmign"){if(k.ignToday)return Promise.resolve({ok:false,err:"done",km:k});got=k.nextKm;k.streak=k.next;k.spin=k.streak%7===0;}
   else if(a==="kmspin"){if(!k.spin)return Promise.resolve({ok:false,err:"nospin",km:k});const W=c.wheel;let r=Math.random()*100;for(i=0;i<W.length-1;i++){r-=W[i][1];if(r<0)break}got=W[i][0];k.spin=false;}
-  else if(a==="kmshare"){if(k.share)return Promise.resolve({ok:false,err:"done",km:k});got=c.share;k.share=true;}
-  else if(a==="kmkey"){if(k.key)return Promise.resolve({ok:false,err:"done",km:k});got=c.key;k.key=true;}
-  k.bal+=got;kmUI();kmDemoSave();return new Promise(r=>setTimeout(()=>r({ok:true,got,i,km:k}),350));}
- const cd=ME.code;return mePost(Object.assign({action:a,code:cd},x||{})).then(j=>{if(j&&(j.ok||j.err==="done"||j.err==="nospin"))LS.s("km-"+a+"-"+cd,KD());if(j&&j.km)kmSet(j.km);return j||{ok:false}}).catch(()=>({ok:false,err:"net"}));}
+  else if(k[FL[s]])return Promise.resolve({ok:false,err:"done",km:k});else got=c[s];
+  if(FL[s]){k.until[s]=Date.now()+H;}kmMark(s);kmNorm(k);k.bal+=got;kmUI();kmDemoSave();return new Promise(r=>setTimeout(()=>r({ok:true,got,i,km:k}),350));}
+ const cd=ME.code;return mePost(Object.assign({action:a,code:cd},x||{})).then(j=>{if(j&&j.ok)kmMark(s,cd);if(j&&j.km)kmSet(j.km);return j||{ok:false}}).catch(()=>({ok:false,err:"net"}));}
 window.kmCall=kmCall;
 function kmUI(){const a=$("app"),k=K(),p=$("kmPill");if(!a||!p)return;const on=!!(ME&&k&&k.on);a.classList.toggle("kmOn",on);if(!on)return;
  p.innerHTML='<i>км</i><b>'+NF(k.bal)+'</b>';p.classList.toggle("dot",!k.ignToday||k.spin);p.title=tx("Мои километри","My km");}
@@ -3060,12 +3070,12 @@ function kmView(v){const w=$("kmW");if(!w)return;const k=K();
  h+='<div class="kmSeg"><button data-seg="rew" class="'+(VIEW==="rew"?"on":"")+'">🎁 '+tx("Награди","Rewards")+'</button><button data-seg="earn" class="'+(VIEW==="earn"?"on":"")+'">⚡ '+tx("Заработи км","Earn km")+'</button></div>';
  if(VIEW==="rew"){h+=k.rew.map(r=>{const ok=k.bal>=r.km;return '<div class="kmRow '+(ok?"ok":(r===nx?"":"lk"))+'"><span>'+(ok?"✅ ":"")+esc(L==="en"?r.te:r.t)+'</span><em>'+NF(r.km)+'</em></div>'}).join("")
    +'<div class="kmNote">'+tx("Наградата ја користиш во продавница или сервис – покажи ја картичката. Км траат додека влегуваш барем еднаш годишно.","Use rewards in the shop or service – show your card. Km stay as long as you visit at least once a year.")+'</div>';}
- else{const c=k.cfg,mx=Math.max.apply(null,c.wheel.map(w=>w[0])),R=(i,t,v,d,act)=>'<div class="kmRow '+(d?"dn":"")+'"'+(act&&!d?' data-ka="'+act+'" style="cursor:pointer"':'')+'><span>'+i+' '+t+(d?' · ✓ '+(i==="⭐"?tx("оценето","rated"):tx("денес","today")):'')+'</span><em>'+(act&&!d?v+' ›':v)+'</em></div>';
-  h+=R("🔑",tx("Запали го моторот (секој ден)","Start your bike (daily)"),c.ign[0]+"–"+c.ign[6],k.ignToday,k.ignToday?"":"ign")+R("🗝️",tx("Најди го скриениот клуч во каталогот","Find the hidden key in the catalog"),"+"+c.key,k.key,"kat")
-   +R("📸",tx("Сподели слика од Фотосесија","Share a photo from the Photo shoot"),"+"+c.share,k.share,k.share?"":"foto")+R("🏁",tx("Игра „Дај гас“","„Full throttle“ game"),"+"+c.race,k.race,k.race?"":"race")
+ else{const c=k.cfg,mx=Math.max.apply(null,c.wheel.map(w=>w[0])),R=(i,t,v,d,act,a)=>'<div class="kmRow '+(d?"dn":"")+'"'+(act&&!d?' data-ka="'+act+'" style="cursor:pointer"':'')+'><span>'+i+' '+t+(d?'<br><small style="color:#ffb02e">✓ '+(a?kmLeft(a):tx("оценето","rated"))+'</small>':'')+'</span><em>'+(act&&!d?v+' ›':v)+'</em></div>';
+  h+=R("🔑",tx("Запали го моторот (на секои 24 ч)","Start your bike (every 24 h)"),c.ign[0]+"–"+c.ign[6],k.ignToday,"ign","ign")+R("🗝️",tx("Најди го скриениот клуч во каталогот","Find the hidden key in the catalog"),"+"+c.key,k.key,"kat","key")
+   +R("📸",tx("Сподели слика од Фотосесија","Share a photo from the Photo shoot"),"+"+c.share,k.share,"foto","share")+R("🏁",tx("Игра „Дај гас“","„Full throttle“ game"),"+"+c.race,k.race,"race","race")
    +R("🎡",tx("Тркало на секој 7-ми ден од серијата","Wheel on every 7th day of the streak"),tx("до ","up to ")+NF(mx),false)+R("🔧",tx("Сервис кај нас – закажи термин","Service with us – book a slot"),"+"+c.serv,false,"book")
    +rateRow(R,c)+R("🛒",tx("Купување во продавница","Shopping in store"),"1 км / "+c.buy+" ден.",false)
-   +'<div class="kmNote">'+tx("Сподели со <b>#МојаГаража</b> и тагирај <b>@migliori.mk</b> · секоја акција еднаш дневно","Share with <b>#MojaGaraza</b> and tag <b>@migliori.mk</b> · each action once a day")+'</div>';}
+   +'<div class="kmNote">'+tx("Сподели со <b>#МојаГаража</b> и тагирај <b>@migliori.mk</b> · секоја акција пак по 24 часа","Share with <b>#MojaGaraza</b> and tag <b>@migliori.mk</b> · each action again after 24 hours")+'</div>';}
  w.innerHTML=h;
  w.querySelectorAll("[data-seg]").forEach(b=>b.onclick=()=>{VIEW=b.dataset.seg;kmView("home")});
  w.querySelectorAll("[data-kv]").forEach(b=>b.onclick=()=>kmView(b.dataset.kv));
@@ -3080,7 +3090,7 @@ function days(k){const n=k.ignToday?k.streak:k.next,cur=((n-1)%7)+1,c=k.cfg.ign,
  for(let i=1;i<=7;i++){const dn=n-cur+i,v=c[Math.min(dn,7)-1];h+='<div class="kmD '+(i<cur||(i===cur&&k.ignToday)?"on":i===cur?"now":i===7?"gift":"")+'">'+dl[0]+' '+dn+'<b>'+(i===7&&i!==cur?"🎡":v)+'</b></div>'}return h+'</div>';}
 function ignSvg(){return '<svg class="kmIgn" id="kmIgn" viewBox="-14 -14 228 228" style="overflow:visible"><circle cx="100" cy="100" r="92" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="10"/><circle id="kmRing" cx="100" cy="100" r="92" fill="none" stroke="var(--neonc)" stroke-width="10" stroke-linecap="round" stroke-dasharray="578" stroke-dashoffset="578" transform="rotate(-90 100 100)" style="filter:drop-shadow(0 0 6px var(--neonc))"/><circle cx="100" cy="100" r="70" fill="#1b1e1d" stroke="#3a3f3c" stroke-width="3"/><circle cx="100" cy="100" r="58" fill="#111312" stroke="#2c302e" stroke-width="2"/><text x="100" y="50" fill="#9aa" font-size="11" text-anchor="middle" font-family="system-ui,sans-serif">OFF</text><text x="152" y="104" fill="var(--neonc)" font-size="12" font-weight="700" text-anchor="middle" font-family="system-ui,sans-serif">ON</text><text x="100" y="160" fill="#9aa" font-size="10" text-anchor="middle" font-family="system-ui,sans-serif">START</text><g class="kk"><rect x="92" y="62" width="16" height="76" rx="8" fill="#c9cdd0"/><rect x="96" y="58" width="8" height="30" rx="3" fill="#9da3a6"/><circle cx="100" cy="130" r="16" fill="#2a2d2c" stroke="#c9cdd0" stroke-width="3"/></g><circle cx="100" cy="100" r="6" fill="var(--neonc)"/></svg>';}
 function kmIgn(w,k){
- if(k.ignToday){w.innerHTML='<div class="kmT">'+tx("Веќе запален","Already started")+'</div><div class="kmS">'+tx("Дојди пак утре за нови км","Come back tomorrow for more km")+'</div><div class="kmSt">'+tx("СЕРИЈА","STREAK")+': '+k.streak+' 🔥</div>'+days(k)+'<button class="kmBtn g" data-b="home">'+tx("Мои км","My km")+'</button>';w.querySelector("[data-b]").onclick=()=>kmView("home");return;}
+ if(k.ignToday){w.innerHTML='<div class="kmT">'+tx("Веќе запален","Already started")+'</div><div class="kmS">'+tx("Следно палење ","Next start ")+"<b style='color:#ffb02e'>"+kmLeft("ign")+"</b>"+'</div><div class="kmSt">'+tx("СЕРИЈА","STREAK")+': '+k.streak+' 🔥</div>'+days(k)+'<button class="kmBtn g" data-b="home">'+tx("Мои км","My km")+'</button>';w.querySelector("[data-b]").onclick=()=>kmView("home");return;}
  const nm=String((ME.owner||ME.ownerEn||"")).split(/\s+/)[0],hr=new Date().getHours();
  w.innerHTML='<div class="kmS" style="margin:0">'+(hr<12?tx("Добро утро","Good morning"):hr<18?tx("Здраво","Hi"):tx("Добра вечер","Good evening"))+(nm?', '+esc(nm):'')+'</div><div class="kmT">'+tx("Запали го!","Start it up!")+'</div><div class="kmS" id="kmIh">'+tx("Држи го клучот","Hold the key")+'</div>'+ignSvg()
   +'<div class="kmSt" id="kmSt">'+(k.streak?tx("СЕРИЈА","STREAK")+': '+k.streak+' '+tx("ДЕНА","DAYS")+' 🔥':tx("ПОЧНИ СЕРИЈА","START A STREAK"))+'</div>'+days(k)+'<div id="kmIb"><div class="kmRow ok"><span>'+tx("Денес добиваш","Today you get")+'</span><em>+'+k.nextKm+' км</em></div><div class="kmNote">'+tx("Прескокнат ден = серијата почнува од почеток","Miss a day = the streak starts over")+'</div></div>';
@@ -3091,7 +3101,7 @@ function kmIgn(w,k){
    b.innerHTML=(got?'<div class="kmGot">+'+got+' км</div>':'')+(kk.spin?'<button class="kmBtn o" data-b="wheel">🎡 '+tx("7 дена по ред – заврти го тркалото!","7 days in a row – spin the wheel!")+'</button>':'<button class="kmBtn" data-b="home">'+tx("Мои км","My km")+' · <span id="kmIbB">'+NF(kk.bal)+'</span></button>');
    b.querySelector("[data-b]").onclick=e=>kmView(e.currentTarget.dataset.b);};
  const go=()=>{if(done)return;done=true;s.classList.add("go");kmSnd();try{navigator.vibrate&&navigator.vibrate([30,40,60])}catch(e){}
-  const k0=JSON.parse(JSON.stringify(K())),opt=demo()?null:Object.assign({},k0,{ignToday:true,streak:k0.next,bal:k0.bal+k0.nextKm,spin:k0.next%7===0});
+  const k0=JSON.parse(JSON.stringify(K())),opt=demo()?null:Object.assign({},k0,{ignToday:true,streak:k0.next,bal:k0.bal+k0.nextKm,spin:k0.next%7===0,_cool:true,until:Object.assign({},k0.until,{ign:Date.now()+H})});
   if(opt){ME.km=opt;kmUI();show(opt,k0.nextKm);}
   kmCall("kmign").then(j=>{const kk=K();if(!j.ok&&j.err!=="done"){ME.km=k0;kmUI();const b=$("kmIb");if(b){b.innerHTML='<div class="kmNote">'+tx("Нема врска – пробај пак.","No connection – try again.")+'</div>';}done=false;s.classList.remove("go");reset();return;}
    if(!opt||!$("kmIb")||!$("kmIb").querySelector(".kmGot"))show(kk,j.got);else{const x=$("kmIbB");if(x)x.textContent=NF(kk.bal);const sp=!!kk.spin;if(sp!==!!opt.spin)show(kk,j.got||0);}});};
@@ -3114,13 +3124,13 @@ function kmWheel(w,k){const W=k.cfg.wheel;
 let KMH="",KMD="";
 const CN={moto:["Мотоцикли","Motorcycles"],scooter:["Скутери","Scooters"],moped:["Мопеди","Mopeds"],atv:["ATV","ATV"],electric:["Електрични","Electric"],helmet:["Кациги","Helmets"],parts:["Резервни делови","Spare parts"]};
 function kmPick(h){const c=all.filter(p=>CN[p.cat]).sort((a,b)=>a.handle<b.handle?-1:1);if(!c.length)return "";if(h&&c.some(p=>p.handle===h))return h;let x=0;for(const ch of KMD)x=(x*31+ch.charCodeAt(0))>>>0;return c[x%c.length].handle;}
-function kmKeyUpd(){const k=$("kmKey"),hn=$("kmHint");if(!k||!hn)return;const found=LS.g("km-kf")===KMD,on=!!KMH&&!ME&&!found&&opened;
+function kmKeyUpd(){const k=$("kmKey"),hn=$("kmHint");if(!k||!hn)return;const rc=remCode(),now=Date.now(),found=now-(+LS.g("km-kf")||0)<H||(!!rc&&now-(+LS.g(TK("key",rc))||0)<H),on=!!KMH&&!ME&&!found&&opened;
  const p=list[mi];k._h=p?p.handle:"";k.classList.toggle("on",on&&!!p&&p.handle===KMH);
  const pp=all.find(x=>x.handle===KMH);hn.classList.toggle("on",on&&SS.g("km-hx")!==KMD&&!!pp);
  if(pp)hn.innerHTML=KEY("#ffb02e")+'<span>'+tx("Денес во каталогот е скриен клуч – најди го!","A key is hidden in the catalog today – find it!")+'</span>';}
 window.kmKeyUpd=kmKeyUpd;
-function kmKeyHit(e){e.stopPropagation();e.preventDefault();LS.s("km-kf",KMD);kmKeyUpd();kmSnd();kmFloat("🔑");const c=remCode(),h=KMH;
- if(c&&!(typeof MYG!=="undefined"&&MYG[c])){gToast("🔑 "+tx("Го најде клучот! ","You found the key! ")+"<b style='color:#ffb02e'>+"+KC.key+" км</b>",4500);mePost({action:"kmkey",code:c,h:h}).then(j=>{if(j.ok)return;else if(j.err==="done")gToast(tx("Денешниот клуч веќе е земен – нов утре.","Today's key is already claimed – new one tomorrow."),4000);else gToast(tx("Нема врска – пробај пак.","No connection – try again."),3500)}).catch(()=>{})}
+function kmKeyHit(e){e.stopPropagation();e.preventDefault();LS.s("km-kf",String(Date.now()));kmKeyUpd();kmSnd();kmFloat("🔑");const c=remCode(),h=KMH;
+ if(c&&!(typeof MYG!=="undefined"&&MYG[c])){gToast("🔑 "+tx("Го најде клучот! ","You found the key! ")+"<b style='color:#ffb02e'>+"+KC.key+" км</b>",4500);mePost({action:"kmkey",code:c,h:h}).then(j=>{if(j.ok){LS.s(TK("key",c),String(Date.now()));return;}else if(j.err==="done")gToast(tx("Клучот веќе е земен – нов клуч по 24 часа.","Key already claimed – a new one after 24 hours."),4000);else gToast(tx("Нема врска – пробај пак.","No connection – try again."),3500)}).catch(()=>{})}
  else{SS.s("km-pk",KMD+"|"+h);gToast("🔑 "+tx("Го најде клучот! Отвори „Моја гаража“ со кодот од картичката и км се твои.","You found the key! Open „My garage“ with your card code to collect the km."),6500);}}
 let KC={key:50};
 function kmDay(){KMD=KD();const c=SS.g("km-day");if(c){try{const j=JSON.parse(c);if(j.d===KMD){if(j.key)KC.key=j.key;if(j.on)KMH=kmPick(j.h);kmKeyUpd();return}}catch(e){}}
@@ -3129,10 +3139,11 @@ function kmDay(){KMD=KD();const c=SS.g("km-day");if(c){try{const j=JSON.parse(c)
 function kmShare(k){const x=K();if(!x||!x.on||x.share||kmShare.b)return;kmShare.b=1;setTimeout(()=>kmCall("kmshare",{what:k||"foto"}).then(j=>{if(j.ok)kmFloat("+"+j.got+" км")}).finally(()=>kmShare.b=0),1200);}
 try{const o=fsShare;fsShare=function(){const r=o.apply(this,arguments);kmShare(arguments[1]);return r};}catch(e){}
 try{const o=fsCopy;fsCopy=function(){const r=o.apply(this,arguments);kmShare(arguments[1]);return r};}catch(e){}
-try{const o=mePost;mePost=function(b){return o.apply(this,arguments).then(j=>{if(j&&b&&(b.action==="race"||b.action==="rate")&&j.kmGot){if(j.km&&ME&&b.code===ME.code)kmSet(j.km);setTimeout(()=>kmFloat("+"+j.kmGot+" км"),600);}return j})};}catch(e){}
+try{const o=mePost;mePost=function(b){return o.apply(this,arguments).then(j=>{if(j&&b&&(b.action==="race"||b.action==="rate")&&j.kmGot){if(b.action==="race")kmMark("race",b.code);if(j.km&&ME&&b.code===ME.code)kmSet(j.km);setTimeout(()=>kmFloat("+"+j.kmGot+" км"),600);}return j})};}catch(e){}
 try{const o=enterMe;enterMe=function(R){const r=o.apply(this,arguments);setTimeout(kmEnter,50);return r};}catch(e){}
+setInterval(()=>{if(!ME||!ME.km)return;const was=[ME.km.ignToday,ME.km.key,ME.km.share,ME.km.race].join();kmNorm(ME.km);if(was!==[ME.km.ignToday,ME.km.key,ME.km.share,ME.km.race].join())kmUI();},30000);
 function kmEnter(){kmUI();const k=K();if(!k||!k.on)return;const pk=SS.g("km-pk");if(pk&&pk.split("|")[0]===KD()&&!k.key){SS.s("km-pk","");kmCall("kmkey",{h:pk.split("|")[1]}).then(j=>{if(j.ok)gToast("🔑 "+tx("Клучот од каталогот: ","Key from the catalog: ")+"<b style='color:#ffb02e'>+"+j.got+" км</b>",4500)})}
- const ak="km-ask-"+ME.code;if(!k.ignToday&&LS.g(ak)!==KD()){LS.s(ak,KD());setTimeout(()=>{if(ME&&!($("gMod")&&$("gMod").classList.contains("on"))&&!document.querySelector(".fsmod.on"))kmOpen("ign")},3200);}}
+ const ak="km-ask-"+ME.code,av=LS.g(ak),ag=av===null?1e15:Date.now()-(+av);if(!k.ignToday&&ag>3*36e5){LS.s(ak,String(Date.now()));setTimeout(()=>{if(ME&&!($("gMod")&&$("gMod").classList.contains("on"))&&!document.querySelector(".fsmod.on"))kmOpen("ign")},3200);}}
 function init(){const hud=document.querySelector("#garage .hud")||document.querySelector(".hud"),st=$("stage");if(!hud||!st)return;
  const p=document.createElement("button");p.id="kmPill";p.type="button";p.onclick=()=>kmOpen("home");hud.appendChild(p);
  const h=document.createElement("div");h.id="kmHint";h.setAttribute("role","status");h.onclick=()=>{SS.s("km-hx",KMD);kmKeyUpd()};hud.appendChild(h);

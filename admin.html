@@ -2814,7 +2814,7 @@ function kmBox(p,j){const el=$(p+"KmBox");if(!el)return;const k=j&&j.km;if(!k||j
  if(adm)$(p+"KmZ").onclick=async()=>{try{const v=+String($(p+"KmX").value).replace(/[^\d-]/g,""),n=$(p+"KmY").value.trim();if(!v)throw new Error("Внеси км.");if(!n)throw new Error("Внеси причина.");const x=await api("kmadj",{code:c,km:v,note:n},$(p+"KmZ"));upd(x);msg($(p+"KmM"),"✓ Зачувано",1)}catch(e){msg(M,e.message,0)}};}
 let KMC=null;
 async function kmLoad(){const S=$("kmSet");S.innerHTML='<p class="muted">Се вчитува…</p>';try{const j=await api("kmcfg",{});KMC=j;kmRender();kmRep();}catch(e){S.innerHTML='<div class="msg on bad">'+esc(e.message)+'</div>'}}
-function kmRender(){const c=KMC.cfg,S=$("kmSet"),opt=MODELS.filter(m=>/moto|scooter|moped|atv|electric/.test(m.c||"")).map(m=>'<option value="'+esc(m.h)+'"'+(m.h===c.keyH?" selected":"")+'>'+esc(m.n)+'</option>').join("");
+function kmRender(){const c=KMC.cfg,S=$("kmSet"),opt=MODELS.filter(m=>/moto|scooter|moped|atv|electric|helmet|parts/.test(m.c||"")||!m.c).map(m=>'<option value="'+esc(m.h)+'"'+(m.h===c.keyH?" selected":"")+'>'+esc(m.n)+'</option>').join("");
  const td=today(),tm=(()=>{const d=new Date(Date.now()+864e5);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")})();
  let h='<label class="chk"><input type="checkbox" id="kmOn"'+(c.on?" checked":"")+'><span><b>Км системот е вклучен</b> – ако го исклучиш, купувачите не собираат км и не гледаат копче</span></label>';
  h+='<h3>Палење по ден од серијата (ден 1 → ден 7+)</h3><div class="kmw8">'+c.ign.map((v,i)=>'<div><label>ден '+(i+1)+(i===6?"+":"")+'</label><input data-ign="'+i+'" value="'+v+'" inputmode="numeric"></div>').join("")+'</div>';
