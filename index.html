@@ -1684,6 +1684,90 @@ html.mlite .spin.outR{transform:translateX(60cqw)!important;filter:none!importan
 
 /* hold */#kmIgn,#kmIgn *,#rcGo,#kmKey,#kmKey *,.kmw .kmWh,.kmw .kmWh *,#kmPill,.stage img,#mpFoto{-webkit-touch-callout:none!important;-webkit-user-select:none!important;user-select:none!important;-webkit-tap-highlight-color:transparent}
 #kmKey svg,.kmw .kmIgn *{pointer-events:none}
+html.nvlock,html.nvlock body{overflow:hidden}
+.nvx{--bg:#F4FAEE;--pn:#FFFFFF;--tx:#173404;--t2:#3B6D11;--ln:#D6E8C6;--ac:#3B6D11;--acT:#FFFFFF;--ban:#27500A;--banT:#FFFFFF;--banS:#C0DD97;--fill:#EAF3DE;--warn:#854F0B;--bar:#E4EEDA;
+ position:fixed;inset:0;z-index:10050;display:none;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+.nvx[data-th=night]{--bg:#101310;--pn:#171A17;--tx:#E8F5E0;--t2:#9DB592;--ln:#2A3326;--ac:#7CD62B;--acT:#0E0F0E;--ban:#1A2414;--banT:#E8F5E0;--banS:#9DB592;--fill:#1F261C;--warn:#EF9F27;--bar:#262D24}
+.nvx.on{display:block}
+.nvx *{box-sizing:border-box}
+.nvx .nvmap{position:absolute!important;inset:0;background:var(--bg)}
+.nvmap .maplibregl-ctrl-attrib{display:none}
+.nvtop{position:absolute;top:0;left:0;right:0;z-index:3;display:flex;align-items:center;gap:10px;padding:max(10px,env(safe-area-inset-top)) 12px 10px;background:var(--pn);border-bottom:1px solid var(--ln)}
+.nvtt{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.2}.nvtt b{font-size:16px;font-weight:600}.nvtt small{font-size:12px;color:var(--t2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nvic{width:40px;height:40px;flex:0 0 40px;border-radius:50%;border:1px solid var(--ln);background:var(--pn);color:var(--tx);font-size:17px;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.nvic.sm{width:32px;height:32px;flex-basis:32px;font-size:14px}
+.nvpill{border:1.5px solid var(--ac);background:var(--pn);color:var(--ac);border-radius:999px;padding:7px 12px;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap}
+.nvmsg{position:absolute;z-index:4;left:50%;top:76px;transform:translateX(-50%);background:var(--pn);color:var(--tx);border:1px solid var(--ln);border-radius:12px;padding:9px 14px;font-size:14px;max-width:90%;text-align:center}
+.nvmsg.err{border-color:#E24B4A;color:#A32D2D;background:#FCEBEB}
+.nvsheet{position:absolute;z-index:3;left:0;right:0;bottom:0;max-height:58vh;overflow:auto;background:var(--pn);border-radius:18px 18px 0 0;border-top:1px solid var(--ln);padding:6px 14px max(14px,env(safe-area-inset-bottom))}
+.nvgrab{width:40px;height:4px;border-radius:2px;background:var(--ln);margin:4px auto 10px}
+.nvpt{display:flex;align-items:center;gap:10px;padding:4px 0}
+.nvpt label{flex:1;min-width:0;display:flex;flex-direction:column;background:var(--fill);border-radius:10px;padding:5px 10px}
+.nvpt small{font-size:11px;color:var(--t2);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.nvpt input{border:0;background:transparent;color:var(--tx);font-size:16px;padding:2px 0;outline:0;width:100%;font-family:inherit}
+.nvdot{width:14px;height:14px;border-radius:50%;flex:0 0 14px;border:3px solid var(--ac);background:var(--pn);font-size:9px;display:flex;align-items:center;justify-content:center;color:var(--tx)}
+.nvdot.s{background:var(--ac)}.nvdot.e{border-radius:3px;background:var(--ac)}.nvdot.v{width:18px;height:18px;flex-basis:18px;border-width:2px}
+.nvlist{margin:2px 0 6px 24px;border:1px solid var(--ln);border-radius:10px;overflow:hidden;background:var(--pn)}
+.nvli{display:block;width:100%;text-align:left;padding:9px 12px;border:0;border-bottom:1px solid var(--ln);background:var(--pn);color:var(--tx);font-size:15px;cursor:pointer;font-family:inherit}
+.nvli small{display:block;font-size:12px;color:var(--t2)}.nvli:last-child{border-bottom:0}.nvli.dim{color:var(--t2);font-size:13px;cursor:default}
+.nvptb{display:flex;gap:14px;padding:4px 0 2px 24px}
+.nvln{border:0;background:none;color:var(--ac);font-weight:600;font-size:14px;padding:6px 0;cursor:pointer;font-family:inherit}
+.nvln:disabled{opacity:.4;cursor:default}
+.nvstats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0 6px}.nvstats:empty{display:none}
+.nvstats div{background:var(--fill);border-radius:10px;padding:7px 6px;text-align:center}.nvstats small{display:block;font-size:11px;color:var(--t2)}.nvstats b{font-size:16px;font-weight:700}
+.nvload{grid-column:1/-1;font-size:14px;color:var(--t2);text-align:center;background:none!important}
+.nvfuel{font-size:13px;color:var(--t2);margin:2px 0 8px}.nvfuel .w{color:var(--warn);font-weight:600}
+.nvbtns{display:flex;flex-direction:column;gap:8px}
+.nvgo{border:0;border-radius:12px;background:var(--ac);color:var(--acT);font:800 18px/1 system-ui,sans-serif;letter-spacing:.08em;padding:15px;cursor:pointer;width:100%}
+.nvgo:disabled{opacity:.35;cursor:default}
+.nvext{display:flex;gap:8px}.nvgm{flex:1;text-align:center;border:1.5px solid var(--ln);border-radius:12px;padding:11px 6px;color:var(--tx);text-decoration:none;font-size:14px;font-weight:600}
+.nvgm:not([href]){opacity:.35;pointer-events:none}
+.nvsml{display:flex;justify-content:space-between}
+.nvhint{font-size:12px;color:var(--t2);margin-top:8px}.nvhint[hidden]{display:none}
+.nvattr{font-size:10px;color:var(--t2);margin-top:8px;opacity:.8}.nvattr a{color:inherit}
+.nvmk{width:22px;height:22px;border-radius:50%;border:4px solid #3B6D11;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;font:700 11px system-ui;color:#173404}
+.nvmk.s{background:#3B6D11}.nvmk.e{width:30px;height:30px;border-radius:8px;background:#3B6D11;color:#fff;font-size:16px;border-color:#fff}.nvmk.v{width:24px;height:24px;border-width:3px}
+.nvmk.f{width:28px;height:28px;border-radius:8px;border:2px solid #854F0B;background:#FAEEDA;font-size:15px}
+.nvmk.me{width:40px;height:40px;border:0;background:none;box-shadow:none}.nvmk.me circle{fill:#fff;stroke:#3B6D11;stroke-width:3}.nvmk.me path{fill:#27500A}
+.nvx[data-th=night] .nvmk.me circle{fill:#1A2414;stroke:#7CD62B}.nvx[data-th=night] .nvmk.me path{fill:#E8F5E0}
+.nvban{position:absolute;z-index:3;top:0;left:0;right:0;display:flex;align-items:center;gap:14px;padding:max(14px,env(safe-area-inset-top)) 16px 14px;background:var(--ban);color:var(--banT)}
+.nvban[hidden],.nvbar[hidden],.nvrc[hidden],.nvnext[hidden],.nvsum[hidden],.nvsheet[hidden]{display:none}
+.nvbi{color:var(--banT);display:flex}.nvbt{display:flex;flex-direction:column;min-width:0}
+.nvbt b{font-size:34px;font-weight:800;line-height:1}.nvbt span{font-size:16px;color:var(--banS);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nvx[data-th=night] .nvban{border-bottom:2px solid var(--ac)}.nvx[data-th=night] .nvbi{color:var(--ac)}
+.nvnext{position:absolute;z-index:3;top:calc(max(14px,env(safe-area-inset-top)) + 82px);left:16px;background:var(--ban);color:var(--banS);border-radius:0 0 10px 10px;padding:4px 10px 6px;font-size:13px;display:flex;align-items:center;gap:4px}
+.nvbar{position:absolute;z-index:3;left:0;right:0;bottom:0;display:grid;grid-template-columns:auto 1fr 1fr;gap:6px 12px;align-items:end;padding:12px 16px max(14px,env(safe-area-inset-bottom));background:var(--pn);border-top:1px solid var(--ln)}
+.nvsp b{font-size:44px;font-weight:800;line-height:.9;display:block}.nvsp small,.nvbc small{font-size:12px;color:var(--t2)}
+.nvbc{text-align:center}.nvbc b{display:block;font-size:20px;font-weight:700}
+.nvfb{grid-column:1/-1}.nvfl{display:flex;justify-content:space-between;font-size:12px;color:var(--t2);margin-bottom:4px}.nvfl span:last-child{font-weight:700;color:var(--warn)}
+.nvft{height:9px;border-radius:5px;background:var(--bar)}.nvft i{display:block;height:9px;border-radius:5px;background:#EF9F27;width:50%;transition:width .8s}.nvft i.w{background:#E24B4A}
+.nvrc{position:absolute;z-index:3;right:12px;bottom:150px;display:flex;flex-direction:column;gap:10px}.nvrc .nvic{width:48px;height:48px;font-size:19px}
+.nvsum{position:absolute;z-index:4;left:0;right:0;bottom:0;background:var(--pn);border-radius:18px 18px 0 0;border-top:1px solid var(--ln);padding:18px 16px max(16px,env(safe-area-inset-bottom));text-align:center}
+.nvs1{font-size:13px;color:var(--t2)}.nvs2{font-size:20px;font-weight:700;margin:2px 0 12px}
+.nvsg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:14px}.nvsg div{background:var(--fill);border-radius:10px;padding:8px 4px}.nvsg b{display:block;font-size:17px}.nvsg small{font-size:11px;color:var(--t2)}
+.nvsb{display:flex;flex-direction:column;gap:6px;align-items:center}
+.nvx.ride .nvtop{display:none}
+@media (min-width:900px){
+ .nvsheet{left:16px;right:auto;top:78px;bottom:16px;width:400px;max-height:none;border-radius:16px;border:1px solid var(--ln);padding:14px 18px}
+ .nvgrab{display:none}
+ .nvban{left:16px;right:auto;top:16px;width:420px;border-radius:16px;padding:16px 20px}
+ .nvnext{left:32px;top:112px}
+ .nvbar{left:16px;right:auto;bottom:16px;width:420px;border-radius:16px;border:1px solid var(--ln)}
+ .nvrc{bottom:24px;right:24px}
+ .nvsum{left:50%;right:auto;bottom:24px;width:460px;transform:translateX(-50%);border-radius:16px;border:1px solid var(--ln)}
+}
+.dbtn.dnav{grid-column:1/-1;padding:11px 4px;font-size:14px;border-width:2px}
+
+/* ♀ pink nav */
+html.pink .nvx{--bg:#FDF2FA;--tx:#4A0B3C;--t2:#B0158F;--ln:#F2CDE8;--ac:#B0158F;--ban:#7A0E63;--banS:#FFC2F0;--fill:#FBE4F5;--bar:#F5E0EF}
+html.pink .nvx[data-th=night]{--bg:#130F12;--pn:#1A1519;--tx:#FDE6F7;--t2:#C997B9;--ln:#3A2434;--ac:#FF4FE0;--ban:#2A1024;--banT:#FDE6F7;--banS:#C997B9;--fill:#281A24;--bar:#2F232B}
+html.pink .nvmk{border:4px solid #B0158F;color:#4A0B3C}
+html.pink .nvmk.s{background:#B0158F}
+html.pink .nvmk.e{background:#B0158F}
+html.pink .nvmk.me circle{stroke:#B0158F}
+html.pink .nvmk.me path{fill:#7A0E63}
+html.pink .nvx[data-th=night] .nvmk.me circle{fill:#2A1024;stroke:#FF4FE0}
+html.pink .nvx[data-th=night] .nvmk.me path{fill:#FDE6F7}
 </style>
 <script>(function(){var d=document.documentElement,f=function(){d.classList.toggle("mlite",(window.innerWidth||1000)<=600)};f();addEventListener("resize",f);})();try{if(localStorage.getItem("sinpeks-moto-neon")==="pink")document.documentElement.classList.add("pink")}catch(e){}</script>
 </head>
@@ -2514,7 +2598,7 @@ function drvCheck(){try{const S=drvStats(),k="sm-tr-"+ME.code,seen=JSON.parse(lo
  if(seen===null){localStorage.setItem(k,JSON.stringify(now));return}const nw=S.tr.filter(x=>x[4]&&seen.indexOf(x[0])<0);if(nw.length){localStorage.setItem(k,JSON.stringify(now));const x=nw[0];gToast('<span style="font-size:22px">'+x[1]+'</span> '+tx("Нов трофеј: ","New trophy: ")+'<b>'+esc(x[2])+'</b>',4000);try{swClick(0)}catch(e){}}}catch(e){}}
 function drvHtml(R,P){const S=drvStats(),L0=LVL[S.li],L1=LVL[S.li+1],pc=L1?Math.round((S.pts-L0[0])/(L1[0]-L0[0])*100):100;
  return '<div class="dlvl"><div class="dl1">'+tx("Ниво ","Level ")+(S.li+1)+' · <b>'+tx(L0[1],L0[2])+'</b></div><div class="dbar"><i style="width:'+pc+'%"></i></div><div class="dl2">'+S.pts+(L1?' / '+L1[0]+tx(" поени до „"," pts to “")+tx(L1[1],L1[2])+tx("“","”"):tx(" поени · највисоко ниво"," pts · top level"))+'</div><button type="button" class="shb" id="shLvl">📤 '+tx("Сподели го нивото","Share my level")+'</button>'+' <button type="button" class="shb" id="shRace">🏁 '+tx("Сподели „Дај гас“","Share my race")+'</button></div>'
- +'<div class="dbtns"><button type="button" class="dbtn" id="drRace">🏁 '+tx("Натпревар","Race")+(ME.race?' <small>#'+ME.race.rank+'</small>':'')+'</button><button type="button" class="dbtn" id="drFuel">⛽ '+tx("Колку чини турата?","Trip fuel cost")+'</button></div>'
+ +'<div class="dbtns"><button type="button" class="dbtn" id="drRace">🏁 '+tx("Натпревар","Race")+(ME.race?' <small>#'+ME.race.rank+'</small>':'')+'</button><button type="button" class="dbtn" id="drFuel">⛽ '+tx("Колку чини турата?","Trip fuel cost")+'</button><button type="button" class="dbtn dnav" data-nav="1">🧭 '+tx("Тура и навигација","Trip & navigation")+'</button></div>'
  +'<div class="dh">🏆 '+tx("Топ возачи овој месец","Top riders this month")+'</div><div id="drTop" class="drtop">'+drTopHtml()+'</div>'
  +'<div class="dwall">🧱 '+tx("Трофеите и возењата ти се на ѕидот во гаражата – кликни на нив.","Your trophies and rides are on the garage wall – click them.")+'</div><div class="dh dhw">'+tx("Трофеи","Trophies")+' · '+S.won+'/'+S.tr.length+'</div><div class="dtro">'+S.tr.map(x=>'<div class="dt'+(x[4]?' on':'')+'" title="'+esc(x[2]+" – "+x[3])+'"><i>'+x[1]+'</i><b>'+esc(x[2])+'</b><small>'+esc(x[3])+'</small></div>').join("")+'</div>'
  +'<div class="dh dhw">'+tx("Мои возења","My rides")+' · '+S.ph+'</div><div class="dpol">'+(ME.rides||[]).map((r,i)=>'<button type="button" class="dpo" data-ri="'+i+'" style="--r:'+((i%3)-1)*3+'deg"><img loading="lazy" src="'+esc(r.u)+'" alt=""><span>'+esc(r.p||meDate(r.d))+'</span></button>').join("")+((ME.rides||[]).length<12?'<button type="button" class="dpo add" id="drAdd"><i>＋</i><span>'+tx("Додај возење","Add a ride")+'</span></button>':'')+'</div>';}
@@ -2615,7 +2699,7 @@ function fuelOpen(R,P){const el=P&&P.cat==="electric",cc=parseInt(P&&P.cc)||125,
  gModal('<h3>⛽ '+tx("Колку чини турата?","Trip fuel cost")+'</h3><div class="ftr">'+mt.map((t,i)=>'<button type="button" class="ftb my" data-km="'+t[1]+'" data-i="'+i+'">★ '+esc(t[0])+'<i data-x="'+i+'">✕</i></button>').join("")+TRIPS.map((t,i)=>'<button type="button" class="ftb" data-km="'+t[1]+'">'+t[0]+'</button>').join("")+'</div>'
  +'<div class="fown"><div class="fl">'+tx("Твоја тура","Your own trip")+'</div><div class="fod"><select id="fFrom"><option value="">'+tx("Од…","From…")+'</option>'+tl+'</select><span>→</span><select id="fTo"><option value="">'+tx("До…","To…")+'</option>'+tl+'</select></div><div class="mnote" id="fOwnM">'+tx("Избери место од листата – километрите се пресметуваат сами (≈ по пат). Можеш и рачно да ги смениш.","Pick places from the list – km are calculated (≈ by road). You can edit them.")+'</div></div>'
  +'<label class="fl">'+tx("Километри во еден правец","Kilometres one way")+'<input type="number" id="fKm" min="1" max="2000" value="73"></label><label class="fl fc"><input type="checkbox" id="fRt" checked> '+tx("Тамо и назад","Return trip")+'</label>'
- +'<div class="fres" id="fRes"></div><button type="button" class="mlink" id="fSave" style="margin-top:6px">★ '+tx("Зачувај ја турата","Save this trip")+'</button>');
+ +'<div class="fres" id="fRes"></div><button type="button" class="mlink" id="fSave" style="margin-top:6px">★ '+tx("Зачувај ја турата","Save this trip")+'</button> <button type="button" class="mlink" data-nav="1" style="margin-top:6px">🗺 '+tx("Планирај на мапа","Plan on the map")+'</button>');
  const own=()=>{const a=$("fFrom").value.trim(),b=$("fTo").value.trim(),k=townKm(a,b);if(k){$("fKm").value=k;$("fOwnM").textContent=a+" → "+b+": ≈ "+k+" km "+tx("во еден правец","one way");document.querySelectorAll(".ftb").forEach(x=>x.classList.remove("on"));calc();}};$("fFrom").addEventListener("change",own);$("fTo").addEventListener("change",own);
  $("fSave").onclick=()=>{const a=$("fFrom").value.trim(),b=$("fTo").value.trim(),k=+$("fKm").value||0;if(!k)return;const n=(a&&b)?a+" → "+b:k+" km";const t=myTrips().filter(x=>x[0]!==n);t.unshift([n,k]);try{localStorage.setItem("sm-trips",JSON.stringify(t.slice(0,6)))}catch(e){}fuelOpen(R,P);};
  document.querySelectorAll(".ftb i[data-x]").forEach(x=>x.onclick=e=>{e.stopPropagation();const t=myTrips();t.splice(+x.dataset.x,1);try{localStorage.setItem("sm-trips",JSON.stringify(t))}catch(e){}fuelOpen(R,P);});
@@ -3155,6 +3239,172 @@ function init(){const hud=document.querySelector("#garage .hud")||document.query
  const k=document.createElement("button");k.id="kmKey";k.type="button";k.setAttribute("aria-label",tx("Скриен клуч","Hidden key"));k.innerHTML=KEY("#ffb02e");k.addEventListener("pointerdown",e=>e.stopPropagation());k.addEventListener("click",kmKeyHit);st.appendChild(k);
  kmDay();kmUI();}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
+})();
+
+// ---------- ТУРА И НАВИГАЦИЈА (OpenStreetMap + Google Maps/Waze) ----------
+(function(){
+const MLV="4.7.1",MLJS=["https://unpkg.com/maplibre-gl@"+MLV+"/dist/maplibre-gl.js","https://cdn.jsdelivr.net/npm/maplibre-gl@"+MLV+"/dist/maplibre-gl.js"],MLCSS=["https://unpkg.com/maplibre-gl@"+MLV+"/dist/maplibre-gl.css","https://cdn.jsdelivr.net/npm/maplibre-gl@"+MLV+"/dist/maplibre-gl.css"];
+const NV_STYLE="https://tiles.openfreemap.org/styles/positron",NV_OSRM="https://router.project-osrm.org/route/v1/driving/",NV_NOMI="https://nominatim.openstreetmap.org/search";
+const PAL={day:{bg:"#F4FAEE",water:"#CDE3F5",green:"#E1EED3",bld:"#E7ECE1",road:"#FFFFFF",cas:"#C8D7BA",txt:"#27500A",halo:"#FFFFFF",route:"#3B6D11",rcas:"#FFFFFF",done:"#A9B8A0",bound:"#B7C9A8"},
+ night:{bg:"#101310",water:"#10233A",green:"#16201A",bld:"#1C201C",road:"#3A403A",cas:"#232823",txt:"#9DB592",halo:"#0E0F0E",route:"#7CD62B",rcas:"#0E0F0E",done:"#3F463E",bound:"#3A4A30"},
+ dayP:{bg:"#FDF2FA",water:"#CDE3F5",green:"#F6E2F0",bld:"#EFE6EC",road:"#FFFFFF",cas:"#E6C8DC",txt:"#7A0E63",halo:"#FFFFFF",route:"#B0158F",rcas:"#FFFFFF",done:"#C6A7BC",bound:"#DDB6D0"},
+ nightP:{bg:"#130F12",water:"#10233A",green:"#201620",bld:"#201B1F",road:"#40393E",cas:"#282227",txt:"#C997B9",halo:"#0E0F0E",route:"#FF4FE0",rcas:"#0E0F0E",done:"#463D43",bound:"#4A2F42"}};
+const NV={on:false,map:null,ml:null,pts:[null,null],route:null,P:null,spec:null,th:null,thMode:"auto",ride:null,mk:[],busy:0};
+try{NV.thMode=localStorage.getItem("sm-nav-th")||"auto"}catch(e){}
+const T=(a,b)=>tx(a,b);
+function nvSpec(P){const el=!!(P&&P.cat==="electric"),cc=parseInt(P&&P.cc)||125,atv=!!(P&&P.cat==="atv");let l=cc<=50?2.2:cc<=125?2.7:cc<=250?3.3:cc<=400?4.1:5.2;if(atv)l*=1.4;const tank=el?0:(cc<=50?6:cc<=125?8:cc<=250?12:15)*(atv?1.2:1);return{el,l,tank,range:el?0:tank/l*100};}
+function loadCss(i){return new Promise(r=>{if(document.getElementById("nvMlCss"))return r();const k=document.createElement("link");k.id="nvMlCss";k.rel="stylesheet";k.href=MLCSS[i||0];k.onload=r;k.onerror=()=>{k.remove();if(!i)loadCss(1).then(r);else r()};document.head.appendChild(k);});}
+function loadJs(i){return new Promise((ok,no)=>{if(window.maplibregl)return ok(window.maplibregl);const s=document.createElement("script");s.src=MLJS[i||0];s.onload=()=>window.maplibregl?ok(window.maplibregl):no();s.onerror=()=>{s.remove();if(!i)loadJs(1).then(ok,no);else no()};document.head.appendChild(s);});}
+function loadML(){if(NV.ml)return Promise.resolve(NV.ml);return Promise.all([loadCss(0),loadJs(0)]).then(a=>NV.ml=a[1]);}
+// ---- геометрија
+const R2=Math.PI/180;
+function hav(a,b){const dl=(b[1]-a[1])*R2,dn=(b[0]-a[0])*R2,x=Math.sin(dl/2)**2+Math.cos(a[1]*R2)*Math.cos(b[1]*R2)*Math.sin(dn/2)**2;return 2*6371000*Math.asin(Math.sqrt(x));}
+function brg(a,b){const y=Math.sin((b[0]-a[0])*R2)*Math.cos(b[1]*R2),x=Math.cos(a[1]*R2)*Math.sin(b[1]*R2)-Math.sin(a[1]*R2)*Math.cos(b[1]*R2)*Math.cos((b[0]-a[0])*R2);return(Math.atan2(y,x)/R2+360)%360;}
+function projSeg(p,a,b){const kx=Math.cos(p[1]*R2)*111320,ky=110540,ax=(a[0]-p[0])*kx,ay=(a[1]-p[1])*ky,bx=(b[0]-p[0])*kx,by=(b[1]-p[1])*ky,dx=bx-ax,dy=by-ay,L=dx*dx+dy*dy;let t=L?-(ax*dx+ay*dy)/L:0;t=Math.max(0,Math.min(1,t));const x=ax+dx*t,y=ay+dy*t;return{d:Math.sqrt(x*x+y*y),t};}
+function snap(p,from,win){const R=NV.route,c=R.coords;let best={d:1e12,i:0,t:0};const a=Math.max(0,(from||0)-5),z=win?Math.min(c.length-1,a+win):c.length-1;for(let i=a;i<z;i++){const s=projSeg(p,c[i],c[i+1]);if(s.d<best.d)best={d:s.d,i,t:s.t};}const s=R.cum[best.i]+(R.cum[best.i+1]-R.cum[best.i])*best.t;return{d:best.d,i:best.i,s};}
+function along(s){const R=NV.route,c=R.coords,cum=R.cum;if(s<=0)return{p:c[0],i:0};if(s>=R.dist)return{p:c[c.length-1],i:c.length-2};let lo=0,hi=cum.length-1;while(hi-lo>1){const m=(lo+hi)>>1;if(cum[m]<=s)lo=m;else hi=m;}const f=(s-cum[lo])/((cum[hi]-cum[lo])||1);return{p:[c[lo][0]+(c[hi][0]-c[lo][0])*f,c[lo][1]+(c[hi][1]-c[lo][1])*f],i:lo};}
+function nearestIdx(ll,from){const c=NV.route.coords;let b=from||0,bd=1e12;for(let i=from||0;i<c.length;i++){const d=hav(ll,c[i]);if(d<bd){bd=d;b=i}if(bd<3)break;}return b;}
+function sunEl(lat,lng,d){const day=(d-Date.UTC(d.getUTCFullYear(),0,0))/864e5,g=2*Math.PI/365*(day-1+(d.getUTCHours()-12)/24);const eq=229.18*(.000075+.001868*Math.cos(g)-.032077*Math.sin(g)-.014615*Math.cos(2*g)-.040849*Math.sin(2*g));const dc=.006918-.399912*Math.cos(g)+.070257*Math.sin(g)-.006758*Math.cos(2*g)+.000907*Math.sin(2*g)-.002697*Math.cos(3*g)+.00148*Math.sin(3*g);const ts=d.getUTCHours()*60+d.getUTCMinutes()+d.getUTCSeconds()/60+eq+4*lng,ha=(ts/4-180)*R2;const cz=Math.sin(lat*R2)*Math.sin(dc)+Math.cos(lat*R2)*Math.cos(dc)*Math.cos(ha);return 90-Math.acos(Math.max(-1,Math.min(1,cz)))/R2;}
+// ---- формати
+const fKm=m=>m>=10000?Math.round(m/1000)+" km":m>=1000?(m/1000).toFixed(1).replace(".",",")+" km":Math.max(0,Math.round(m/10)*10)+" m";
+const fDur=s=>{const h=Math.floor(s/3600),m=Math.round(s%3600/60);return h?h+T(" ч "," h ")+m+T(" мин"," min"):m+T(" мин"," min");};
+const fClock=d=>String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0");
+// ---- маневри
+function manTxt(st){const m=st.mod||"",dir={right:T("десно","right"),left:T("лево","left"),"slight right":T("благо десно","slight right"),"slight left":T("благо лево","slight left"),"sharp right":T("остро десно","sharp right"),"sharp left":T("остро лево","sharp left"),straight:T("право","straight"),uturn:T("полукруг","U-turn")}[m]||"";
+ switch(st.type){case"depart":return T("Тргни","Start");case"arrive":return T("Пристигнуваш","You arrive");case"roundabout":case"rotary":case"roundabout turn":return T("Кружен тек, ","Roundabout, ")+(st.exit?st.exit+T(". излез",". exit"):T("излез","exit"));case"merge":return T("Приклучи се ","Merge ")+dir;case"fork":return T("На разделба ","Keep ")+dir;case"on ramp":case"off ramp":return T("Излез ","Ramp ")+dir;case"end of road":return T("На крајот на патот ","At the end turn ")+dir;case"continue":case"new name":return m==="straight"||!m?T("Продолжи право","Continue straight"):T("Продолжи ","Continue ")+dir;default:return m==="straight"?T("Продолжи право","Continue straight"):(m==="uturn"?T("Направи полукруг","Make a U-turn"):T("Сврти ","Turn ")+dir);}}
+function manIco(st,sz){const m=st.type==="arrive"?"arrive":(st.type==="roundabout"||st.type==="rotary"||st.type==="roundabout turn")?"round":(st.mod||"straight");const sw='stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"';
+ const P={straight:'<path d="M24 42V8M12 20l12-12 12 12" '+sw+'/>',right:'<path d="M14 42V24q0-8 8-8h18M32 8l8 8-8 8" '+sw+'/>',left:'<path d="M34 42V24q0-8-8-8H8M16 8l-8 8 8 8" '+sw+'/>',"slight right":'<path d="M18 42V26L36 10M26 9h11v11" '+sw+'/>',"slight left":'<path d="M30 42V26L12 10M22 9H11v11" '+sw+'/>',"sharp right":'<path d="M16 8v22l20 12M36 30v12H24" '+sw+'/>',"sharp left":'<path d="M32 8v22L12 42M12 30v12h12" '+sw+'/>',uturn:'<path d="M32 42V18a8 8 0 0 0-16 0v24M24 34l-8 8-8-8" '+sw+'/>',round:'<path d="M24 43v-9a11 11 0 1 1 10.4-14.6" '+sw+'/><path d="M37 10l-2 9-8.6-2.6" '+sw+'/>',arrive:'<path d="M14 42V8M14 9h20l-5 7 5 7H14" '+sw+'/>'};
+ return '<svg viewBox="0 0 48 48" width="'+(sz||48)+'" height="'+(sz||48)+'" aria-hidden="true">'+(P[m]||P.straight)+'</svg>';}
+// ---- тема
+function wantTheme(){if(NV.thMode!=="auto")return NV.thMode;const r=NV.ride;let ll=r&&r.pos?r.pos:(NV.pts[0]&&NV.pts[0].ll)||[21.33,41.03];const night=sunEl(ll[1],ll[0],new Date())<-2;return(night||(r&&r.inTun))?"night":"day";}
+function applyTheme(force){const th=wantTheme();if(th===NV.th&&!force)return;NV.th=th;const x=$("nvX");if(x)x.dataset.th=th;recolor();const b=$("nvTh");if(b)b.innerHTML=thLbl();}
+function thLbl(){return {auto:"◐ "+T("Авто","Auto"),day:"☀ "+T("Ден","Day"),night:"☾ "+T("Ноќ","Night")}[NV.thMode];}
+function recolor(){const m=NV.map;if(!m||!m.getStyle())return;const p=PAL[(NV.th||"day")+(document.documentElement.classList.contains("pink")?"P":"")];(m.getStyle().layers||[]).forEach(l=>{const id=l.id.toLowerCase(),sp=(k,v)=>{try{m.setPaintProperty(l.id,k,v)}catch(e){}};
+ if(id.indexOf("nv-")===0){if(id==="nv-route")sp("line-color",p.route);else if(id==="nv-route-cas")sp("line-color",p.rcas);else if(id==="nv-done")sp("line-color",p.done);return;}
+ if(l.type==="background")sp("background-color",p.bg);
+ else if(l.type==="fill"){if(/water|ocean|lake|sea/.test(id))sp("fill-color",p.water);else if(/build/.test(id))sp("fill-color",p.bld);else if(/park|wood|grass|forest|landcover|green|farm|meadow|scrub|wetland/.test(id))sp("fill-color",p.green);else sp("fill-color",p.bg);try{m.setPaintProperty(l.id,"fill-outline-color","rgba(0,0,0,0)")}catch(e){}}
+ else if(l.type==="line"){if(/water|river|stream|canal|ferry|ditch/.test(id))sp("line-color",p.water);else if(/boundary|admin/.test(id))sp("line-color",p.bound);else if(/casing|outline/.test(id))sp("line-color",p.cas);else if(/rail/.test(id))sp("line-color",p.cas);else sp("line-color",p.road);}
+ else if(l.type==="symbol"){sp("text-color",p.txt);sp("text-halo-color",p.halo);}
+ else if(l.type==="fill-extrusion")sp("fill-extrusion-color",p.bld);});}
+// ---- UI
+function shell(){let x=$("nvX");if(x)return x;x=document.createElement("div");x.id="nvX";x.className="nvx";x.dataset.th="day";
+ x.innerHTML='<div class="nvmap" id="nvMap"></div><div class="nvmsg" id="nvMsg" hidden></div>'
+ +'<div class="nvtop" id="nvTop"><button type="button" class="nvic" id="nvClose" aria-label="'+T("Затвори","Close")+'">✕</button><div class="nvtt"><b>'+T("Тура и навигација","Trip & navigation")+'</b><small id="nvBike"></small></div><button type="button" class="nvpill" id="nvTh"></button></div>'
+ +'<div class="nvsheet" id="nvSheet"><div class="nvgrab"></div><div class="nvpts" id="nvPts"></div><div class="nvres" id="nvRes"></div><div class="nvstats" id="nvStats"></div><div class="nvfuel" id="nvFuel"></div>'
+ +'<div class="nvbtns" id="nvBtns"><button type="button" class="nvgo" id="nvGo">'+T("ПАЛИ","START")+'</button><div class="nvext"><a class="nvgm" id="nvGm" target="_blank" rel="noopener">'+T("Отвори во Google Maps","Open in Google Maps")+'</a><a class="nvgm" id="nvWz" target="_blank" rel="noopener">Waze</a></div><div class="nvsml"><button type="button" class="nvln" id="nvSave">★ '+T("Зачувај ја турата","Save trip")+'</button><button type="button" class="nvln" id="nvSim">▶ '+T("Пробно возење","Test ride")+'</button></div></div>'
+ +'<div class="nvhint" id="nvHint">'+T("Допри на мапата за да ја избереш целта. Секој следен допир додава попатна точка.","Tap the map to pick the destination. Each next tap adds a stop.")+'</div><div class="nvattr">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> · OpenFreeMap · OSRM</div></div>'
+ +'<div class="nvban" id="nvBan" hidden><div class="nvbi" id="nvBi"></div><div class="nvbt"><b id="nvBd"></b><span id="nvBn"></span></div></div><div class="nvnext" id="nvNext" hidden></div>'
+ +'<div class="nvbar" id="nvBar" hidden><div class="nvsp"><b id="nvSp">0</b><small>km/h</small></div><div class="nvbc"><b id="nvRem">–</b><small id="nvRemL"></small></div><div class="nvbc"><b id="nvEta">–</b><small>'+T("пристигнување","arrival")+'</small></div><div class="nvfb"><div class="nvfl"><span id="nvFl"></span><span id="nvFk"></span></div><div class="nvft"><i id="nvFi"></i></div></div></div>'
+ +'<div class="nvrc" id="nvRc" hidden><button type="button" class="nvic" id="nvEnd" aria-label="'+T("Крај","End")+'">✕</button><button type="button" class="nvic" id="nvVo" aria-label="'+T("Глас","Voice")+'">🔊</button><button type="button" class="nvic" id="nvCtr" aria-label="'+T("Центрирај","Recenter")+'">◎</button></div>'
+ +'<div class="nvsum" id="nvSum" hidden></div>';
+ document.body.appendChild(x);
+ $("nvClose").onclick=navClose;$("nvTh").onclick=()=>{NV.thMode={auto:"day",day:"night",night:"auto"}[NV.thMode];try{localStorage.setItem("sm-nav-th",NV.thMode)}catch(e){}applyTheme(true);};
+ $("nvGo").onclick=()=>rideStart(false);$("nvSim").onclick=()=>rideStart(true);$("nvSave").onclick=saveTrip;$("nvEnd").onclick=()=>{if(confirm(T("Да ја завршам навигацијата?","End navigation?")))rideEnd(true)};$("nvVo").onclick=()=>{const r=NV.ride;if(!r)return;r.vo=!r.vo;$("nvVo").textContent=r.vo?"🔊":"🔇";try{localStorage.setItem("sm-nav-vo",r.vo?"1":"0")}catch(e){};if(!r.vo)try{speechSynthesis.cancel()}catch(e){}};
+ $("nvCtr").onclick=()=>{if(NV.ride){NV.ride.free=false;follow(true)}};
+ document.addEventListener("visibilitychange",()=>{if(NV.ride&&document.visibilityState==="visible")wake();});
+ return x;}
+function navOpen(P){P=P||(typeof list!=="undefined"&&list[mi])||null;NV.P=P;NV.spec=nvSpec(P);const x=shell();x.classList.add("on");document.documentElement.classList.add("nvlock");NV.on=true;
+ $("nvBike").textContent=P?nm(P.name)+(ME&&ME.owner?" · "+ME.owner:""):"";NV.thMode=NV.thMode||"auto";applyTheme(true);renderPts();stats();
+ if(!NV.map){msg(T("Мапата се вчитува…","Loading map…"));loadML().then(ml=>initMap(ml)).catch(()=>msg(T("Мапата не може да се вчита – провери ја интернет врската.","The map could not load – check your connection."),1));}
+ else setTimeout(()=>NV.map.resize(),50);
+ if(!NV.pts[0])myLoc(true);}
+function navClose(){if(NV.ride){if(!confirm(T("Да ја завршам навигацијата?","End navigation?")))return;rideEnd(false);}const x=$("nvX");if(x)x.classList.remove("on");document.documentElement.classList.remove("nvlock");NV.on=false;}
+function msg(t,err){const m=$("nvMsg");if(!m)return;if(!t){m.hidden=true;return}m.hidden=false;m.className="nvmsg"+(err?" err":"");m.textContent=t;}
+function initMap(ml){if(!document.createElement("canvas").getContext("webgl2")){msg(T("Овој телефон/прелистувач не може да ја прикаже мапата – користи „Отвори во Google Maps“.","This device/browser can't show the map – use “Open in Google Maps”."),1);return}const c0=(NV.pts[0]&&NV.pts[0].ll)||[21.33,41.03];
+ NV.map=new ml.Map({container:"nvMap",style:NV_STYLE,center:c0,zoom:9,attributionControl:false,pitchWithRotate:false,dragRotate:false});
+ NV.map.on("load",()=>{msg("");NV.map.addSource("nv-route",{type:"geojson",data:{type:"FeatureCollection",features:[]}});NV.map.addSource("nv-done",{type:"geojson",data:{type:"FeatureCollection",features:[]}});
+  NV.map.addLayer({id:"nv-route-cas",type:"line",source:"nv-route",layout:{"line-cap":"round","line-join":"round"},paint:{"line-width":["interpolate",["linear"],["zoom"],8,6,16,16],"line-color":"#fff"}});
+  NV.map.addLayer({id:"nv-route",type:"line",source:"nv-route",layout:{"line-cap":"round","line-join":"round"},paint:{"line-width":["interpolate",["linear"],["zoom"],8,3.5,16,10],"line-color":"#3B6D11"}});
+  NV.map.addLayer({id:"nv-done",type:"line",source:"nv-done",layout:{"line-cap":"round","line-join":"round"},paint:{"line-width":["interpolate",["linear"],["zoom"],8,3.5,16,10],"line-color":"#aaa"}});
+  recolor();drawRoute();markers();if(NV.route)fit();});
+ NV.map.on("error",e=>{if(!NV.map.loaded())msg(T("Мапата не може да се вчита – провери ја интернет врската.","The map could not load – check your connection."),1);});
+ NV.map.on("click",e=>{if(NV.ride)return;const ll=[e.lngLat.lng,e.lngLat.lat],p={n:T("Точка на мапа","Map point"),ll};if(!NV.pts[0])NV.pts[0]=p;else if(!NV.pts[NV.pts.length-1])NV.pts[NV.pts.length-1]=p;else NV.pts.splice(NV.pts.length-1,0,p);revName(p);renderPts();route();});
+ NV.map.on("dragstart",()=>{if(NV.ride)NV.ride.free=true;});}
+function revName(p){if(!p||!p.ll)return;const near=Object.keys(TOWNS).map(k=>[k,hav(p.ll,[TOWNS[k][1],TOWNS[k][0]])]).sort((a,b)=>a[1]-b[1])[0];if(near&&near[1]<6000)p.n=(near[1]<1500?"":T("кај ","near "))+near[0];}
+function renderPts(){const b=$("nvPts");if(!b)return;const n=NV.pts.length;
+ b.innerHTML=NV.pts.map((p,i)=>{const role=i===0?T("Од","From"):i===n-1?T("До","To"):T("Преку","Via");return '<div class="nvpt" data-i="'+i+'"><span class="nvdot '+(i===0?"s":i===n-1?"e":"v")+'">'+(i>0&&i<n-1?i:"")+'</span><label><small>'+role+'</small><input type="text" data-i="'+i+'" value="'+esc(p?p.n:"")+'" placeholder="'+(i===0?T("Моја локација или место","My location or a place"):T("Место, адреса…","Place, address…"))+'" autocomplete="off" enterkeyhint="search"></label>'+(i===0?'<button type="button" class="nvic sm" data-loc="1" aria-label="'+T("Моја локација","My location")+'">◎</button>':'')+((i>0&&i<n-1)||(i===n-1&&n>2)?'<button type="button" class="nvic sm" data-del="'+i+'" aria-label="'+T("Отстрани","Remove")+'">✕</button>':'')+'</div>';}).join("")
+ +'<div class="nvlist" id="nvList" hidden></div><div class="nvptb"><button type="button" class="nvln" id="nvAdd">＋ '+T("Попатна точка","Add a stop")+'</button><button type="button" class="nvln" id="nvRev">⇅ '+T("Замени","Swap")+'</button></div>';
+ b.querySelectorAll("input").forEach(inp=>{inp.addEventListener("focus",()=>{inp.select();suggest(inp)});inp.addEventListener("input",()=>suggest(inp));inp.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();suggest(inp,true)}});});
+ b.querySelectorAll("[data-del]").forEach(x=>x.onclick=()=>{NV.pts.splice(+x.dataset.del,1);renderPts();route();});
+ b.querySelectorAll("[data-loc]").forEach(x=>x.onclick=()=>myLoc(false));
+ $("nvAdd").onclick=()=>{NV.pts.splice(NV.pts.length-1,0,null);renderPts();const ii=$("nvPts").querySelectorAll("input");ii[ii.length-2].focus();};
+ $("nvRev").onclick=()=>{NV.pts.reverse();renderPts();route();};
+ const hn=$("nvHint");if(hn)hn.hidden=!!(NV.pts[n-1]&&NV.pts[0]);}
+let sgT=0;
+function suggest(inp,go){const i=+inp.dataset.i,q=inp.value.trim(),L1=$("nvList");L1.dataset.i=i;const ql=q.toLowerCase();
+ const tw=Object.keys(TOWNS).filter(k=>!ql||k.toLowerCase().indexOf(ql)===0||(L==="en"&&nm(k).toLowerCase().indexOf(ql)===0)).sort((a,b)=>a.localeCompare(b,"mk")).slice(0,q?6:8).map(k=>({n:k,ll:[TOWNS[k][1],TOWNS[k][0]]}));
+ const show=(arr,more)=>{inp.parentNode.parentNode.after(L1);L1.hidden=!arr.length&&!more;L1.innerHTML=arr.map((r,j)=>'<button type="button" class="nvli" data-j="'+j+'">'+esc(r.n)+(r.s?'<small>'+esc(r.s)+'</small>':'')+'</button>').join("")+(more?'<div class="nvli dim">'+more+'</div>':'');L1.querySelectorAll("[data-j]").forEach(x=>x.onmousedown=x.ontouchstart=e=>{e.preventDefault();const r=arr[+x.dataset.j];NV.pts[i]={n:r.n,ll:r.ll};L1.hidden=true;renderPts();route();if(NV.map)NV.map.flyTo({center:r.ll,zoom:Math.max(NV.map.getZoom(),10)});});};
+ show(tw,q.length>=3&&!go?T("Enter за пребарување на адреса…","Press Enter to search addresses…"):"");inp.onblur=()=>setTimeout(()=>{L1.hidden=true;inp.value=NV.pts[i]?NV.pts[i].n:""},180);
+ if(go&&q.length>=2){clearTimeout(sgT);show(tw,T("Се бара…","Searching…"));fetch(NV_NOMI+"?format=jsonv2&limit=6&accept-language="+(L==="en"?"en":"mk")+"&countrycodes=mk,rs,al,gr,bg,xk,me&q="+encodeURIComponent(q)).then(r=>r.json()).then(js=>{const arr=tw.concat((js||[]).map(o=>({n:(o.name||o.display_name.split(",")[0]),s:o.display_name.split(",").slice(1,3).join(",").trim(),ll:[+o.lon,+o.lat]})));show(arr,arr.length?"":T("Нема резултат.","No results."));}).catch(()=>show(tw,T("Нема врска за пребарување.","No connection for search.")));}}
+function myLoc(silent){if(!navigator.geolocation){if(!silent)gToast(T("Телефонот не дава локација.","Location not available."),2500);return}navigator.geolocation.getCurrentPosition(p=>{NV.pts[0]={n:T("Моја локација","My location"),ll:[p.coords.longitude,p.coords.latitude]};renderPts();route();if(NV.map)NV.map.flyTo({center:NV.pts[0].ll,zoom:11});},()=>{if(!silent)gToast(T("Дозволи пристап до локацијата.","Allow location access."),3000);},{enableHighAccuracy:true,timeout:8000,maximumAge:60000});}
+// ---- рута
+function route(from){const pts=NV.pts.filter(Boolean);if(pts.length<2){NV.route=null;drawRoute();markers();stats();return Promise.resolve();}
+ const list2=from?[{ll:from}].concat(pts.filter(p=>p.s===undefined||p.s>NV.ride.s).slice(1)):pts;const q=list2.map(p=>p.ll[0].toFixed(6)+","+p.ll[1].toFixed(6)).join(";");const tk=++NV.busy;if(!from)stats(true);
+ return fetch(NV_OSRM+q+"?overview=full&geometries=geojson&steps=true&continue_straight=false").then(r=>r.json()).then(js=>{if(tk!==NV.busy)return;if(!js.routes||!js.routes[0])throw 0;build(js.routes[0]);drawRoute();markers();stats();if(!from)fit();}).catch(()=>{if(tk!==NV.busy)return;if(!from){NV.route=null;stats();msg(T("Рутата не може да се пресмета – провери ја врската или избери друго место.","Route could not be calculated – check the connection or pick another place."),1);setTimeout(()=>msg(""),4000);}});}
+function build(rt){const c=rt.geometry.coordinates,cum=[0];for(let i=1;i<c.length;i++)cum.push(cum[i-1]+hav(c[i-1],c[i]));const R={coords:c,cum,dist:cum[cum.length-1]||rt.distance,dur:rt.duration,steps:[],tun:[]};NV.route=R;let k=0;
+ (rt.legs||[]).forEach(lg=>(lg.steps||[]).forEach(st=>{const m=st.maneuver||{};k=nearestIdx(m.location||c[k],k);const at=cum[k];R.steps.push({type:m.type,mod:m.modifier,exit:m.exit,name:st.name||st.ref||"",at,len:st.distance});
+  const ix=st.intersections||[];ix.forEach((it,j)=>{if((it.classes||[]).indexOf("tunnel")>-1){const a=cum[nearestIdx(it.location,k)];const nx=ix[j+1]?cum[nearestIdx(ix[j+1].location,k)]:at+st.distance;R.tun.push([a,Math.max(a+20,nx)]);}});}));
+ const sp=NV.spec;R.fuel=[];if(sp&&!sp.el&&sp.range){let n=1;while(R.dist/1000>sp.range*.85*n&&n<6){R.fuel.push(sp.range*800*n);n++;}}}
+function drawRoute(){if(!NV.map||!NV.map.getSource("nv-route"))return;NV.map.getSource("nv-route").setData(NV.route?{type:"Feature",geometry:{type:"LineString",coordinates:NV.route.coords}}:{type:"FeatureCollection",features:[]});NV.map.getSource("nv-done").setData({type:"FeatureCollection",features:[]});}
+function mkEl(cls,html){const e=document.createElement("div");e.className="nvmk "+cls;e.innerHTML=html||"";return e;}
+function markers(){if(!NV.map||!NV.ml)return;NV.mk.forEach(m=>m.remove());NV.mk=[];const n=NV.pts.length;NV.pts.forEach((p,i)=>{if(!p)return;NV.mk.push(new NV.ml.Marker({element:mkEl(i===0?"s":i===n-1?"e":"v",i===n-1?"⚑":(i>0?String(i):""))}).setLngLat(p.ll).addTo(NV.map));});
+ if(NV.route)(NV.route.fuel||[]).forEach(s=>NV.mk.push(new NV.ml.Marker({element:mkEl("f","⛽")}).setLngLat(along(s).p).addTo(NV.map)));}
+function fit(){if(!NV.map||!NV.route)return;const c=NV.route.coords;let a=[180,90,-180,-90];c.forEach(p=>{a=[Math.min(a[0],p[0]),Math.min(a[1],p[1]),Math.max(a[2],p[0]),Math.max(a[3],p[1])]});const wide=window.innerWidth>=900;NV.map.fitBounds([[a[0],a[1]],[a[2],a[3]]],{padding:wide?{top:90,bottom:60,left:440,right:60}:{top:80,bottom:Math.round(window.innerHeight*.5),left:40,right:40},duration:600});}
+function stats(loading){const s=$("nvStats"),f=$("nvFuel"),R=NV.route,sp=NV.spec||{},ok=!!R;["nvGo","nvSim","nvSave"].forEach(id=>{const b=$(id);if(b)b.disabled=!ok});const gm=$("nvGm"),wz=$("nvWz");
+ if(!s)return;if(loading){s.innerHTML='<div class="nvload">'+T("Се пресметува рутата…","Calculating route…")+'</div>';f.innerHTML="";return}
+ if(!R){s.innerHTML="";f.innerHTML="";[gm,wz].forEach(a=>a&&a.removeAttribute("href"));return}
+ const km=R.dist/1000,lt=sp.el?0:km*sp.l/100,pr=(ME&&ME.fuel)||82;
+ s.innerHTML='<div><small>'+T("Должина","Distance")+'</small><b>'+fKm(R.dist)+'</b></div><div><small>'+T("Време","Time")+'</small><b>'+fDur(R.dur)+'</b></div>'+(sp.el?'<div><small>'+T("Струја","Energy")+'</small><b>'+(km*3.5/100).toFixed(1)+' kWh</b></div>':'<div><small>'+T("Гориво","Fuel")+'</small><b>'+lt.toFixed(1).replace(".",",")+T(" л"," l")+'</b></div><div><small>'+T("Цена","Cost")+'</small><b>≈ '+Math.round(lt*pr).toLocaleString("mk-MK")+T(" ден"," MKD")+'</b></div>');
+ f.innerHTML=sp.el?(km>60?'<span class="w">⚡ '+T("Подолга тура – планирај полнење.","Longer trip – plan charging.")+'</span>':''):(R.fuel.length?'<span class="w">⛽ '+T("Точење околу "+Math.round(R.fuel[0]/1000)+" km – резервоарот стига до ≈"+Math.round(sp.range)+" km","Refuel around km "+Math.round(R.fuel[0]/1000)+" – the tank lasts ≈"+Math.round(sp.range)+" km")+'</span>':'<span>✓ '+T("Резервоарот е доволен (≈"+Math.round(sp.range)+" km)","One tank is enough (≈"+Math.round(sp.range)+" km)")+'</span>');
+ const pts=NV.pts.filter(Boolean),ll=p=>p.ll[1].toFixed(6)+","+p.ll[0].toFixed(6),mid=pts.slice(1,-1);
+ if(gm)gm.href="https://www.google.com/maps/dir/?api=1&origin="+ll(pts[0])+"&destination="+ll(pts[pts.length-1])+(mid.length?"&waypoints="+mid.map(ll).join("|"):"")+"&travelmode=driving";
+ if(wz)wz.href="https://waze.com/ul?ll="+ll(pts[pts.length-1])+"&navigate=yes";}
+function tripName(){const p=NV.pts.filter(Boolean);return p.length>1?p[0].n.replace(/^(кај |near )/,"")+" → "+p[p.length-1].n.replace(/^(кај |near )/,""):"";}
+function saveTrip(){if(!NV.route)return;const n=tripName(),k=Math.round(NV.route.dist/1000);try{const t=JSON.parse(localStorage.getItem("sm-trips")||"[]").filter(x=>x[0]!==n);t.unshift([n,k]);localStorage.setItem("sm-trips",JSON.stringify(t.slice(0,6)));}catch(e){}gToast("★ "+T("Турата е зачувана во „Колку чини турата?“","Trip saved in “Trip fuel cost”"),2600);}
+// ---- возење
+let wl=null;function wake(){try{if(navigator.wakeLock)navigator.wakeLock.request("screen").then(l=>{wl=l}).catch(()=>{})}catch(e){}}
+function say(t){const r=NV.ride;if(!r||!r.vo||!window.speechSynthesis)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=L==="en"?"en-GB":"mk-MK";const vs=speechSynthesis.getVoices(),v=vs.find(v=>/^mk/i.test(v.lang))||(L==="en"?null:vs.find(v=>/^(sr|bg|hr)/i.test(v.lang)));if(v)u.voice=v;u.rate=1;speechSynthesis.speak(u);}catch(e){}}
+function rideStart(sim){if(!NV.route)return;let vo=true;try{vo=localStorage.getItem("sm-nav-vo")!=="0"}catch(e){}
+ NV.ride={sim,s:0,i:0,pos:NV.route.coords[0],spd:0,max:0,t0:Date.now(),last:Date.now(),odo:0,off:0,rr:0,said:{},vo,inTun:false,tunN:0,free:false,hd:0,step:0};
+ $("nvX").classList.add("ride");["nvBan","nvBar","nvRc","nvNext"].forEach(id=>$(id).hidden=false);$("nvSheet").hidden=true;$("nvVo").textContent=vo?"🔊":"🔇";$("nvSum").hidden=true;
+ NV.pts.forEach(p=>{if(p)p.s=snap(p.ll,0).s});wake();
+ if(NV.map){NV.map.setPitch(50);NV.map.setMinZoom(5)}
+ if(sim){const r=NV.ride;r.tm=setInterval(()=>{const v=(70+20*Math.sin(r.s/900))/3.6;r.s=Math.min(NV.route.dist,r.s+v*7);const a=along(r.s);tick({ll:a.p,spd:v,acc:5,sim:1});},1000);}
+ else if(navigator.geolocation){NV.ride.wid=navigator.geolocation.watchPosition(p=>tick({ll:[p.coords.longitude,p.coords.latitude],spd:p.coords.speed,acc:p.coords.accuracy,hd:p.coords.heading}),()=>msg(T("Нема GPS сигнал…","No GPS signal…")),{enableHighAccuracy:true,maximumAge:1000,timeout:15000});
+  NV.ride.dr=setInterval(deadReckon,1000);}
+ tick({ll:NV.route.coords[0],spd:0,acc:5,init:1});say(T("Тргнуваме. ","Let's go. ")+manTxt(NV.route.steps[1]||NV.route.steps[0]));}
+function deadReckon(){const r=NV.ride;if(!r||r.sim)return;const dt=(Date.now()-r.last)/1000;if(dt>3&&dt<90&&r.spd>2){r.s=Math.min(NV.route.dist,r.s+r.spd);const a=along(r.s);r.pos=a.p;r.i=a.i;ui();msg(r.inTun?"":T("Слаб GPS – продолжувам по рутата","Weak GPS – following the route"));}}
+function tick(g){const r=NV.ride,R=NV.route;if(!r)return;const now=Date.now(),dt=Math.max(.2,(now-r.last)/1000);
+ let sn=g.sim?{d:0,i:along(r.s).i,s:r.s}:snap(g.ll,r.i,400);if(!g.sim&&sn.d>200)sn=snap(g.ll,0);
+ if(!g.sim&&!g.init){const prev=r.pos;r.odo+=Math.min(hav(prev,g.ll),200);let v=g.spd;if(v==null||isNaN(v))v=hav(prev,g.ll)/dt;r.spd=v;r.max=Math.max(r.max,v);
+  if(sn.d>60&&(g.acc||99)<50){r.off++;if(r.off>=3&&now-r.rr>20000){r.rr=now;r.off=0;msg(T("Нова рута…","Re-routing…"));route(g.ll).then(()=>{msg("");NV.ride.i=0;NV.ride.s=0;NV.ride.said={};});}}else r.off=0;
+  r.s=sn.s;r.i=sn.i;r.pos=g.ll;msg("");}
+ else if(g.sim){r.odo=r.s;r.spd=g.spd;r.max=Math.max(r.max,g.spd);r.i=sn.i;r.pos=g.ll;}
+ r.last=now;const tun=R.tun.some(t=>r.s>=t[0]-15&&r.s<=t[1]+10);if(tun!==r.inTun){r.tunN++;if(r.tunN>=(tun?1:3)){r.inTun=tun;r.tunN=0;}}else r.tunN=0;
+ ui();if(R.dist-r.s<35&&!g.init)arrive();}
+function ui(){const r=NV.ride,R=NV.route;if(!r)return;applyTheme();
+ let k=R.steps.findIndex(st=>st.at>r.s+8);if(k<0)k=R.steps.length-1;const st=R.steps[k],d=st.at-r.s;r.step=k;
+ $("nvBi").innerHTML=manIco(st,54);$("nvBd").textContent=st.type==="arrive"&&d<60?T("Стигна","Arrived"):fKm(d);$("nvBn").textContent=manTxt(st)+(st.name&&st.type!=="arrive"?" · "+st.name:"");
+ const st2=R.steps[k+1];$("nvNext").innerHTML=st2&&st2.at-st.at<400?T("потоа ","then ")+manIco(st2,22):"";$("nvNext").hidden=!(st2&&st2.at-st.at<400);
+ [[600,"a"],[150,"b"]].forEach(([th,key])=>{const id=k+key;if(d<=th&&d>(key==="b"?20:180)&&!r.said[id]){r.said[id]=1;say((key==="a"?T("За "+(d>=450?"500":Math.round(d/50)*50)+" метри, ","In "+(d>=450?"500":Math.round(d/50)*50)+" metres, "):T("Сега, ","Now, "))+manTxt(st)+(st.name?T(" кон "," onto ")+st.name:""));}});
+ const sp=Math.round(r.spd*3.6);$("nvSp").textContent=sp>0?sp:0;const rem=Math.max(0,R.dist-r.s);$("nvRem").textContent=fKm(rem);$("nvRemL").textContent=T("до цел","to go");
+ const left=R.dur*(rem/R.dist);$("nvEta").textContent=fClock(new Date(Date.now()+left*1000));
+ const s2=NV.spec||{};let fs=(R.fuel||[]).find(x=>x>r.s);if(s2.el){$("nvFl").textContent=T("Батерија","Battery");$("nvFk").textContent="";$("nvFi").style.width="60%";}
+ else if(fs){const dd=fs-r.s;$("nvFl").textContent=T("До точење","Next refuel");$("nvFk").textContent=fKm(dd);$("nvFi").style.width=Math.max(4,Math.min(100,100-dd/(s2.range*800)*100))+"%";$("nvFi").className=dd<15000?"w":"";}
+ else{const used=r.odo/1000,lft=Math.max(0,s2.range-used);$("nvFl").textContent=T("Резервоар","Tank");$("nvFk").textContent="≈ "+Math.round(lft)+" km";$("nvFi").style.width=Math.max(4,lft/s2.range*100)+"%";$("nvFi").className=lft<40?"w":"";}
+ if(NV.map&&NV.map.getSource("nv-done")){const c=R.coords.slice(0,r.i+1).concat([r.pos]);NV.map.getSource("nv-done").setData({type:"Feature",geometry:{type:"LineString",coordinates:c}});}
+ if(!NV.me&&NV.ml&&NV.map){NV.me=new NV.ml.Marker({element:mkEl("me",'<svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><circle cx="20" cy="20" r="17"/><path d="M20 8l9 20-9-5-9 5z"/></svg>'),rotationAlignment:"map"}).setLngLat(r.pos).addTo(NV.map);}
+ const a=along(r.s),b=along(Math.min(R.dist,r.s+40)),hd=hav(a.p,b.p)>3?brg(a.p,b.p):r.hd;r.hd=hd;if(NV.me){NV.me.setLngLat(r.pos);NV.me.setRotation(hd);}follow();}
+function follow(now){const r=NV.ride;if(!r||!NV.map||r.free)return;NV.map.easeTo({center:r.pos,bearing:r.hd,zoom:r.spd*3.6>80?15:16.3,pitch:50,duration:now?400:950,offset:[0,Math.round(window.innerHeight*.18)]});}
+function stopRide(){const r=NV.ride;if(!r)return;clearInterval(r.tm);clearInterval(r.dr);if(r.wid!=null)try{navigator.geolocation.clearWatch(r.wid)}catch(e){}try{wl&&wl.release();wl=null}catch(e){}try{speechSynthesis.cancel()}catch(e){}if(NV.me){NV.me.remove();NV.me=null}}
+function rideEnd(back){stopRide();const x=$("nvX");x.classList.remove("ride");["nvBan","nvBar","nvRc","nvNext"].forEach(id=>$(id).hidden=true);$("nvSheet").hidden=false;$("nvSum").hidden=true;NV.ride=null;msg("");applyTheme(true);if(NV.map){NV.map.setPitch(0);NV.map.setBearing(0);drawRoute();fit();}}
+function arrive(){const r=NV.ride;if(!r||r.done)return;r.done=1;say(T("Пристигна на целта.","You have arrived."));const km=(r.sim?NV.route.dist:r.odo)/1000,dur=(Date.now()-r.t0)/1000,yr=new Date().getFullYear(),key="sm-nav-km-"+((ME&&ME.code)||"g")+"-"+yr;let tot=0;if(!r.sim){try{tot=(+localStorage.getItem(key)||0)+km;localStorage.setItem(key,tot.toFixed(1))}catch(e){}}else{try{tot=(+localStorage.getItem(key)||0)}catch(e){}}
+ stopRide();const sm=$("nvSum");sm.hidden=false;["nvBan","nvBar","nvRc","nvNext"].forEach(id=>$(id).hidden=true);
+ sm.innerHTML='<div class="nvs1">'+(r.sim?T("Пробното возење е завршено","Test ride finished"):T("Турата е завршена","Trip finished"))+'</div><div class="nvs2">'+esc(tripName())+'</div><div class="nvsg"><div><b>'+km.toFixed(1).replace(".",",")+' km</b><small>'+T("возење","ridden")+'</small></div><div><b>'+(s=>{const h=Math.floor(s/3600);return h+":"+String(Math.round(s%3600/60)).padStart(2,"0")})(r.sim?NV.route.dur:dur)+'</b><small>'+T("време","time")+'</small></div><div><b>'+Math.round(r.max*3.6)+'</b><small>'+T("макс км/ч","max km/h")+'</small></div><div><b>'+Math.round(tot).toLocaleString("mk-MK")+'</b><small>'+T("км оваа година","km this year")+'</small></div></div><div class="nvsb"><button type="button" class="nvgo" id="nvShare">'+T("Сподели","Share")+'</button><button type="button" class="nvln" id="nvBack">'+T("Назад на мапата","Back to the map")+'</button></div>';
+ $("nvBack").onclick=()=>rideEnd(true);$("nvShare").onclick=()=>{const t=T("Возев ","I rode ")+tripName()+" – "+km.toFixed(0)+" km 🏍 #МојаГаража";const u=typeof SITE_URL!=="undefined"?SITE_URL:location.href.split("?")[0];if(navigator.share)navigator.share({text:t,url:u}).catch(()=>{});else{try{navigator.clipboard.writeText(t+" "+u)}catch(e){}gToast(T("Текстот е копиран.","Text copied."),2000)}};}
+window.navOpen=navOpen;if(/navdebug/.test(location.search))window.__nv=NV;
+document.addEventListener("click",e=>{const b=e.target.closest("[data-nav]");if(b){e.preventDefault();try{gModalClose()}catch(x){}navOpen();}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&NV.on&&!NV.ride){const l=$("nvList");if(l&&!l.hidden)l.hidden=true;else navClose();}});
 })();
 
 texts();build(false);refresh();
