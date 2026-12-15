@@ -1925,6 +1925,8 @@ html.nvlock .gmod{z-index:10065!important}
 @media (max-width:899px){.nvsheet.min>*:not(.nvgrab){display:none!important}.nvsheet.min{max-height:none;height:auto}.nvsheet.min .nvgrab{margin-bottom:0!important}
 .nvpeek{display:none;flex-direction:column;align-items:center;gap:1px;white-space:normal!important}.nvsheet.min .nvpeek{display:flex!important;padding:6px 12px 4px!important}
 .nvpeek .pk1{font-size:11px;font-weight:700;color:var(--t2);letter-spacing:.04em;text-transform:uppercase}.nvpeek b{font-size:15px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.nvpeek .pk2{font-size:12px;color:var(--t2)}}
+.nvptb .nvrst{margin-left:auto;color:#B23A1E}
+.nvptb .nvrst[hidden]{display:none}
 /* ♀ pink nav */
 html.pink .nvx{--bg:#FDF2FA;--tx:#4A0B3C;--t2:#B0158F;--ln:#F2CDE8;--ac:#B0158F;--ban:#7A0E63;--banS:#FFC2F0;--fill:#FBE4F5;--bar:#F5E0EF}
 html.pink .nvx[data-th=night]{--bg:#130F12;--pn:#1A1519;--tx:#FDE6F7;--t2:#C997B9;--ln:#3A2434;--ac:#FF4FE0;--ban:#2A1024;--banT:#FDE6F7;--banS:#C997B9;--fill:#281A24;--bar:#2F232B}
@@ -3042,11 +3044,11 @@ window._avS=avStylize;
 })();
 let instEv=null;const isApp=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;const isIOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
 addEventListener("beforeinstallprompt",e=>{e.preventDefault();instEv=e;instShow();});addEventListener("appinstalled",()=>{instEv=null;instShow();});
-let instAsked=false;function instAsk(){if(instAsked||!ME||isApp()||!(instEv||isIOS)||AW()>820||MYG[ME.code])return;try{if(localStorage.getItem("sm-instask"))return;}catch(e){}instAsked=true;
+let instAsked=false;function instAsk(){if(instAsked||!ME||isApp()||!(instEv||isIOS)||MYG[ME.code])return;const PC=AW()>820&&!isIOS;try{if(localStorage.getItem("sm-instask"))return;}catch(e){}instAsked=true;
  setTimeout(()=>{if(!ME||document.querySelector(".gmod.on"))return;try{localStorage.setItem("sm-instask","1")}catch(e){}
-  gModal('<h3>📲 '+tx("Моја гаража на телефон","My garage on your phone")+'</h3><p>'+tx("Додај ја гаражата на почетниот екран. Следниот пат ја отвораш со еден допир – кодот е запамтен, само притиснеш OK.","Add the garage to your home screen. Next time open it with one tap, no card or code.")+'</p><button type="button" class="btn pri" id="instYes" style="width:100%;min-height:50px;font-size:17px">'+tx("📲 Додај ја иконата","📲 Add the icon")+'</button><button type="button" class="mforget" id="instNo" style="display:block;margin:10px auto 0">'+tx("Не сега","Not now")+'</button>');
+  gModal('<h3>'+(PC?'🖥 '+tx("Моја гаража на компјутер","My garage on your computer"):'📲 '+tx("Моја гаража на телефон","My garage on your phone"))+'</h3><p>'+(PC?tx("Додај ја иконата на работната површина (desktop). Гаражата ќе се отвора како посебна апликација, со еден клик – кодот е запамтен, само притиснеш OK.","Add the icon to your desktop. The garage opens as its own app with one click, no code needed."):tx("Додај ја гаражата на почетниот екран. Следниот пат ја отвораш со еден допир – кодот е запамтен, само притиснеш OK.","Add the garage to your home screen. Next time open it with one tap, no card or code."))+'</p><button type="button" class="btn pri" id="instYes" style="width:100%;min-height:50px;font-size:17px">'+(PC?tx("🖥 Додај икона на desktop","🖥 Add a desktop icon"):tx("📲 Додај ја иконата","📲 Add the icon"))+'</button><button type="button" class="mforget" id="instNo" style="display:block;margin:10px auto 0">'+tx("Не сега","Not now")+'</button>');
   $("instNo").onclick=gModalClose;$("instYes").onclick=()=>{gModalClose();$("mpInst").click();};},3000);}
-function instShow(){instAsk();const b=$("mpInst");if(b)b.hidden=isApp()||!(instEv||isIOS)||AW()>820;}
+function instShow(){instAsk();const b=$("mpInst");if(b)b.hidden=isApp()||!(instEv||isIOS);}
 $("mpInst").onclick=async()=>{if(ME&&ME.code&&!MYG[ME.code]){try{localStorage.setItem("sm-mycode",ME.code)}catch(e){}$("myKey").classList.add("rem");}
  if(instEv){instEv.prompt();try{await instEv.userChoice}catch(e){}instEv=null;instShow();return;}
  gModal('<h3>'+tx("Моја гаража на телефон","My garage on your phone")+'</h3><p>'+tx("1. Притисни <b>Сподели</b> <span style=\"font-size:18px\">⬆️</span> долу во Safari.<br>2. Избери <b>Додај на почетен екран</b>.<br>3. Притисни <b>Додај</b>.<br><br>Иконата „Моја гаража“ ќе ти биде на телефонот и ќе отвораш со еден допир – кодот е запамтен, само притиснеш OK.","1. Tap <b>Share</b> ⬆️ in Safari.<br>2. Choose <b>Add to Home Screen</b>.<br>3. Tap <b>Add</b>.<br><br>The “My garage” icon will open your garage directly, no code needed.")+'</p>');};
@@ -3575,14 +3577,16 @@ function initMap(ml){if(!document.createElement("canvas").getContext("webgl2")){
 function revName(p){if(!p||!p.ll)return;const near=Object.keys(TOWNS).map(k=>[k,hav(p.ll,[TOWNS[k][1],TOWNS[k][0]])]).sort((a,b)=>a[1]-b[1])[0];if(near&&near[1]<6000)p.n=(near[1]<1500?"":T("кај ","near "))+near[0];}
 function sheetMin(on){const sh=$("nvSheet");if(!sh||window.innerWidth>=900)return;sh.classList.toggle("min",!!on);peek();}
 function peek(){const p=$("nvPeek");if(!p)return;const R=NV.route;p.innerHTML=R?'<span class="pk1">▲ '+T("Твоја тура","Your trip")+'</span><b>'+esc(tripName())+'</b><span class="pk2">'+fKm(R.dist)+" · "+fDur(R.dur)+'</span>':'<span class="pk1">▲</span><b>🧭 '+T("Креирај тура – допри тука","Create a trip – tap here")+'</b>';}
+function tripReset(){if(NV.ride)return;const me=NV.pts[0]&&NV.pts[0].n===T("Моја локација","My location")?NV.pts[0]:null;NV.pts=[me,null];NV.route=null;NV.st=[];NV.vw=[];NV.osmCam=[];NV.wx=null;camMerge();stSet();wxMarks();drawRoute();markers();renderPts();stats();if(NV.pop){NV.pop.remove();NV.pop=null}msg("");if(!me)myLoc(true);else if(NV.map)NV.map.flyTo({center:me.ll,zoom:11});gToast(T("Турата е ресетирана – избери нова цел.","Trip reset – pick a new destination."),2500);}
 function renderPts(){const b=$("nvPts");if(!b)return;const n=NV.pts.length;
  b.innerHTML=NV.pts.map((p,i)=>{const role=i===0?T("Од","From"):i===n-1?T("До","To"):T("Преку","Via");return '<div class="nvpt" data-i="'+i+'"><span class="nvdot '+(i===0?"s":i===n-1?"e":"v")+'">'+(i>0&&i<n-1?i:"")+'</span><label><small>'+role+'</small><input type="text" data-i="'+i+'" value="'+esc(p?p.n:"")+'" placeholder="'+(i===0?T("Моја локација или место","My location or a place"):T("Место, адреса…","Place, address…"))+'" autocomplete="off" enterkeyhint="search"></label>'+(i===0?'<button type="button" class="nvic sm" data-loc="1" aria-label="'+T("Моја локација","My location")+'">◎</button>':'')+((i>0&&i<n-1)||(i===n-1&&n>2)?'<button type="button" class="nvic sm" data-del="'+i+'" aria-label="'+T("Отстрани","Remove")+'">✕</button>':'')+'</div>';}).join("")
- +'<div class="nvlist" id="nvList" hidden></div><div class="nvptb"><button type="button" class="nvln" id="nvAdd">＋ '+T("Попатна точка","Add a stop")+'</button><button type="button" class="nvln" id="nvRev">⇅ '+T("Замени","Swap")+'</button></div>';
+ +'<div class="nvlist" id="nvList" hidden></div><div class="nvptb"><button type="button" class="nvln" id="nvAdd">＋ '+T("Попатна точка","Add a stop")+'</button><button type="button" class="nvln" id="nvRev">⇅ '+T("Замени","Swap")+'</button><button type="button" class="nvln nvrst" id="nvRst"'+(NV.pts.filter(Boolean).length>1||NV.pts.length>2?'':' hidden')+'>✕ '+T("Ресетирај","Reset")+'</button></div>';
  b.querySelectorAll("input").forEach(inp=>{inp.addEventListener("focus",()=>{inp.select();suggest(inp)});inp.addEventListener("input",()=>suggest(inp));inp.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();suggest(inp,true)}});});
  b.querySelectorAll("[data-del]").forEach(x=>x.onclick=()=>{NV.pts.splice(+x.dataset.del,1);renderPts();route();});
  b.querySelectorAll("[data-loc]").forEach(x=>x.onclick=()=>myLoc(false));
  $("nvAdd").onclick=()=>{NV.pts.splice(NV.pts.length-1,0,null);renderPts();const ii=$("nvPts").querySelectorAll("input");ii[ii.length-2].focus();};
  $("nvRev").onclick=()=>{NV.pts.reverse();renderPts();route();};
+ $("nvRst").onclick=tripReset;
  const hn=$("nvHint");if(hn)hn.hidden=!!(NV.pts[n-1]&&NV.pts[0]);}
 let sgT=0;
 function suggest(inp,go){const i=+inp.dataset.i,q=inp.value.trim(),L1=$("nvList");L1.dataset.i=i;const ql=q.toLowerCase();
