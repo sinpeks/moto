@@ -2034,7 +2034,7 @@ html.mlite #app.cMe #garage.meNoP .mef :is(.ped,.glow){opacity:1!important}
 #app.cMe .mef #trScene .tsg3{left:calc(50% + clamp(200px,16.3cqw,245px))!important;right:auto!important;top:112px;width:88px}
 .tnext{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:12px;border:1.5px dashed #ffb02e;background:rgba(255,176,46,.08);margin:4px 0 8px}
 .tnext i{font-style:normal;font-size:22px}.tnext b{display:block;color:#ffd23f;font:800 15px "Saira Condensed",sans-serif;text-transform:uppercase}.tnext small{color:#cfd8d3;font-size:12px}
-.tnext button{margin-left:auto;background:#ffb02e;color:#000;border:0;border-radius:9px;padding:8px 10px;font:800 13px "Saira Condensed",sans-serif;white-space:nowrap;cursor:pointer}
+.tnext span{flex:1;min-width:0}.tnext button{flex:none;margin-left:auto;background:#ffb02e;color:#000;border:0;border-radius:9px;padding:8px 10px;font:800 13px "Saira Condensed",sans-serif;white-space:nowrap;cursor:pointer}
 .treg{display:grid;grid-template-columns:1fr 1fr;gap:5px 12px;margin:6px 0 4px}
 .treg div{font:600 12.5px "Saira Semi Condensed",sans-serif;color:#cfd8d3}.treg div b{float:right;color:#fff}.treg div i{display:block;height:4px;border-radius:3px;background:#1b2420;margin-top:3px}.treg div i s{display:block;height:100%;background:var(--neonc)}.treg .done b{color:#ffd23f}
 #app.cMe.cTur .mePanel .tnote{display:block}
@@ -3361,10 +3361,10 @@ function mePlace(tab,p){const F=meFace(p);if(!F)return;if(!mePark){mePark=docume
 function meReset(){meFaces();const b=meFaces()[2];if(b&&mePed)mePed.forEach(e=>{if(e.parentNode!==b)b.insertBefore(e,b.firstChild.nextSibling||null);});meRot.lt=0;}
 function meAct(t){const F=meFace(t);document.querySelectorAll("#cube .sc-me,#cube .mef").forEach(f=>f.classList.toggle("act",f===F));}
 function meRot(tab,instant){const g=$("garage");meFaces();
- if(instant||g._mr===undefined){const t=g._mr===undefined?2:g._mr;mePlace(tab,t);g._mr=t;meRot.lt=tab;meAct(t);g.classList.add("notr");g.style.setProperty("--pan",t);void g.offsetWidth;g.classList.remove("notr");return;}
- const cur=g._mr,lt=meRot.lt||0,d=(tab-lt+5)%5;if(!d)return;const st=d<=2?d:d-5,sg=st>0?1:-1;
- for(let i=1;i<=Math.abs(st);i++)mePlace((lt+i*sg+5)%5,cur+i*sg);
- const t=cur+st;g._mr=t;meRot.lt=tab;meAct(t);
+ if(instant){const t=g._mr===undefined?2:g._mr;mePlace(tab,t);g._mr=t;meRot.lt=tab;meAct(t);g.classList.add("notr");g.style.setProperty("--pan",t);void g.offsetWidth;g.classList.remove("notr");return;}
+ if(g._mr===undefined){meReset();g._mr=2;}const cur=g._mr,lt=meRot.lt||0,d=(tab-lt+5)%5;if(!d)return;const st=d<=2?d:d-5,sg=st>0?1:-1;
+ for(let i=1;i<=Math.abs(st);i++)mePlace((lt+i*sg+5)%5,cur-i*sg);
+ const t=cur-st;g._mr=t;meRot.lt=tab;meAct(t);
  g.style.setProperty("--pan",t);g.classList.remove("mePan");void g.offsetWidth;g.classList.add("mePan","meNoP");clearTimeout(meRot.t);clearTimeout(meRot.p);meRot.t=setTimeout(()=>g.classList.remove("mePan"),1000);meRot.p=setTimeout(()=>g.classList.remove("meNoP"),tab===0?620:1000);try{swoosh()}catch(e){}}
 function meGo(k){k=(k+5)%5;if(k===meTab||!ME)return;meTab=k;meRender();meRot(k);const t=Date.now();if(t-tabSnd>140){tabSnd=t;try{swClick(0)}catch(e){}}
  if(AW()<=600){$("app").classList.remove("meOpen");layout();}}
@@ -3397,7 +3397,7 @@ function turSeat(m){if(TUR_SEAT[m.id])return Promise.resolve(TUR_SEAT[m.id]);if(
 /* вистинско растојание по пат (исто како во навигацијата) */
 function turDist(m){const ref=turRef();if(!ref.me&&!ref.city)return Promise.resolve(null);if(turPip(ref.ll[0],ref.ll[1])===m.id)return Promise.resolve(0);const k=m.id+":"+ref.ll.map(v=>v.toFixed(3)).join(",");if(k in TUR_D)return Promise.resolve(TUR_D[k]);
  return turSeat(m).then(ll=>fetch("https://router.project-osrm.org/route/v1/driving/"+ref.ll[0].toFixed(5)+","+ref.ll[1].toFixed(5)+";"+ll[0].toFixed(5)+","+ll[1].toFixed(5)+"?overview=false").then(r=>r.json()).then(j=>{const d=j&&j.routes&&j.routes[0]?j.routes[0].distance/1000:null;TUR_D[k]=d;return d;})).catch(()=>null);}
-function turDTxt(d,me){if(d===0)return me?"📍 "+tx("Тука си – вози низ неа и ќе се отклучи","You are here – ride through it to unlock"):"🏠 "+tx("Твојот град – вози низ него и ќе се отклучи","Your town – ride through it to unlock");if(d==null)return "";return (d<10?d.toFixed(1).replace(".",","):Math.round(d))+" km "+(me?tx("од тебе","away"):tx("од твојот град","from your town"));}
+function turDTxt(d,me){if(d===0)return me?"📍 "+tx("Тука си – пали ја навигацијата и веднаш се отклучува","You are here – start the navigation and it unlocks right away"):"🏠 "+tx("Твојот град – се отклучува штом тргнеш со навигацијата","Your town – unlocks as soon as you ride with the navigation");if(d==null)return "";return (d<10?d.toFixed(1).replace(".",","):Math.round(d))+" km "+(me?tx("од тебе","away"):tx("од твојот град","from your town"));}
 function turGo(m){if(!m||!window.navTo)return;const nm=(turHave().has(m.id)?"✅ ":"🔒 ")+tx(m.n,m.e);if(TUR_SEAT[m.id])return navTo(TUR_SEAT[m.id],nm);gToast("🧭 "+tx("Ја барам ","Finding ")+esc(tx(m.n,m.e))+"…",1500);turSeat(m).then(ll=>navTo(ll,nm));}
 
 function turNext(){const H=turHave(),ref=turRef();let best=null,bd=1e9;TD.m.forEach(m=>{if(H.has(m.id))return;const d=turHav(ref.ll,m.ll);if(d<bd){bd=d;best=m;}});return best?{m:best,km:Math.round(bd*1.25)}:null;}
@@ -3430,7 +3430,7 @@ function trScene(){const el=$("trScene");if(!el||!ME)return;
   el.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="tBoard")turFull();});}
  turData().then(()=>{const H=turHave(),n=H.size,T=TD.m.length,rd=TD.rc.filter((c,i)=>TD.m.every(m=>m.r!==i||H.has(m.id))).length;$("tCnt").textContent=n+" / "+T+tx(" општини"," municipalities");$("tBar").style.width=Math.max(2,n/T*100)+"%";$("tReg").textContent="🏆 "+rd+"/8 "+tx("региони","regions");$("tMap").innerHTML=turSvg({lite:AW()<=600});const b=$("mpBody");if(b&&meTab===4&&b.querySelector(".tld"))b.innerHTML=turHtml();turPops();}).catch(()=>{$("tMap").innerHTML='<p class="tld">'+tx("Мапата не може да се вчита.","The map could not load.")+'</p>';});}
 function turAct(a){const P=list[mi]||list[0],R=ME&&(ME.motors.find(m=>m.h===(P&&P.handle))||ME.motors[0]);if(a==="nav")return window.navOpen&&navOpen();if(a==="grp")return window.navGrp&&navGrp();if(a==="fuel")return fuelOpen(R,P);}
-function turFill(){const el=$("tNxD");if(!el||!TD)return;const m=TD.m[+el.dataset.m];if(!m)return;turDist(m).then(d=>{const e=$("tNxD");if(!e||+e.dataset.m!==m.id)return;const t=turDTxt(d,turRef().me);e.textContent=t?(d===0?t+" · ":"≈ "+t+" · "):"";});}
+function turFill(){const el=$("tNxD");if(!el||!TD)return;const m=TD.m[+el.dataset.m];if(!m)return;turDist(m).then(d=>{const e=$("tNxD");if(!e||+e.dataset.m!==m.id)return;const t=turDTxt(d,turRef().me);e.textContent=t?(d===0?t+" · ":"≈ "+t+" · "):"";if(d===0){const sm=e.parentNode;if(sm)sm.textContent=t+" · +"+TUR_KM.m+" км";const b=$("mpBody")&&$("mpBody").querySelector(".tnext button");if(b){b.removeAttribute("data-tgo");b.dataset.ta="nav";b.textContent="🏍 "+tx("Пали","Start");}}});}
 function turHtml(){if(!TD){turData().then(()=>{const b=$("mpBody");if(b&&meTab===4)b.innerHTML=turHtml();}).catch(()=>{});return '<div class="tld"><i class="lcspin"></i></div>';}
  const H=turHave(),nx=turNext();let h='';
  if(nx)h+='<div class="tnext"><i>🔒</i><span><b>'+tx("Следно: ","Next: ")+esc(tx(nx.m.n,nx.m.e))+'</b><small>'+'<span id="tNxD" data-m="'+nx.m.id+'"></span>'+"+"+TUR_KM.m+tx(" км кога ќе ја отклучиш"," km when you unlock it")+'</small></span><button type="button" data-tgo="'+nx.m.id+'">🧭 '+tx("Рута","Route")+'</button></div>';
