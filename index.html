@@ -662,17 +662,17 @@ html:not(.pink) .bd.l,html.pink .bd.r{filter:brightness(1.08) saturate(1.15) dro
 @container app (max-width:600px){.lshade{background:radial-gradient(ellipse 48% 105% at 50% 0,transparent 60%,rgba(0,0,0,.34) 100%)}}
 #landing.thru .ldim{opacity:0!important;animation:none!important}
 .ldim{position:absolute;left:0;right:0;top:-14px;bottom:0;z-index:2;pointer-events:none;background:rgba(0,0,0,.66);opacity:0}
-#landing.lboot .ldim{animation:doorOn 1.7s steps(1) .25s backwards}
-#landing.lboot .roll{animation:rollOn 1.7s steps(1) .25s backwards}#landing.ldark .roll{filter:brightness(.34)}#landing.lfast .roll{animation-duration:1.1s!important;animation-delay:0s!important}
-@keyframes rollOn{0%{filter:brightness(.45)}28%{filter:brightness(.7)}36%{filter:brightness(.5)}50%{filter:brightness(.82)}57%{filter:brightness(.62)}68%,100%{filter:none}}
-#landing.lboot .lamp .bulb,#landing.lboot .lcone{animation:lampOn 1.7s steps(1) .25s backwards}
+#landing.lboot .ldim{animation:doorOn .75s steps(1) .15s backwards}
+#landing.lboot .roll{animation:rollOn .75s steps(1) .15s backwards}#landing.ldark .roll{filter:brightness(.34)}#landing.lfast .roll{animation-duration:1.1s!important;animation-delay:0s!important}
+@keyframes rollOn{0%{filter:brightness(.45)}30%{filter:none}45%{filter:brightness(.55)}62%,100%{filter:none}}
+#landing.lboot .lamp .bulb,#landing.lboot .lcone{animation:lampOn .75s steps(1) .15s backwards}
 #landing.lwait .lamp .bulb,#landing.lwait .lcone{opacity:.06}
 #landing.ldark .lshade{opacity:1!important;transition:none!important}
 #landing.ldark .ldim{opacity:1!important;animation:none!important}
 #landing.ldark .lamp .bulb,#landing.ldark .lcone{opacity:.06!important;animation:none!important;transition:none!important}
 #landing.lfast .ldim,#landing.lfast .lamp .bulb,#landing.lfast .lcone{animation-duration:1.1s!important;animation-delay:0s!important}
-@keyframes lampOn{0%{opacity:.06}28%{opacity:.45}36%{opacity:.15}50%{opacity:.65}57%{opacity:.35}68%,100%{opacity:1}}
-@keyframes doorOn{0%{opacity:1}28%{opacity:.5}36%{opacity:.85}50%{opacity:.3}57%{opacity:.55}68%,100%{opacity:0}}
+@keyframes lampOn{0%{opacity:.06}30%{opacity:1}45%{opacity:.2}62%,100%{opacity:1}}
+@keyframes doorOn{0%{opacity:1}30%{opacity:0}45%{opacity:.7}62%,100%{opacity:0}}
 @keyframes doorFlick{0%{opacity:0}10%{opacity:.9}20%{opacity:0}30%{opacity:.8}45%{opacity:0}55%{opacity:.65}70%{opacity:0}}
 
 @container app (max-width:600px){.lamp{width:84px;margin-left:-42px;top:-45px}.lcone{top:-16px}}
@@ -736,7 +736,7 @@ html.pink .lt-m,html:not(.pink) .lt-f{opacity:.18;box-shadow:none}
 .gdark{position:absolute;inset:0;z-index:60;pointer-events:none;background:#000;opacity:1}
 .neonL{position:absolute;inset:0;z-index:61;pointer-events:none;transition:opacity .35s}
 .nw{position:absolute;inset:0}
-#garage.side .neonL{opacity:0}
+#garage.side:not(.panning) .neonL{opacity:0}#garage .neonL{transform-origin:50% 50% 0;transform:perspective(50cqw) translateZ(50cqw) rotateY(calc(var(--pan,0) * -90deg)) translateZ(-50cqw);backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:opacity .35s,transform 1.1s cubic-bezier(.6,0,.35,1)}#garage.notr .neonL{transition:none!important}
 #garage:not(.lit) .nw{opacity:0}
 #garage.lit .gdark{opacity:0;animation:mainOn 2.6s linear backwards}
 @keyframes mainOn{0%,58%{opacity:1}64%{opacity:.6}68%{opacity:.85}74%{opacity:.35}100%{opacity:0}}
@@ -1948,6 +1948,7 @@ html.nvlock .gmod{z-index:10065!important}
 @container app (min-width:601px){#app.cMe #drScene .dsw{margin-top:var(--sgT,0px)}}
 html.tlock .gmod{z-index:10070!important}
 #app:not(.cMe) #garage .nsM,#app.cMe.cScn #garage .nsM,#garage.mePan .nsM{opacity:0!important}
+@container app (max-width:600px){#landing .ltube{display:none!important}#landing .frame{border-color:#e9ffdc;border-width:10px;box-shadow:0 0 5px #39ff14,0 0 16px #39ff14,0 0 36px rgba(57,255,20,.55),inset 0 0 6px rgba(57,255,20,.8),0 30px 60px rgba(0,0,0,.6);transition:border-color .4s,box-shadow .4s}html.pink #landing .frame{border-color:#ffe3f8;box-shadow:0 0 5px #ff2bd6,0 0 16px #ff2bd6,0 0 36px rgba(255,43,214,.55),inset 0 0 6px rgba(255,43,214,.8),0 30px 60px rgba(0,0,0,.6)}#landing.flip .frame{animation:tubeflick .9s steps(1) 1}#bootL img{display:none}}
 /* ♀ pink nav */
 html.pink .nvx{--bg:#FDF2FA;--tx:#4A0B3C;--t2:#B0158F;--ln:#F2CDE8;--ac:#B0158F;--ban:#7A0E63;--banS:#FFC2F0;--fill:#FBE4F5;--bar:#F5E0EF}
 html.pink .nvx[data-th=night]{--bg:#130F12;--pn:#1A1519;--tx:#FDE6F7;--t2:#C997B9;--ln:#3A2434;--ac:#FF4FE0;--ban:#2A1024;--banT:#FDE6F7;--banS:#C997B9;--fill:#281A24;--bar:#2F232B}
