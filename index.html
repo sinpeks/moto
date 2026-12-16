@@ -665,13 +665,13 @@ html:not(.pink) .bd.l,html.pink .bd.r{filter:brightness(1.08) saturate(1.15) dro
 #landing.lboot .ldim{animation:doorOn .75s steps(1) .15s backwards}
 #landing.lboot .roll{animation:rollOn .75s steps(1) .15s backwards}#landing.ldark .roll{filter:brightness(.34)}#landing.lfast .roll{animation-duration:1.1s!important;animation-delay:0s!important}
 @keyframes rollOn{0%{filter:brightness(.45)}30%{filter:none}45%{filter:brightness(.55)}62%,100%{filter:none}}
-#landing.lboot .lamp .bulb,#landing.lboot .lcone{animation:lampOn .75s steps(1) .15s backwards}
+#landing.lboot .lamp .bulb,#landing.lboot .lcone{animation:lampOn .75s steps(1) .15s backwards}#landing.lboot:not(.lfast) .ldim,#landing.lboot:not(.lfast) .roll{animation:none!important}
 #landing.lwait .lamp .bulb,#landing.lwait .lcone{opacity:.06}
 #landing.ldark .lshade{opacity:1!important;transition:none!important}
 #landing.ldark .ldim{opacity:1!important;animation:none!important}
 #landing.ldark .lamp .bulb,#landing.ldark .lcone{opacity:.06!important;animation:none!important;transition:none!important}
 #landing.lfast .ldim,#landing.lfast .lamp .bulb,#landing.lfast .lcone{animation-duration:1.1s!important;animation-delay:0s!important}
-@keyframes lampOn{0%{opacity:.06}30%{opacity:1}45%{opacity:.2}62%,100%{opacity:1}}
+@keyframes lampOn{0%{opacity:.25}30%{opacity:1}45%{opacity:.45}62%,100%{opacity:1}}
 @keyframes doorOn{0%{opacity:1}30%{opacity:0}45%{opacity:.7}62%,100%{opacity:0}}
 @keyframes doorFlick{0%{opacity:0}10%{opacity:.9}20%{opacity:0}30%{opacity:.8}45%{opacity:0}55%{opacity:.65}70%{opacity:0}}
 
@@ -1313,7 +1313,7 @@ html.light .menuBtn{border-color:#b9bcc0}
 @media (min-width:1000px) and (orientation:landscape){
  #app.cMe.cScn .sc-me .ped{opacity:1!important}
  #app.cMe.cScn .stage{opacity:0!important;transform:none!important;transition:opacity .25s!important}
- #app.cMe:not(.cScn) .stage{transition:opacity .22s!important}
+ #app.cMe:not(.cScn) .stage{transition:opacity .2s!important}
  #app.cMe.cScn .meLogo{opacity:0!important;transition:opacity .2s!important}
  #app.cMe:not(.cScn) .meLogo{transition:opacity .35s .6s!important}
 }
@@ -1948,7 +1948,12 @@ html.nvlock .gmod{z-index:10065!important}
 @container app (min-width:601px){#app.cMe #drScene .dsw{margin-top:var(--sgT,0px)}}
 html.tlock .gmod{z-index:10070!important}
 #app:not(.cMe) #garage .nsM,#app.cMe.cScn #garage .nsM,#garage.mePan .nsM{opacity:0!important}
-@container app (max-width:600px){#landing .ltube{display:none!important}#landing .frame{border-color:#e9ffdc;border-width:10px;box-shadow:0 0 5px #39ff14,0 0 16px #39ff14,0 0 36px rgba(57,255,20,.55),inset 0 0 6px rgba(57,255,20,.8),0 30px 60px rgba(0,0,0,.6);transition:border-color .4s,box-shadow .4s}html.pink #landing .frame{border-color:#ffe3f8;box-shadow:0 0 5px #ff2bd6,0 0 16px #ff2bd6,0 0 36px rgba(255,43,214,.55),inset 0 0 6px rgba(255,43,214,.8),0 30px 60px rgba(0,0,0,.6)}#landing.flip .frame{animation:tubeflick .9s steps(1) 1}#bootL img{display:none}}
+@container app (max-width:600px){#landing .ltube{display:none!important}#landing .frame{border-color:#e9ffdc;border-width:10px;box-shadow:0 0 5px #39ff14,0 0 16px #39ff14,0 0 36px rgba(57,255,20,.55),inset 0 0 6px rgba(57,255,20,.8),0 30px 60px rgba(0,0,0,.6);transition:border-color .4s,box-shadow .4s}html.pink #landing .frame{border-color:#ffe3f8;box-shadow:0 0 5px #ff2bd6,0 0 16px #ff2bd6,0 0 36px rgba(255,43,214,.55),inset 0 0 6px rgba(255,43,214,.8),0 30px 60px rgba(0,0,0,.6)}#landing .frame{--fc:#e9ffdc;--fg:0 0 5px #39ff14,0 0 16px #39ff14,0 0 36px rgba(57,255,20,.55),inset 0 0 6px rgba(57,255,20,.8),0 30px 60px rgba(0,0,0,.6)}html.pink #landing .frame{--fc:#ffe3f8;--fg:0 0 5px #ff2bd6,0 0 16px #ff2bd6,0 0 36px rgba(255,43,214,.55),inset 0 0 6px rgba(255,43,214,.8),0 30px 60px rgba(0,0,0,.6)}#landing.flip .frame{animation:frFlick .9s steps(1) 1}#bootL img{display:none}}
+@keyframes frFlick{0%{border-color:#1b1a18;box-shadow:0 30px 60px rgba(0,0,0,.6)}15%{border-color:var(--fc);box-shadow:var(--fg)}25%{border-color:#2a2a28;box-shadow:0 30px 60px rgba(0,0,0,.6)}40%{border-color:var(--fc);box-shadow:var(--fg)}52%{border-color:#3a3a36;box-shadow:0 30px 60px rgba(0,0,0,.6)}65%,100%{border-color:var(--fc);box-shadow:var(--fg)}}
+@keyframes wOff{0%{opacity:.82}25%{opacity:.15}45%{opacity:.82}70%,100%{opacity:0}}@keyframes wOn{0%{opacity:0}15%{opacity:.82}25%{opacity:.1}40%{opacity:.82}52%{opacity:.25}65%,100%{opacity:.82}}
+html.pink #garage.flip .wmap .wm,html:not(.pink) #garage.flip .wmap .wf{animation:wOff .4s steps(1,end) both}html.pink #garage.flip .wmap .wf,html:not(.pink) #garage.flip .wmap .wm{animation:wOn .55s steps(1,end) .4s backwards}
+@container app (max-width:600px){html:not(.pink) #landing .bd.l,html.pink #landing .bd.r{opacity:1!important}}
+
 /* ♀ pink nav */
 html.pink .nvx{--bg:#FDF2FA;--tx:#4A0B3C;--t2:#B0158F;--ln:#F2CDE8;--ac:#B0158F;--ban:#7A0E63;--banS:#FFC2F0;--fill:#FBE4F5;--bar:#F5E0EF}
 html.pink .nvx[data-th=night]{--bg:#130F12;--pn:#1A1519;--tx:#FDE6F7;--t2:#C997B9;--ln:#3A2434;--ac:#FF4FE0;--ban:#2A1024;--banT:#FDE6F7;--banS:#C997B9;--fill:#281A24;--bar:#2F232B}
@@ -2069,7 +2074,7 @@ html.tlock,html.tlock body{overflow:hidden}
 .tfull.on{display:flex}
 .tfull .tft{display:flex;align-items:center;gap:12px;padding:12px 16px;color:#fff;font:italic 800 22px "Saira Condensed",sans-serif;border-bottom:1px solid #1e2a24}
 .tfull .tft b{color:var(--neonc);text-shadow:0 0 10px var(--neonc)}
-.tfull .tfx{width:40px;height:40px;border-radius:50%;border:2px solid #fff;background:none;color:#fff;font-size:20px;cursor:pointer;flex:none}
+.tfull .tfx{width:44px;height:44px;border-radius:50%;border:2px solid var(--neonc);background:rgba(0,0,0,.45);color:#fff;cursor:pointer;flex:none;display:grid;place-items:center;padding:0;box-shadow:0 0 10px color-mix(in srgb,var(--neonc) 55%,transparent)}.tfull .tfx svg{display:block;margin-left:-2px}.tfull .tfx:hover{background:var(--neonc);color:#000}
 .tfull .tft span{margin-left:auto;color:#ffd23f;font-size:17px;white-space:nowrap}
 .tfull .tfm{flex:1;display:grid;place-items:center;padding:8px;min-height:0}.tfull .tfm svg{max-width:100%;max-height:100%;width:100%;height:100%}
 .tfull .tfm [data-tm]{cursor:pointer}.tfull .tfm [data-tm]:hover{filter:brightness(1.5)}
@@ -2909,7 +2914,8 @@ if(window.visualViewport)visualViewport.addEventListener("resize",()=>{fitApp();
  try{document.fonts&&document.fonts.ready.then(()=>{fr=1;window.__bootP&&__bootP(70)})}catch(e){fr=1}
  try{Promise.all([...L.querySelectorAll("img")].slice(0,12).map(x=>x.decode?x.decode().catch(()=>{}):0)).then(()=>{im=1;window.__bootP&&__bootP(85)})}catch(e){im=1}
  addEventListener("load",()=>{window.__bootP&&__bootP(62)});
- const go=()=>{window.__bootP&&__bootP(100);setTimeout(()=>{if(BO){BO.classList.add("done");setTimeout(()=>BO.remove(),450);}L.classList.remove("lwait");setTimeout(()=>{L.classList.add("lboot");setTimeout(()=>L.classList.remove("lboot"),2200);},180);},260);};
+ const warm=()=>{try{const U=new Set();document.querySelectorAll("img.wf,img.wm,image.hwf,image.hwm,image.mF,image.mM").forEach(e=>{const u=e.currentSrc||e.getAttribute("src")||e.getAttribute("href");if(u&&u.length>8)U.add(u)});U.forEach(u=>{const i=new Image();i.decoding="async";i.src=u;i.decode&&i.decode().catch(()=>{})});}catch(e){}};
+ const go=()=>{window.__bootP&&__bootP(100);setTimeout(()=>{(window.requestIdleCallback||setTimeout)(warm,{timeout:3000})},2600);setTimeout(()=>{if(BO){BO.classList.add("done");setTimeout(()=>BO.remove(),450);}L.classList.remove("lwait");setTimeout(()=>{L.classList.add("lboot");setTimeout(()=>L.classList.remove("lboot"),2200);},180);},260);};
  const chk=()=>{const k=innerWidth+"x"+innerHeight,n=performance.now();if(k!==lw){lw=k;st=n;fitApp();}if((document.readyState==="complete"&&fr&&im&&n-st>250)||n-t0>2600)requestAnimationFrame(()=>requestAnimationFrame(go));else setTimeout(chk,80);};chk();}}
 setTimeout(catArrows,300);
 try{(function watch(){const q=matchMedia("(resolution:"+devicePixelRatio+"dppx)");q.addEventListener("change",()=>{fitApp();requestAnimationFrame(layout);watch();},{once:true});})()}catch(e){}
@@ -3374,7 +3380,7 @@ function fsTroSvg(k,ic){let s=troSvg(k,ic,1);if(/^<img/.test(s))return '<svg xml
 
 $("mnExit").onclick=()=>{try{menu(false)}catch(e){}closeGarage();};
 $("mnForget").onclick=()=>{try{menu(false)}catch(e){}$("mpForget").click();};
-$("mpForget").onclick=()=>{try{localStorage.removeItem("sm-mycode");localStorage.removeItem("sm-instask")}catch(e){}$("myKey").classList.remove("rem");closeGarage();};
+$("mpForget").onclick=()=>{try{localStorage.removeItem("sm-mycode");localStorage.removeItem("sm-instask");sessionStorage.removeItem("sm-sescode")}catch(e){}$("myKey").classList.remove("rem");closeGarage();};
 let tabSnd=0;
 /* v52: 5 сцени на 4 ѕида – напред секогаш ротира надесно, назад налево; сцената се сместува во ѕидот кон кој се врти */
 const ME_SC=[null,"svScene","pkScene","drScene","trScene"];let mePark=null,mePed=null;
@@ -3393,7 +3399,7 @@ function meRot(tab,instant){const g=$("garage");meFaces();
  if(g._mr===undefined){meReset();g._mr=2;}const cur=g._mr,lt=meRot.lt||0,d=(tab-lt+5)%5;if(!d)return;const st=d<=2?d:d-5,sg=st>0?1:-1;
  for(let i=1;i<=Math.abs(st);i++)mePlace((lt+i*sg+5)%5,cur-i*sg);
  const t=cur-st;g._mr=t;meRot.lt=tab;meAct(t);
- g.style.setProperty("--pan",t);g.classList.remove("mePan");void g.offsetWidth;g.classList.add("mePan","meNoP");clearTimeout(meRot.t);clearTimeout(meRot.p);meRot.t=setTimeout(()=>g.classList.remove("mePan"),1000);g.classList.add("mePanS");clearTimeout(meRot.s);meRot.s=setTimeout(()=>g.classList.remove("mePanS"),640);meRot.p=setTimeout(()=>g.classList.remove("meNoP"),tab===0?620:1000);try{swoosh()}catch(e){}}
+ g.style.setProperty("--pan",t);g.classList.remove("mePan");void g.offsetWidth;g.classList.add("mePan","meNoP");clearTimeout(meRot.t);clearTimeout(meRot.p);meRot.t=setTimeout(()=>g.classList.remove("mePan"),1000);clearTimeout(meRot.s);if(tab===0)g.classList.remove("mePanS");else{g.classList.add("mePanS");meRot.s=setTimeout(()=>g.classList.remove("mePanS"),640);}meRot.p=setTimeout(()=>g.classList.remove("meNoP"),tab===0?620:1000);try{swoosh()}catch(e){}}
 function meGo(k){k=(k+5)%5;if(k===meTab||!ME)return;meTab=k;meRender();meRot(k);const t=Date.now();if(t-tabSnd>140){tabSnd=t;try{swClick(0)}catch(e){}}
  if(AW()<=600){$("app").classList.remove("meOpen");layout();}}
 document.querySelectorAll(".mtabs button,#meCatList .cat").forEach(b=>b.onclick=()=>meGo(+b.dataset.m));
@@ -3487,7 +3493,7 @@ function turFull(sel){if(!TD)return;let x=$("tFull");if(!x){x=document.createEle
  const H=turHave(),nx=turNext();if(sel==null)sel=nx?nx.m.id:null;x.dataset.sel=sel==null?"":sel;const m=sel!=null?TD.m[sel]:null;const n=H.size,T=TD.m.length,rd=TD.rc.filter((c,i)=>TD.m.every(q=>q.r!==i||H.has(q.id))).length;
  let card="";if(m){const ri=m.r,t=TD.rc[ri][2],u=TD.m.filter(q=>q.r===ri&&H.has(q.id)).length,on=H.has(m.id),ref=turRef(),d=Math.round(turHav(ref.ll,m.ll)*1.25);
   card='<div class="tcard'+(on?" on":"")+'"><h4>'+(on?"✅ ":"🔒 ")+esc(tx(m.n,m.e))+'</h4><p>'+esc(tx(TD.r[ri][0],TD.r[ri][1]))+tx(" регион · "," region · ")+u+"/"+t+tx(" отклучени"," unlocked")+'<span id="tCdD"></span><br>'+(on?tx("Веќе е твоја – отклучена.","Already yours – unlocked."):tx("Отклучи ја со возење и добиваш ","Unlock it by riding and get ")+'<b>+'+TUR_KM.m+' км</b>')+'</p><div class="tb">'+(!on&&turHere()===m.id?'<button type="button" class="p" data-tb="nav">🏍 '+tx("ПАЛИ – отклучи веднаш","START – unlock now")+'</button>':'<button type="button" class="p" data-tb="go">🧭 '+tx("Рута до таму","Route there")+'</button><button type="button" data-tb="fuel">⛽ '+tx("Колку чини?","Fuel cost?")+'</button>')+'<button type="button" data-tb="grp">👥 '+tx("Со другари","With friends")+'</button></div></div>';}
- x.innerHTML='<div class="tft"><button type="button" class="tfx" aria-label="'+tx("Назад","Back")+'">←</button><b>🗺 '+tx("ОСВОИ МАКЕДОНИЈА","CONQUER MACEDONIA")+'</b><span>'+n+" / "+T+" · 🏆 "+rd+'/8</span></div><div class="tlg"><div><i class="a"></i>'+tx("Отклучено","Unlocked")+'</div><div><i class="b"></i>'+tx("Заклучено","Locked")+'</div><div><i class="c"></i>'+tx("Избрано","Selected")+'</div></div><div class="tfm">'+turSvg({sel:sel})+'</div>'+card;
+ x.innerHTML='<div class="tft"><button type="button" class="tfx" aria-label="'+tx("Назад","Back")+'"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><b>🗺 '+tx("ОСВОИ МАКЕДОНИЈА","CONQUER MACEDONIA")+'</b><span>'+n+" / "+T+" · 🏆 "+rd+'/8</span></div><div class="tlg"><div><i class="a"></i>'+tx("Отклучено","Unlocked")+'</div><div><i class="b"></i>'+tx("Заклучено","Locked")+'</div><div><i class="c"></i>'+tx("Избрано","Selected")+'</div></div><div class="tfm">'+turSvg({sel:sel})+'</div>'+card;
  turZoom(x);x.classList.add("on");document.documentElement.classList.add("tlock");if(m&&!H.has(m.id))turDist(m).then(d=>{const e=$("tCdD");if(!e||+x.dataset.sel!==m.id)return;const t=turDTxt(d,turRef().me);if(t)e.textContent=" · "+(d===0?t:"≈ "+t);});}
 function turRefresh(){try{if(meTab===4){if($("trScene"))trScene();meRender();}const x=$("tFull");if(x&&x.classList.contains("on"))turFull(x.dataset.sel===""?null:+x.dataset.sel);}catch(e){}}
 /* зум и влечење на мапата (тркалце / Ctrl+тркалце / два прста) */
@@ -3541,7 +3547,7 @@ window.turDebug=(ids)=>{if(!ME)return;ME.tur=ids;turQ({k:"m",i:ids[ids.length-1]
 
 /* v50: копче „Графит“ под менито + позиција на км под менито (PC) */
 (function(){const hud=document.querySelector("#garage .hud");if(hud&&!$("meGraf")){const b=document.createElement("button");b.id="meGraf";b.type="button";b.innerHTML='<i>🎨</i><span id="meGrafT">Графит на ѕидот</span>';b.onclick=()=>{const a=$("mpAv");if(a)a.click();};hud.appendChild(b);}
- const pos=()=>{const pn=document.querySelector("#garage .panel"),h=document.querySelector("#garage .hud"),a=$("app");if(!pn||!h||!a)return;const r=pn.getBoundingClientRect(),hr=h.getBoundingClientRect();if(!r.height||!h.offsetHeight)return;const sc=hr.height/h.offsetHeight||1;let oy=pn.offsetHeight,oe=pn;while(oe&&oe!==h){oy+=oe.offsetTop;oe=oe.offsetParent;}a.style.setProperty("--pnlB",Math.round(oe===h?oy+10:(r.bottom-hr.top)/sc+10)+"px");try{const tb=document.querySelector("#garage .tube.t1");if(tb&&innerWidth<=600&&tb.offsetHeight){let ty=tb.offsetHeight,te=tb;while(te&&te!==h){ty+=te.offsetTop;te=te.offsetParent;}if(te===h)a.style.setProperty("--mobB",Math.round(ty+10)+"px");else{const q=tb.getBoundingClientRect();a.style.setProperty("--mobB",Math.round((q.bottom-hr.top)/sc+10)+"px");}}}catch(e){}{const kk=a.style.getPropertyValue("--pnlB")+"|"+a.style.getPropertyValue("--mobB");if(pos.k!==kk){pos.k=kk;}}const rS=oe===h?{bottom:hr.top+oy*sc}:r;try{const Gg=$("garage"),F=document.querySelector("#cube .mef.act");if(F&&F.offsetHeight&&innerWidth>600&&!Gg.classList.contains("mePan")&&!Gg.classList.contains("panning")){const fq=F.getBoundingClientRect(),k=fq.height/F.offsetHeight||1,TT=Math.min(290,Math.max(222,.25*F.offsetHeight));[["trScene",34],["drScene",48]].forEach(([id,gap])=>{const ts=$(id);if(ts)ts.style.setProperty("--sgT",Math.max(0,Math.round((rS.bottom+gap-fq.top)/k-TT))+"px");});}}catch(e){}tubeY(rS);};
+ const pos=()=>{const pn=document.querySelector("#garage .panel"),h=document.querySelector("#garage .hud"),a=$("app");if(!pn||!h||!a)return;const r=pn.getBoundingClientRect(),hr=h.getBoundingClientRect();if(!r.height||!h.offsetHeight)return;const sc=hr.height/h.offsetHeight||1;let oy=pn.offsetHeight,oe=pn;while(oe&&oe!==h){oy+=oe.offsetTop;oe=oe.offsetParent;}a.style.setProperty("--pnlB",Math.round(oe===h?oy+10:(r.bottom-hr.top)/sc+10)+"px");try{const G=$("garage"),wt=parseFloat(G&&G.style.getPropertyValue("--wt"));if(G&&innerWidth<=600&&wt>0&&G.offsetHeight){const gq=G.getBoundingClientRect(),gk=gq.height/G.offsetHeight||1,bot=gq.top+(wt+9)*gk;a.style.setProperty("--mobB",Math.round((bot-hr.top)/sc+10)+"px");}}catch(e){}{const kk=a.style.getPropertyValue("--pnlB")+"|"+a.style.getPropertyValue("--mobB");if(pos.k!==kk){pos.k=kk;}}const rS=oe===h?{bottom:hr.top+oy*sc}:r;try{const Gg=$("garage"),F=document.querySelector("#cube .mef.act");if(F&&F.offsetHeight&&innerWidth>600&&!Gg.classList.contains("mePan")&&!Gg.classList.contains("panning")){const fq=F.getBoundingClientRect(),k=fq.height/F.offsetHeight||1,TT=Math.min(290,Math.max(222,.25*F.offsetHeight));[["trScene",34],["drScene",48]].forEach(([id,gap])=>{const ts=$(id);if(ts)ts.style.setProperty("--sgT",Math.max(0,Math.round((rS.bottom+gap-fq.top)/k-TT))+"px");});}}catch(e){}tubeY(rS);};
  /* неонските цевки на ѕидот во Моја гаража – веднаш под менито (сите копии: позадина + коцка) */
  const tubeY=r=>{const T=document.querySelectorAll("rect.meTube");if(!T.length)return;T.forEach(t=>{if(!t.dataset.y0){t.dataset.y0=t.getAttribute("y");t.dataset.h0=t.getAttribute("height");}});
   let y=null;const sv=document.querySelector("#garage .neonS.nsM")||document.querySelector("#cube .sc-me>svg");
@@ -3556,7 +3562,7 @@ window.turDebug=(ids)=>{if(!ME)return;ME.tur=ids;turQ({k:"m",i:ids[ids.length-1]
  const rec=()=>{if(busy)return;const n=snap();if(!cur){cur=n;return}if(same(n,cur))return;HS.push(cur);if(HS.length>40)HS.shift();cur=n;};
  setInterval(rec,350);
  const arm=()=>{try{history.pushState({smb:1},"",location.href);armed=1;}catch(e){}};
- const first=()=>{if(!armed)arm();};["pointerdown","keydown","touchstart"].forEach(ev=>addEventListener(ev,first,{once:true,capture:true}));
+ const first=()=>{if(!armed)arm();};["click","keydown","touchend","pointerup"].forEach(ev=>addEventListener(ev,first,{capture:true,passive:true}));try{navigator.userActivation&&setTimeout(()=>{if(!armed&&navigator.userActivation.hasBeenActive)arm()},0)}catch(e){}
  const go=p=>{busy=1;try{if(p.t==="land"){if(opened)closeGarage();}
   else if(p.t==="cat"){if(ME){const x=$("meExit");if(x)x.click();}if(!opened){/* нема враќање во затворена гаража */}else if(ci!==p.c){ci=p.c;build(false);}}
   else if(p.t==="me"){if(ME&&$("app").classList.contains("cMe"))meGo(p.k);}}catch(e){}
@@ -3596,6 +3602,7 @@ function meSaveGender(g){if(!ME)return;ME.theme=g;const c=ME.code;if(!c)return;t
 function meFromApi(r){return{km:r.km||null,rides:r.rides||[],race:r.race||null,fuel:+r.fuel||82,wal:!!r.wal,bk:r.bk||[],av:r.av||null,theme:r.theme||"",gender:r.gender||"",owner:r.owner||r.ownerEn,ownerEn:r.ownerEn||r.owner,motors:(r.motors||[]).map(m=>{const p=all.find(q=>q.handle===m.h);if(!p)return null;const iv=meInterval(p);
  return{h:m.h,vin:m.vin,bought:m.bought,warrM:m.warrM||24,km:m.km||0,km0:m.km0||0,kn:m.kn||0,kmm:m.kmm,kmmD:m.kmmD||"",first:iv[0],every:iv[1],everyM:iv[2],shop:[m.shop||"",SHOP_EN[m.shop]||m.shop||""],parts:mePartsFn(p),eng:m.eng||"",color:m.color||"",year:m.year||"",reg:m.reg||"",log:(m.log||[]).map(l=>[l[0],l[1],l[2],l[3]||l[2],l[5]||"",l[6]||"",l[7]||"",l[8]||"",+l[9]||0])};}).filter(Boolean)};}
 function remCode(){try{return localStorage.getItem("sm-mycode")||""}catch(e){return ""}}
+function keyCode(){let c=remCode();if(!c)try{c=sessionStorage.getItem("sm-sescode")||""}catch(e){}return c;}
 (function(){const kp=$("kp"),keys=$("kpKeys"),L1=$("kpL1"),L2=$("kpL2"),lcd=$("kpLcd"),led=$("kpLed");let code="",busy=false;
  keys.innerHTML=["1","2","3","4","5","6","7","8","9","✱","0","#"].map(k=>'<button type="button" data-k="'+k+'" class="'+(k==="✱"?"kc":k==="#"?"ke":"")+'" aria-label="'+(k==="✱"?"Избриши":k==="#"?"Потврди":k)+'">'+(k==="#"?"OK":k==="✱"?"C":k)+'</button>').join("");
  function tone(f,d,t){const out=S();if(!out)return;const o=ac.createOscillator(),g=ac.createGain(),T0=ac.currentTime+(t||0);o.type="square";o.frequency.value=f;g.gain.setValueAtTime(.0001,T0);g.gain.exponentialRampToValueAtTime(.16,T0+.01);g.gain.exponentialRampToValueAtTime(.0001,T0+d);o.connect(g);g.connect(out);o.start(T0);o.stop(T0+d+.02);}
@@ -3643,7 +3650,7 @@ function remCode(){try{return localStorage.getItem("sm-mycode")||""}catch(e){ret
  try{const Q=new URLSearchParams(location.search),q=Q.get("kod");
   if(q&&!Q.get("ocena")&&!Q.get("odjava")&&/^\d{8}$/.test(q))setTimeout(()=>window.kpAuto(q),900);else if(q)setTimeout(()=>open(q),900);}catch(e){}
 })();
-function enterMe(R){ME=R;meTab=0;try{meClean()}catch(e){}$("app").classList.remove("meOpen");meBk=false;meAllS=false;trk("mg","");setTimeout(avApply,0);let th="";try{th=localStorage.getItem("sm-th-"+R.code)||""}catch(e){}th=R.theme||th||R.gender;if(th==="f"||th==="m"){const want=th==="f",pk=document.documentElement.classList.contains("pink");if(want!==pk){document.documentElement.classList.toggle("pink",want);try{localStorage.setItem("sinpeks-moto-neon",want?"pink":"green")}catch(e){}themeUI();}}const G=$("garage");
+function enterMe(R){ME=R;meTab=0;try{if(R&&R.code)sessionStorage.setItem("sm-sescode",R.code)}catch(e){}try{meClean()}catch(e){}$("app").classList.remove("meOpen");meBk=false;meAllS=false;trk("mg","");setTimeout(avApply,0);let th="";try{th=localStorage.getItem("sm-th-"+R.code)||""}catch(e){}th=R.theme||th||R.gender;if(th==="f"||th==="m"){const want=th==="f",pk=document.documentElement.classList.contains("pink");if(want!==pk){document.documentElement.classList.toggle("pink",want);try{localStorage.setItem("sinpeks-moto-neon",want?"pink":"green")}catch(e){}themeUI();}}const G=$("garage");
  if(opened){build(false);return;}
  G.classList.add("notr");build(false);setTimeout(()=>G.classList.remove("notr"),60);openGarage();}
 
@@ -3754,12 +3761,12 @@ function kmWheel(w,k){const W=k.cfg.wheel;
 let KMH="",KMD="";
 const CN={moto:["Мотоцикли","Motorcycles"],scooter:["Скутери","Scooters"],moped:["Мопеди","Mopeds"],atv:["ATV","ATV"],electric:["Електрични","Electric"],helmet:["Кациги","Helmets"],parts:["Резервни делови","Spare parts"]};
 function kmPick(h){const c=all.filter(p=>CN[p.cat]).sort((a,b)=>a.handle<b.handle?-1:1);if(!c.length)return "";if(h&&c.some(p=>p.handle===h))return h;let x=0;for(const ch of KMD)x=(x*31+ch.charCodeAt(0))>>>0;return c[x%c.length].handle;}
-function kmKeyUpd(){const k=$("kmKey"),hn=$("kmHint");if(!k||!hn)return;const rc=remCode(),now=Date.now(),found=now-(+LS.g("km-kf")||0)<H||(!!rc&&now-(+LS.g(TK("key",rc))||0)<H),on=!!KMH&&!ME&&!found&&opened;
+function kmKeyUpd(){const k=$("kmKey"),hn=$("kmHint");if(!k||!hn)return;const rc=keyCode(),now=Date.now(),found=now-(+LS.g("km-kf")||0)<H||(!!rc&&now-(+LS.g(TK("key",rc))||0)<H),on=!!KMH&&!!rc&&!ME&&!found&&opened;
  const p=list[mi];k._h=p?p.handle:"";k.classList.toggle("on",on&&!!p&&p.handle===KMH);
  const pp=all.find(x=>x.handle===KMH);hn.classList.toggle("on",on&&SS.g("km-hx")!==KMD&&!!pp);
  if(pp)hn.innerHTML=KEY("#ffb02e")+'<span>'+tx("Денес во каталогот е скриен клуч – најди го!","A key is hidden in the catalog today – find it!")+'</span>';}
 window.kmKeyUpd=kmKeyUpd;
-function kmKeyHit(e){e.stopPropagation();e.preventDefault();LS.s("km-kf",String(Date.now()));kmKeyUpd();kmSnd();kmFloat("🔑");const c=remCode(),h=KMH;
+function kmKeyHit(e){e.stopPropagation();e.preventDefault();LS.s("km-kf",String(Date.now()));kmKeyUpd();kmSnd();kmFloat("🔑");const c=keyCode(),h=KMH;
  if(c&&!(typeof MYG!=="undefined"&&MYG[c])){gToast("🔑 "+tx("Го најде клучот! ","You found the key! ")+"<b style='color:#ffb02e'>+"+KC.key+" км</b>",4500);mePost({action:"kmkey",code:c,h:h}).then(j=>{if(j.ok){LS.s(TK("key",c),String(Date.now()));return;}else if(j.err==="done")gToast(tx("Клучот веќе е земен – нов клуч по 24 часа.","Key already claimed – a new one after 24 hours."),4000);else gToast(tx("Нема врска – пробај пак.","No connection – try again."),3500)}).catch(()=>{})}
  else{SS.s("km-pk",KMD+"|"+h);gToast("🔑 "+tx("Го најде клучот! Отвори „Моја гаража“ со кодот од картичката и км се твои.","You found the key! Open „My garage“ with your card code to collect the km."),6500);}}
 let KC={key:50};
