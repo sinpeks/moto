@@ -2004,9 +2004,13 @@ html.light .dax{background:#fff;color:#16181a}html.light .dax small{color:#555}
 #app.cMe .model{transition:opacity .35s,transform .35s}
 #app.cMe.cScn .model{opacity:0!important;transform:translateX(-24px)!important;pointer-events:none!important}
 #trScene{display:none}
-#app.cMe.cTur #svScene{visibility:hidden!important;pointer-events:none!important}
-#app.cMe:not(.cTur) #trScene{display:none!important}
-#app.cMe.cTur #trScene{display:block!important;visibility:visible;pointer-events:auto;animation:tIn .45s ease}
+#app.cMe:not(.cMe) #trScene{display:none}
+#mePark{display:none!important}
+#app.cMe .mef #trScene{display:block!important}
+#app.cMe.cScn .mef .ped{opacity:1!important}
+html.mlite #app.cMe #garage.meNoP .mef :is(.ped,.glow){opacity:1!important}
+#app.cMe #garage.meNoP .mef:not(.sc-me) :is(.ped,.glow){opacity:0!important;transition:opacity .15s!important}
+#app.cMe #trScene{visibility:visible}#app.cMe.cTur #trScene{pointer-events:auto}
 @keyframes tIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 #trScene>*{position:absolute!important;margin:0!important}
 #app.cMe .mef #trScene .twall{left:50%!important;right:auto!important;transform:translateX(-50%);top:-14px;width:clamp(260px,21cqw,340px)}
@@ -2065,8 +2069,7 @@ html.tlock,html.tlock body{overflow:hidden}
 .tunl.gold h3{color:#ffd23f;text-shadow:0 0 14px #ffd23f}.tunl.gold .km,.tunl.gold .rb i{background:#ffd23f}
 .tunl .tok{width:100%;padding:12px;border-radius:12px;border:0;background:var(--neonc);color:#000;font:900 17px "Saira Condensed",sans-serif;text-transform:uppercase;cursor:pointer}.tunl.gold .tok{background:#ffd23f}
 @container app (max-width:600px){
- #app.cMe .mef #trScene{display:none!important}
- #app.cMe.cTur .mef #trScene{display:block!important;position:absolute;inset:0!important}
+ #app.cMe .mef #trScene{display:block!important;position:absolute;inset:0!important}
  #app.cMe .mef #trScene .twall{top:212px!important;width:76%!important}
  #app.cMe .mef #trScene .ttabw{top:auto!important;bottom:92px!important;width:96%!important}
  #app.cMe .mef #trScene :is(.tcone,.tsg1){display:none!important}
@@ -2574,7 +2577,7 @@ function rev(){if(!sfxOn)return;try{audio();if(ac.state==="suspended")ac.resume(
 function step(d){if(list.length<2)return;{const g=$("garage");if(AW()<=600&&g.scrollTop>0&&g.scrollTop<90)g.scrollTop=0;}mi=(mi+d+list.length)%list.length;show(d);}
 
 // ---------- side scenes: helmets (pan right), parts (pan left) ----------
-function setPan(){const g=$("garage"),c=CATS[ci],v=ME?2:c==="helmet"?-1:c==="parts"?1:0;if(ME&&g._mr!==undefined&&g._mr!==2)return;if(g._mr!==undefined&&!ME){g.classList.add("notr");g.style.setProperty("--pan",2);void g.offsetWidth;g.classList.remove("notr");g._mr=undefined;document.querySelectorAll("#cube .mef").forEach(f=>f.classList.remove("act"));}if(setPan.v===v)return;const first=setPan.v===undefined;setPan.v=v;
+function setPan(){const g=$("garage"),c=CATS[ci],v=ME?2:c==="helmet"?-1:c==="parts"?1:0;if(ME&&g._mr!==undefined&&g._mr!==2)return;if(g._mr!==undefined&&!ME){try{meReset()}catch(e){}g.classList.add("notr");g.style.setProperty("--pan",2);void g.offsetWidth;g.classList.remove("notr");g._mr=undefined;document.querySelectorAll("#cube .mef").forEach(f=>f.classList.remove("act"));}if(setPan.v===v)return;const first=setPan.v===undefined;setPan.v=v;
  g.style.setProperty("--pan",v);g.classList.toggle("side",v!==0);g.classList.toggle("sideH",v<0);g.classList.toggle("sideP",v===1);g.classList.toggle("sideM",v===2);document.querySelectorAll("#cube .face").forEach(f=>f.classList.toggle("act",f.classList.contains(v===2?"sc-me":v<0?"sc-h":v>0?"sc-p":"room")));if(first||!opened)return;g.classList.remove("panning");void g.offsetWidth;g.classList.add("panning");clearTimeout(setPan.t);setPan.t=setTimeout(()=>g.classList.remove("panning"),1100);try{swoosh()}catch(e){}}
 (function shelves(){const g=document.getElementById("shelfImgs");if(!g)return;const H=all.filter(p=>p.cat==="helmet"&&p.imgs.length);if(!H.length)return;const NS="http://www.w3.org/2000/svg";let k=0;
  [110,1240].forEach(x0=>[360,490,620].forEach(y=>{for(let i=0;i<3;i++){const p=H[k++%H.length],im=document.createElementNS(NS,"image");im.setAttribute("href",SRC(p.imgs[0]));
@@ -3345,9 +3348,23 @@ function fsTroSvg(k,ic){let s=troSvg(k,ic,1);if(/^<img/.test(s))return '<svg xml
 $("mnExit").onclick=()=>{try{menu(false)}catch(e){}closeGarage();};
 $("mnForget").onclick=()=>{try{menu(false)}catch(e){}$("mpForget").click();};
 $("mpForget").onclick=()=>{try{localStorage.removeItem("sm-mycode");localStorage.removeItem("sm-instask")}catch(e){}$("myKey").classList.remove("rem");closeGarage();};
-let tabSnd=0;const ME_ROT=[2,1,3,4,5];function meRot(tab,instant){const g=$("garage");let cur=g._mr===undefined?2:g._mr,t=ME_ROT[tab]%4||4;while(t-cur>2)t-=4;while(cur-t>2)t+=4;if(t===cur&&g._mr!==undefined)return;g._mr=t;
- document.querySelectorAll("#cube .sc-me,#cube .mef").forEach(f=>f.classList.toggle("act",+f.dataset.t===(tab===4?1:tab)));
- if(instant){g.classList.add("notr");g.style.setProperty("--pan",t);void g.offsetWidth;g.classList.remove("notr");return;}
+let tabSnd=0;
+/* v52: 5 сцени на 4 ѕида – напред секогаш ротира надесно, назад налево; сцената се сместува во ѕидот кон кој се врти */
+const ME_SC=[null,"svScene","pkScene","drScene","trScene"];let mePark=null,mePed=null;
+function meFaces(){if(meFaces.m)return meFaces.m;const m={},b=document.querySelector("#cube .sc-me");if(b){m[2]=b;b.classList.add("mef");}document.querySelectorAll("#cube .mef").forEach(f=>{const o={1:1,2:3,3:4}[+f.dataset.t];if(o)m[o]=f;});if(!mePed&&b)mePed=[...b.querySelectorAll(":scope>.ped,:scope>.glow")];return meFaces.m=m;}
+const meFace=p=>meFaces()[(((p-1)%4)+4)%4+1];
+function mePlace(tab,p){const F=meFace(p);if(!F)return;if(!mePark){mePark=document.createElement("div");mePark.id="mePark";mePark.hidden=true;document.body.appendChild(mePark);}
+ ME_SC.forEach((id,k)=>{if(!id||k===tab)return;const e=$(id);if(e&&e.parentNode===F)mePark.appendChild(e);});
+ if(tab===0){(mePed||[]).forEach(e=>{if(e.parentNode!==F)F.insertBefore(e,F.firstChild.nextSibling||null);});}
+ else{const e=$(ME_SC[tab]);if(e&&e.parentNode!==F)F.appendChild(e);if(mePed&&mePed[0]&&mePed[0].parentNode===F)mePed.forEach(x=>mePark.appendChild(x));}
+ F.dataset.cur=tab;}
+function meReset(){meFaces();const b=meFaces()[2];if(b&&mePed)mePed.forEach(e=>{if(e.parentNode!==b)b.insertBefore(e,b.firstChild.nextSibling||null);});meRot.lt=0;}
+function meAct(t){const F=meFace(t);document.querySelectorAll("#cube .sc-me,#cube .mef").forEach(f=>f.classList.toggle("act",f===F));}
+function meRot(tab,instant){const g=$("garage");meFaces();
+ if(instant||g._mr===undefined){const t=g._mr===undefined?2:g._mr;mePlace(tab,t);g._mr=t;meRot.lt=tab;meAct(t);g.classList.add("notr");g.style.setProperty("--pan",t);void g.offsetWidth;g.classList.remove("notr");return;}
+ const cur=g._mr,lt=meRot.lt||0,d=(tab-lt+5)%5;if(!d)return;const st=d<=2?d:d-5,sg=st>0?1:-1;
+ for(let i=1;i<=Math.abs(st);i++)mePlace((lt+i*sg+5)%5,cur+i*sg);
+ const t=cur+st;g._mr=t;meRot.lt=tab;meAct(t);
  g.style.setProperty("--pan",t);g.classList.remove("mePan");void g.offsetWidth;g.classList.add("mePan","meNoP");clearTimeout(meRot.t);clearTimeout(meRot.p);meRot.t=setTimeout(()=>g.classList.remove("mePan"),1000);meRot.p=setTimeout(()=>g.classList.remove("meNoP"),tab===0?620:1000);try{swoosh()}catch(e){}}
 function meGo(k){k=(k+5)%5;if(k===meTab||!ME)return;meTab=k;meRender();meRot(k);const t=Date.now();if(t-tabSnd>140){tabSnd=t;try{swClick(0)}catch(e){}}
  if(AW()<=600){$("app").classList.remove("meOpen");layout();}}
@@ -3359,7 +3376,7 @@ $("mePanel").querySelector("header").addEventListener("click",e=>{if(e.target.cl
 {let sx=0,sy=0,ok=0;const P=$("mePanel");P.addEventListener("touchstart",e=>{const t=e.touches[0];sx=t.clientX;sy=t.clientY;ok=!e.target.closest("input,select,textarea,.noswipe");},{passive:true});P.addEventListener("touchend",e=>{if(!ok)return;const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;const op=$("app").classList.contains("meOpen");if(Math.abs(dx)>60&&Math.abs(dy)<45)meGo(meTab+(dx<0?1:-1));else if(Math.abs(dy)>35&&Math.abs(dy)>Math.abs(dx)*1.2&&(dy>0?op&&(!$("mpBody").scrollTop||e.target.closest("header")):!op||e.target.closest("header")))meSheet(dy<0);},{passive:true});
  P.addEventListener("click",e=>{if(AW()>600||$("app").classList.contains("meOpen")||e.target.closest("button,a,input,select,textarea"))return;meSheet(true);});}
 (function meRooms(){const base=document.querySelector("#cube .sc-me");if(!base)return;base.dataset.t=0;
- [[1,1,"svScene"],[2,3,"pkScene"],[3,4,"drScene"]].forEach(([tab,off,sc])=>{const f=base.cloneNode(true);f.className="scene face mef";f.dataset.t=tab;f.style.setProperty("--off",off);f.querySelectorAll("[id]").forEach(e=>e.removeAttribute("id"));f.querySelectorAll(".ped,.glow").forEach(e=>e.remove());const S=$(sc);if(S)f.appendChild(S);if(tab===1){const T2=$("trScene");if(T2)f.appendChild(T2);}base.parentNode.appendChild(f);});})();
+ [[1,1,"svScene"],[2,3,"pkScene"],[3,4,"drScene"]].forEach(([tab,off,sc])=>{const f=base.cloneNode(true);f.className="scene face mef";f.dataset.t=tab;f.style.setProperty("--off",off);f.querySelectorAll("[id]").forEach(e=>e.removeAttribute("id"));f.querySelectorAll(".ped,.glow").forEach(e=>e.remove());const S=$(sc);if(S)f.appendChild(S);base.parentNode.appendChild(f);});})();
 setTimeout(()=>{const f=document.querySelector(".sc-me"),gl=document.querySelector(".room .glow"),pd=document.querySelector(".room .ped");if(!f||!pd)return;if(gl)f.insertBefore(gl.cloneNode(true),f.querySelector(".beam"));const c=pd.cloneNode(true);c.querySelectorAll("[id]").forEach(e=>e.removeAttribute("id"));f.insertBefore(c,f.querySelector(".beam"));const cd=c.querySelector(".disc"),gc=f.querySelector(".glow");(function sync(){if(ME&&cd&&!document.hidden){const av=disc.style.getPropertyValue("--a");if(cd.style.getPropertyValue("--a")!==av)cd.style.setProperty("--a",av);if(c.style.cssText!==pd.style.cssText)c.style.cssText=pd.style.cssText;if(gl&&gc&&gc.style.cssText!==gl.style.cssText)gc.style.cssText=gl.style.cssText;requestAnimationFrame(sync);}else setTimeout(sync,400);})();},0);
 $("meExit").onclick=()=>{ME=null;build(false);};
 /* ===== v51: Тури – Освои Македонија ===== */
@@ -3374,10 +3391,15 @@ function turRef(){try{const p=JSON.parse(localStorage.getItem("sm-lastpos")||"nu
  if(m)return{ll:m.seat||m.ll,me:0,city:1};const H=turHave(),u=TD.m.filter(q=>H.has(q.id));if(u.length)return{ll:u[0].ll,me:0};return{ll:[21.43,41.996],me:0};}
 let turLocAsk=0;function turLoc(){if(turLocAsk||!navigator.geolocation)return;turLocAsk=1;navigator.geolocation.getCurrentPosition(p=>{try{localStorage.setItem("sm-lastpos",JSON.stringify([p.coords.longitude,p.coords.latitude]))}catch(e){}if(meTab===4){trScene();const b=$("mpBody");if(b)b.innerHTML=turHtml();}},()=>{},{enableHighAccuracy:false,timeout:10000,maximumAge:600000});}
 /* рута до седиштето на општината (Nominatim), а не до случајна точка */
-const TUR_SEAT={};function turGo(m){if(!m||!window.navTo)return;const nm=(turHave().has(m.id)?"✅ ":"🔒 ")+tx(m.n,m.e);if(TUR_SEAT[m.id])return navTo(TUR_SEAT[m.id],nm);
- const q=encodeURIComponent((m.r===6&&["Центар","Карпош","Аеродром","Бутел","Гази Баба","Ѓорче Петров","Кисела Вода","Сарај","Чаир","Шуто Оризари"].indexOf(m.n)>-1?"Општина "+m.n+", Скопје":m.n)+", Македонија");
- gToast("🧭 "+tx("Ја барам ","Finding ")+esc(tx(m.n,m.e))+"…",1500);
- fetch("https://nominatim.openstreetmap.org/search?format=json&limit=5&countrycodes=mk&accept-language=mk&q="+q).then(r=>r.json()).then(a=>{const ok=(a||[]).map(x=>[+x.lon,+x.lat]).filter(ll=>turPip(ll[0],ll[1])===m.id);const ll=ok[0]||m.ll;TUR_SEAT[m.id]=ll;navTo(ll,nm);}).catch(()=>navTo(m.ll,nm));}
+const TUR_SEAT={},TUR_SP={},TUR_D={};
+function turSeat(m){if(TUR_SEAT[m.id])return Promise.resolve(TUR_SEAT[m.id]);if(TUR_SP[m.id])return TUR_SP[m.id];const q=encodeURIComponent((m.r===6&&["Центар","Карпош","Аеродром","Бутел","Гази Баба","Ѓорче Петров","Кисела Вода","Сарај","Чаир","Шуто Оризари"].indexOf(m.n)>-1?"Општина "+m.n+", Скопје":m.n)+", Македонија");
+ return TUR_SP[m.id]=fetch("https://nominatim.openstreetmap.org/search?format=json&limit=5&countrycodes=mk&accept-language=mk&q="+q).then(r=>r.json()).then(a=>{const ok=(a||[]).map(x=>[+x.lon,+x.lat]).filter(ll=>turPip(ll[0],ll[1])===m.id);return TUR_SEAT[m.id]=ok[0]||m.ll;}).catch(()=>m.ll);}
+/* вистинско растојание по пат (исто како во навигацијата) */
+function turDist(m){const ref=turRef();if(!ref.me&&!ref.city)return Promise.resolve(null);if(turPip(ref.ll[0],ref.ll[1])===m.id)return Promise.resolve(0);const k=m.id+":"+ref.ll.map(v=>v.toFixed(3)).join(",");if(k in TUR_D)return Promise.resolve(TUR_D[k]);
+ return turSeat(m).then(ll=>fetch("https://router.project-osrm.org/route/v1/driving/"+ref.ll[0].toFixed(5)+","+ref.ll[1].toFixed(5)+";"+ll[0].toFixed(5)+","+ll[1].toFixed(5)+"?overview=false").then(r=>r.json()).then(j=>{const d=j&&j.routes&&j.routes[0]?j.routes[0].distance/1000:null;TUR_D[k]=d;return d;})).catch(()=>null);}
+function turDTxt(d,me){if(d===0)return me?"📍 "+tx("Тука си – вози низ неа и ќе се отклучи","You are here – ride through it to unlock"):"🏠 "+tx("Твојот град – вози низ него и ќе се отклучи","Your town – ride through it to unlock");if(d==null)return "";return (d<10?d.toFixed(1).replace(".",","):Math.round(d))+" km "+(me?tx("од тебе","away"):tx("од твојот град","from your town"));}
+function turGo(m){if(!m||!window.navTo)return;const nm=(turHave().has(m.id)?"✅ ":"🔒 ")+tx(m.n,m.e);if(TUR_SEAT[m.id])return navTo(TUR_SEAT[m.id],nm);gToast("🧭 "+tx("Ја барам ","Finding ")+esc(tx(m.n,m.e))+"…",1500);turSeat(m).then(ll=>navTo(ll,nm));}
+
 function turNext(){const H=turHave(),ref=turRef();let best=null,bd=1e9;TD.m.forEach(m=>{if(H.has(m.id))return;const d=turHav(ref.ll,m.ll);if(d<bd){bd=d;best=m;}});return best?{m:best,km:Math.round(bd*1.25)}:null;}
 let turN=0;
 function turSvg(o){o=o||{};const W=TD.W,H=TD.H,id="t"+(++turN),Hs=turHave(),f=W/48;let s='<svg class="tmk" viewBox="-8 -8 '+(W+16)+' '+(H+16)+'" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="'+id+'f" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="9" height="9" fill="#0b0e0d"/><line x1="0" y1="0" x2="0" y2="9" stroke="#1d2421" stroke-width="3"/></pattern><filter id="'+id+'g" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g>';
@@ -3408,22 +3430,23 @@ function trScene(){const el=$("trScene");if(!el||!ME)return;
   el.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="tBoard")turFull();});}
  turData().then(()=>{const H=turHave(),n=H.size,T=TD.m.length,rd=TD.rc.filter((c,i)=>TD.m.every(m=>m.r!==i||H.has(m.id))).length;$("tCnt").textContent=n+" / "+T+tx(" општини"," municipalities");$("tBar").style.width=Math.max(2,n/T*100)+"%";$("tReg").textContent="🏆 "+rd+"/8 "+tx("региони","regions");$("tMap").innerHTML=turSvg({lite:AW()<=600});const b=$("mpBody");if(b&&meTab===4&&b.querySelector(".tld"))b.innerHTML=turHtml();turPops();}).catch(()=>{$("tMap").innerHTML='<p class="tld">'+tx("Мапата не може да се вчита.","The map could not load.")+'</p>';});}
 function turAct(a){const P=list[mi]||list[0],R=ME&&(ME.motors.find(m=>m.h===(P&&P.handle))||ME.motors[0]);if(a==="nav")return window.navOpen&&navOpen();if(a==="grp")return window.navGrp&&navGrp();if(a==="fuel")return fuelOpen(R,P);}
+function turFill(){const el=$("tNxD");if(!el||!TD)return;const m=TD.m[+el.dataset.m];if(!m)return;turDist(m).then(d=>{const e=$("tNxD");if(!e||+e.dataset.m!==m.id)return;const t=turDTxt(d,turRef().me);e.textContent=t?(d===0?t+" · ":"≈ "+t+" · "):"";});}
 function turHtml(){if(!TD){turData().then(()=>{const b=$("mpBody");if(b&&meTab===4)b.innerHTML=turHtml();}).catch(()=>{});return '<div class="tld"><i class="lcspin"></i></div>';}
  const H=turHave(),nx=turNext();let h='';
- if(nx)h+='<div class="tnext"><i>🔒</i><span><b>'+tx("Следно: ","Next: ")+esc(tx(nx.m.n,nx.m.e))+'</b><small>'+(turRef().me?"≈ "+nx.km+" km "+tx("од тебе · ","away · "):turRef().city?"≈ "+nx.km+" km "+tx("од твојот град · ","from your town · "):"")+"+"+TUR_KM.m+tx(" км кога ќе ја отклучиш"," km when you unlock it")+'</small></span><button type="button" data-tgo="'+nx.m.id+'">🧭 '+tx("Рута","Route")+'</button></div>';
+ if(nx)h+='<div class="tnext"><i>🔒</i><span><b>'+tx("Следно: ","Next: ")+esc(tx(nx.m.n,nx.m.e))+'</b><small>'+'<span id="tNxD" data-m="'+nx.m.id+'"></span>'+"+"+TUR_KM.m+tx(" км кога ќе ја отклучиш"," km when you unlock it")+'</small></span><button type="button" data-tgo="'+nx.m.id+'">🧭 '+tx("Рута","Route")+'</button></div>';
  else h+='<div class="tnext gold"><i>🏆</i><span><b>'+tx("Ја освои цела Македонија!","You conquered all of Macedonia!")+'</b></span></div>';
  h+='<div class="dact tdact"><button type="button" class="dax dxnav" data-ta="nav"><i>🧭</i><span><b>'+tx("Тура и навигација","Trip & navigation")+'</b><small>'+tx("Вози со навигацијата и отклучувај пределли","Ride with navigation and unlock areas")+'</small></span><em>›</em></button></div>';
- h+='<div class="dh">🗺 '+tx("Освоени региони","Conquered regions")+'</div><div class="treg">'+TD.r.map((r,i)=>{const t=TD.rc[i][2],u=TD.m.filter(m=>m.r===i&&H.has(m.id)).length;return '<div class="'+(u===t?"done":"")+'">'+esc(tx(r[0],r[1]))+' <b>'+(u===t?"🏆 ":"")+u+'/'+t+'</b><i><s style="width:'+(u/t*100).toFixed(0)+'%"></s></i></div>';}).join("")+'</div>';
- h+='<div class="dwall tnote">🔓 '+tx("Општина се отклучува кога ќе поминеш низ неа со мотор, додека возиш со нашата навигација.","A municipality unlocks when you ride through it using our navigation.")+'<br>+'+TUR_KM.m+tx(" км за општина · +"," km per municipality · +")+TUR_KM.r+tx(" км и 🏆 за цел регион · +"," km and 🏆 for a whole region · +")+TUR_KM.a+tx(" км за цела Македонија"," km for all of Macedonia")+'</div>';
+ setTimeout(turFill,0);h+='<div class="dh">🗺 '+tx("Освоени региони","Conquered regions")+'</div><div class="treg">'+TD.r.map((r,i)=>{const t=TD.rc[i][2],u=TD.m.filter(m=>m.r===i&&H.has(m.id)).length;return '<div class="'+(u===t?"done":"")+'">'+esc(tx(r[0],r[1]))+' <b>'+(u===t?"🏆 ":"")+u+'/'+t+'</b><i><s style="width:'+(u/t*100).toFixed(0)+'%"></s></i></div>';}).join("")+'</div>';
+ h+='<div class="dwall tnote">🔓 '+tx("Се отклучува штом ќе влезеш во општината – не мора до центарот. Само вози со нашата навигација (ПАЛИ).","It unlocks as soon as you enter the municipality – no need to reach the centre. Just ride with our navigation (START).")+'<br>+'+TUR_KM.m+tx(" км за општина · +"," km per municipality · +")+TUR_KM.r+tx(" км и 🏆 за цел регион · +"," km and 🏆 for a whole region · +")+TUR_KM.a+tx(" км за цела Македонија"," km for all of Macedonia")+'</div>';
  return h;}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-tgo],[data-ta]");if(!b||!ME||!$("mePanel").contains(b))return;if(b.dataset.tgo!==undefined){const m=TD&&TD.m[+b.dataset.tgo];if(m)turGo(m);}else turAct(b.dataset.ta);});
 function turFull(sel){if(!TD)return;let x=$("tFull");if(!x){x=document.createElement("div");x.id="tFull";x.className="tfull";document.body.appendChild(x);
   x.addEventListener("click",e=>{if(e.target.closest(".tfx"))return turClose();const b=e.target.closest("[data-tb]");if(b){const m=TD.m[+x.dataset.sel];const a=b.dataset.tb;if(a==="go"&&m){turClose();turGo(m);}else if(a==="fuel"){turClose();turAct("fuel");}else if(a==="grp"){turClose();turAct("grp");}return;}const p=e.target.closest("[data-tm]");if(p)turFull(+p.dataset.tm);});}
  const H=turHave(),nx=turNext();if(sel==null)sel=nx?nx.m.id:null;x.dataset.sel=sel==null?"":sel;const m=sel!=null?TD.m[sel]:null;const n=H.size,T=TD.m.length,rd=TD.rc.filter((c,i)=>TD.m.every(q=>q.r!==i||H.has(q.id))).length;
  let card="";if(m){const ri=m.r,t=TD.rc[ri][2],u=TD.m.filter(q=>q.r===ri&&H.has(q.id)).length,on=H.has(m.id),ref=turRef(),d=Math.round(turHav(ref.ll,m.ll)*1.25);
-  card='<div class="tcard'+(on?" on":"")+'"><h4>'+(on?"✅ ":"🔒 ")+esc(tx(m.n,m.e))+'</h4><p>'+esc(tx(TD.r[ri][0],TD.r[ri][1]))+tx(" регион · "," region · ")+u+"/"+t+tx(" отклучени"," unlocked")+(ref.me?" · ≈ "+d+" km "+tx("од тебе","away"):"")+'<br>'+(on?tx("Веќе е твоја – отклучена.","Already yours – unlocked."):tx("Отклучи ја со возење и добиваш ","Unlock it by riding and get ")+'<b>+'+TUR_KM.m+' км</b>')+'</p><div class="tb"><button type="button" class="p" data-tb="go">🧭 '+tx("Рута до таму","Route there")+'</button><button type="button" data-tb="fuel">⛽ '+tx("Колку чини?","Fuel cost?")+'</button><button type="button" data-tb="grp">👥 '+tx("Со другари","With friends")+'</button></div></div>';}
+  card='<div class="tcard'+(on?" on":"")+'"><h4>'+(on?"✅ ":"🔒 ")+esc(tx(m.n,m.e))+'</h4><p>'+esc(tx(TD.r[ri][0],TD.r[ri][1]))+tx(" регион · "," region · ")+u+"/"+t+tx(" отклучени"," unlocked")+'<span id="tCdD"></span><br>'+(on?tx("Веќе е твоја – отклучена.","Already yours – unlocked."):tx("Отклучи ја со возење и добиваш ","Unlock it by riding and get ")+'<b>+'+TUR_KM.m+' км</b>')+'</p><div class="tb"><button type="button" class="p" data-tb="go">🧭 '+tx("Рута до таму","Route there")+'</button><button type="button" data-tb="fuel">⛽ '+tx("Колку чини?","Fuel cost?")+'</button><button type="button" data-tb="grp">👥 '+tx("Со другари","With friends")+'</button></div></div>';}
  x.innerHTML='<div class="tft"><button type="button" class="tfx" aria-label="'+tx("Назад","Back")+'">←</button><b>🗺 '+tx("ОСВОИ МАКЕДОНИЈА","CONQUER MACEDONIA")+'</b><span>'+n+" / "+T+" · 🏆 "+rd+'/8</span></div><div class="tlg"><div><i class="a"></i>'+tx("Отклучено","Unlocked")+'</div><div><i class="b"></i>'+tx("Заклучено","Locked")+'</div><div><i class="c"></i>'+tx("Избрано","Selected")+'</div></div><div class="tfm">'+turSvg({sel:sel})+'</div>'+card;
- x.classList.add("on");document.documentElement.classList.add("tlock");}
+ x.classList.add("on");document.documentElement.classList.add("tlock");if(m&&!H.has(m.id))turDist(m).then(d=>{const e=$("tCdD");if(!e||+x.dataset.sel!==m.id)return;const t=turDTxt(d,turRef().me);if(t)e.textContent=" · "+(d===0?t:"≈ "+t);});}
 function turClose(){const x=$("tFull");if(x)x.classList.remove("on");document.documentElement.classList.remove("tlock");}
 /* отклучување за време на возење */
 const turPend=new Set();let turLoadTry=0;
@@ -3541,7 +3564,7 @@ function remCode(){try{return localStorage.getItem("sm-mycode")||""}catch(e){ret
  try{const Q=new URLSearchParams(location.search),q=Q.get("kod");
   if(q&&!Q.get("ocena")&&!Q.get("odjava")&&/^\d{8}$/.test(q))setTimeout(()=>window.kpAuto(q),900);else if(q)setTimeout(()=>open(q),900);}catch(e){}
 })();
-function enterMe(R){ME=R;meTab=0;{const g=$("garage");if(g._mr!==undefined)meRot(0,true);}$("app").classList.remove("meOpen");meBk=false;meAllS=false;trk("mg","");setTimeout(avApply,0);let th="";try{th=localStorage.getItem("sm-th-"+R.code)||""}catch(e){}th=R.theme||th||R.gender;if(th==="f"||th==="m"){const want=th==="f",pk=document.documentElement.classList.contains("pink");if(want!==pk){document.documentElement.classList.toggle("pink",want);try{localStorage.setItem("sinpeks-moto-neon",want?"pink":"green")}catch(e){}themeUI();}}const G=$("garage");
+function enterMe(R){ME=R;meTab=0;{const g=$("garage");if(g._mr!==undefined)meRot(0,true);else{try{meReset()}catch(e){}}}$("app").classList.remove("meOpen");meBk=false;meAllS=false;trk("mg","");setTimeout(avApply,0);let th="";try{th=localStorage.getItem("sm-th-"+R.code)||""}catch(e){}th=R.theme||th||R.gender;if(th==="f"||th==="m"){const want=th==="f",pk=document.documentElement.classList.contains("pink");if(want!==pk){document.documentElement.classList.toggle("pink",want);try{localStorage.setItem("sinpeks-moto-neon",want?"pink":"green")}catch(e){}themeUI();}}const G=$("garage");
  if(opened){build(false);return;}
  G.classList.add("notr");build(false);setTimeout(()=>G.classList.remove("notr"),60);openGarage();}
 
