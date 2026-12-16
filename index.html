@@ -1957,7 +1957,7 @@ html.pink .nvx[data-th=night] .nvmk.me path{fill:#FDE6F7}
 }
 #app.cMe #meCats{background:var(--hud2)}
 /* км и графит под менито */
-@container app (min-width:601px){#kmPill{top:var(--pnlB,calc(max(2cqh,10px) + 128px))!important}}
+@container app (min-width:601px){#kmPill{top:var(--pnlB,calc(max(2cqh,10px) + 128px))!important}#app.cMe .tube.t1,#app.cMe .tube.t2{top:max(var(--wt,0px),var(--pnlB,0px))!important}#app.cMe .tube.v1,#app.cMe .tube.v2{top:calc(max(var(--wt,0px),var(--pnlB,0px)) + 14px)!important}}
 #meGraf{position:absolute;z-index:12;display:none;align-items:center;gap:7px;padding:6px 13px 6px 8px;border-radius:999px;background:rgba(10,12,11,.88);border:1.5px solid var(--neonc);box-shadow:0 0 14px var(--nglow);font:700 14px/1 "Saira Condensed",sans-serif;letter-spacing:.03em;text-transform:uppercase;color:#fff;cursor:pointer;white-space:nowrap;left:max(2cqw,10px);top:var(--pnlB,calc(max(2cqh,10px) + 128px))}
 #meGraf i{font-style:normal;font-size:16px}
 #meGraf:hover{background:var(--neonc);color:#0b0d0e}
@@ -3450,9 +3450,9 @@ function turFull(sel){if(!TD)return;let x=$("tFull");if(!x){x=document.createEle
 function turClose(){const x=$("tFull");if(x)x.classList.remove("on");document.documentElement.classList.remove("tlock");}
 /* отклучување за време на возење */
 const turPend=new Set();let turLoadTry=0;
-window.turCheck=function(ll,acc){if(!ME||!ME.code||typeof MG_API==="undefined")return;if(!TD){if(Date.now()-turLoadTry>60000){turLoadTry=Date.now();turData().catch(()=>{});}return;}
+window.turCheck=function(ll,acc){if(!ME||!ME.code||typeof MG_API==="undefined")return;if(!TD){if(Date.now()-turLoadTry>60000){turLoadTry=Date.now();turData().then(()=>window.turCheck(ll,acc)).catch(()=>{});}return;}
  const id=turPip(ll[0],ll[1]);if(id==null||turHave().has(id)||turPend.has(id))return;turPend.add(id);
- fetch(MG_API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"tur",code:ME.code,ids:[id]})}).then(r=>r.json()).then(j=>{if(!j||!j.ok)return;ME.tur=j.tur||ME.tur;if(j.km){ME.km=j.km;try{window.kmUI&&kmUI()}catch(e){}}const g=j.got||{};
+ fetch(MG_API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"tur",code:ME.code,ids:[id]})}).then(r=>r.json()).then(j=>{if(!j||!j.ok){if(!turCheck.e){turCheck.e=1;console.warn("tur",j);}return;}ME.tur=j.tur||ME.tur;if(j.km){ME.km=j.km;try{window.kmUI&&kmUI()}catch(e){}}const g=j.got||{};
   (g.m||[]).forEach(i=>{const m=TD.m[i],t=tx(m.n,m.e),H=turHave(),rt=TD.rc[m.r][2],ru=TD.m.filter(q=>q.r===m.r&&H.has(q.id)).length;turBan("🔓",tx("НОВ ПРЕДЕЛ ОТКЛУЧЕН","NEW AREA UNLOCKED"),t,"+"+TUR_KM.m+" км",tx(TD.r[m.r][0]+" регион · ",TD.r[m.r][1]+" region · ")+ru+"/"+rt,ru/rt,0);try{window.navSay&&navSay(tx("Нов предел отклучен: ","New area unlocked: ")+t)}catch(e){}turQ({k:"m",i:i});});
   (g.r||[]).forEach(ri=>{turBan("🏆",tx("РЕГИОН ОСВОЕН!","REGION CONQUERED!"),tx(TD.r[ri][0]+" регион",TD.r[ri][1]+" region"),"+"+TUR_KM.r+" км",tx("Нов трофеј на полицата","New trophy on the shelf"),1,1);try{window.navSay&&navSay(tx("Честитки! Го освои целиот "+TD.r[ri][0]+" регион","Congratulations! You conquered the whole "+TD.r[ri][1]+" region"))}catch(e){}turQ({k:"r",i:ri});});if(g.all)turQ({k:"a"});
   if(meTab===4&&!document.documentElement.classList.contains("nvlock")){const el=$("trScene");if(el)trScene();}}).catch(()=>{}).finally(()=>turPend.delete(id));};
@@ -3468,7 +3468,9 @@ window.turDebug=(ids)=>{if(!ME)return;ME.tur=ids;turQ({k:"m",i:ids[ids.length-1]
 
 /* v50: копче „Графит“ под менито + позиција на км под менито (PC) */
 (function(){const hud=document.querySelector("#garage .hud");if(hud&&!$("meGraf")){const b=document.createElement("button");b.id="meGraf";b.type="button";b.innerHTML='<i>🎨</i><span id="meGrafT">Графит на ѕидот</span>';b.onclick=()=>{const a=$("mpAv");if(a)a.click();};hud.appendChild(b);}
- const pos=()=>{const pn=document.querySelector("#garage .panel"),h=document.querySelector("#garage .hud"),a=$("app");if(!pn||!h||!a)return;const r=pn.getBoundingClientRect(),hr=h.getBoundingClientRect();if(!r.height||!h.offsetHeight)return;const sc=hr.height/h.offsetHeight||1;a.style.setProperty("--pnlB",Math.round((r.bottom-hr.top)/sc+10)+"px");};
+ const pos=()=>{const pn=document.querySelector("#garage .panel"),h=document.querySelector("#garage .hud"),a=$("app");if(!pn||!h||!a)return;const r=pn.getBoundingClientRect(),hr=h.getBoundingClientRect();if(!r.height||!h.offsetHeight)return;const sc=hr.height/h.offsetHeight||1;a.style.setProperty("--pnlB",Math.round((r.bottom-hr.top)/sc+10)+"px");
+  /* неонските цевки на ѕидот во Моја гаража секогаш под менито */
+  try{if(a.classList.contains("cMe")){const sv=document.querySelector("#cube .mef.act>svg,#cube .sc-me>svg");if(sv){const b=sv.getBoundingClientRect();if(b.width>50){const k=b.height/940,need=(r.bottom+12-b.top)/k,y=Math.max(150,Math.min(330,Math.round(need)));if(y!==pos.y){pos.y=y;document.querySelectorAll("#cube rect.meTube").forEach(t=>{const h=+t.getAttribute("height");if(+t.getAttribute("width")>100)t.setAttribute("y",y);else{t.setAttribute("y",y+26);t.setAttribute("height",Math.max(140,476-(y+26)));}});}}}}}catch(e){}};
  try{const pn=document.querySelector("#garage .panel");if(pn&&window.ResizeObserver)new ResizeObserver(pos).observe(pn);}catch(e){}addEventListener("resize",pos);setInterval(pos,1500);setTimeout(pos,300);})();
 /* v50: копче „Назад“ на телефонот – претходна сцена, двапати = излез */
 (function(){const HS=[];let cur=null,busy=0,armed=0,lastB=0;
@@ -3975,13 +3977,13 @@ function rideStart(sim){if(!NV.route)return;let vo=true;try{vo=localStorage.getI
  if(sim){const r=NV.ride;r.tm=setInterval(()=>{const v=(70+20*Math.sin(r.s/900))/3.6;r.s=Math.min(NV.route.dist,r.s+v*7);const a=along(r.s);tick({ll:a.p,spd:v,acc:5,sim:1});},1000);}
  else if(navigator.geolocation){NV.ride.wid=navigator.geolocation.watchPosition(p=>tick({ll:[p.coords.longitude,p.coords.latitude],spd:p.coords.speed,acc:p.coords.accuracy,hd:p.coords.heading}),()=>msg(T("Нема GPS сигнал…","No GPS signal…")),{enableHighAccuracy:true,maximumAge:1000,timeout:15000});
   NV.ride.dr=setInterval(deadReckon,1000);}
- tick({ll:NV.route.coords[0],spd:0,acc:5,init:1});say(T("Тргнуваме. ","Let's go. ")+manTxt(NV.route.steps[1]||NV.route.steps[0]));}
+ tick({ll:NV.route.coords[0],spd:0,acc:5,init:1});if(!sim&&NV.pts[0]&&NV.pts[0].n===T("Моја локација","My location")){try{window.turCheck&&window.turCheck(NV.pts[0].ll,30)}catch(e){}}say(T("Тргнуваме. ","Let's go. ")+manTxt(NV.route.steps[1]||NV.route.steps[0]));}
 function deadReckon(){const r=NV.ride;if(!r||r.sim)return;const dt=(Date.now()-r.last)/1000;if(dt>3&&dt<90&&r.spd>2){r.s=Math.min(NV.route.dist,r.s+r.spd);const a=along(r.s);r.pos=a.p;r.i=a.i;ui();msg(r.inTun?"":T("Слаб GPS – продолжувам по рутата","Weak GPS – following the route"));}}
 function tick(g){const r=NV.ride,R=NV.route;if(!r)return;const now=Date.now(),dt=Math.max(.2,(now-r.last)/1000);
  let sn=g.sim?{d:0,i:along(r.s).i,s:r.s}:snap(g.ll,r.i,400);if(!g.sim&&sn.d>200)sn=snap(g.ll,0);
  if(!g.sim&&!g.init){const prev=r.pos,stp=hav(prev,g.ll);if((g.acc||99)<=50&&stp<200&&(stp>8||(g.spd||0)>1.5))r.odo+=stp;let v=g.spd;if(v==null||isNaN(v))v=(g.acc||99)<=50?stp/dt:r.spd||0;if(!(v>=0&&v<75))v=r.spd||0;r.spd=v;r.max=Math.max(r.max,v);(r.sh=r.sh||[]).push([now,v]);while(r.sh.length&&now-r.sh[0][0]>15000)r.sh.shift();
   if(sn.d>60&&(g.acc||99)<50){r.off++;if(r.off>=3&&now-r.rr>20000){r.rr=now;r.off=0;msg(T("Нова рута…","Re-routing…"));route(g.ll).then(()=>{msg("");NV.ride.i=0;NV.ride.s=0;NV.ride.said={};});}}else r.off=0;
-  r.s=sn.s;r.i=sn.i;r.pos=g.ll;msg("");if((g.acc||99)<=60){try{window.turCheck&&window.turCheck(g.ll,g.acc)}catch(e){}if(now-(r.lp||0)>60000){r.lp=now;try{localStorage.setItem("sm-lastpos",JSON.stringify(g.ll))}catch(e){}}}}
+  r.s=sn.s;r.i=sn.i;r.pos=g.ll;msg("");if((g.acc||99)<=150){try{window.turCheck&&window.turCheck(g.ll,g.acc)}catch(e){}if(now-(r.lp||0)>60000){r.lp=now;try{localStorage.setItem("sm-lastpos",JSON.stringify(g.ll))}catch(e){}}}}
  else if(g.sim){r.odo=r.s;r.spd=g.spd;r.max=Math.max(r.max,g.spd);r.i=sn.i;r.pos=g.ll;}
  r.last=now;const tun=R.tun.some(t=>r.s>=t[0]-15&&r.s<=t[1]+10);if(tun!==r.inTun){r.tunN++;if(r.tunN>=(tun?1:3)){r.inTun=tun;r.tunN=0;}}else r.tunN=0;
  ui();if(R.dist-r.s<35&&!g.init)arrive();}
