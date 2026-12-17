@@ -655,7 +655,7 @@ html:not(.pink) .bd.l,html.pink .bd.r{filter:brightness(1.08) saturate(1.15) dro
 .lamp{position:absolute;left:50%;top:-60px;width:120px;margin-left:-60px;z-index:6;pointer-events:none;filter:drop-shadow(0 4px 6px rgba(0,0,0,.6))}
 .lamp svg{width:100%;display:block}.lamp .bulb{filter:drop-shadow(0 0 6px #fff) drop-shadow(0 0 16px #eef6ff)}
 .lcone{position:absolute;left:0;right:0;top:-16px;height:62%;z-index:5;pointer-events:none;clip-path:polygon(44% 0,56% 0,88% 100%,12% 100%);
- background:linear-gradient(180deg,rgba(255,255,255,.42),rgba(240,247,255,.16) 55%,rgba(240,247,255,0));mix-blend-mode:screen;will-change:transform;transition:opacity .4s}
+ background:linear-gradient(180deg,rgba(255,255,255,.42),rgba(240,247,255,.16) 55%,rgba(240,247,255,0));transition:opacity .4s}
 .lcone::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 30% 22% at 50% 18%,rgba(255,255,255,.35),transparent 70%)}
 #landing.thru .lcone{opacity:0}
 .lshade{position:absolute;left:0;right:0;top:0;bottom:0;z-index:5;pointer-events:none;transition:opacity .4s;background:radial-gradient(ellipse 36% 105% at 50% 0,transparent 60%,rgba(0,0,0,.34) 100%)}
@@ -1957,6 +1957,9 @@ html.pink #garage.flip .wmap .wm,html:not(.pink) #garage.flip .wmap .wf{animatio
 @container app (max-width:600px){#app:not(.cMe) #garage.scl #kmHint{display:none!important}#garage .face.room>.neonL{transform:none!important;translate:none!important;transition:opacity .35s!important;z-index:5}#bootL{background:#0b0d0e}#bootL img.bl-ic{display:block!important;width:112px;height:112px;border-radius:24px}}
 #bootL .bl-ic{display:none}
 @container app (max-width:600px){#app.cMe #cube .mef{will-change:transform}}
+@container app (max-width:600px){#garage.panS :is(.stage,.spark,.smoke),#garage.panS .poster{opacity:1!important}
+#app.cMe .mePanel{background:var(--hud)!important;border:0!important;border-left:2px solid var(--lime)!important;box-shadow:0 10px 28px rgba(0,0,0,.45)!important;backdrop-filter:blur(6px)}
+#app.cMe .mePanel header{min-height:60px!important;height:60px;padding:0 14px 0 18px!important;align-items:center!important;align-content:center!important;flex-wrap:nowrap!important;box-sizing:border-box}#app.cMe .mePanel header>*{margin-top:0!important;margin-bottom:0!important}}
 /* ♀ pink nav */
 html.pink .nvx{--bg:#FDF2FA;--tx:#4A0B3C;--t2:#B0158F;--ln:#F2CDE8;--ac:#B0158F;--ban:#7A0E63;--banS:#FFC2F0;--fill:#FBE4F5;--bar:#F5E0EF}
 html.pink .nvx[data-th=night]{--bg:#130F12;--pn:#1A1519;--tx:#FDE6F7;--t2:#C997B9;--ln:#3A2434;--ac:#FF4FE0;--ban:#2A1024;--banT:#FDE6F7;--banS:#C997B9;--fill:#281A24;--bar:#2F232B}
