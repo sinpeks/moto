@@ -1966,6 +1966,7 @@ html.pink #garage.flip .wmap .wm,html:not(.pink) #garage.flip .wmap .wf{animatio
 @container app (min-width:601px){#garage:not(.panS):not(.mePanS) .stage{transition:opacity .28s ease-out!important}#app.cMe #garage:not(.mePanS) .stage{transition:opacity .18s ease-out!important}}
 @keyframes aOff{0%{opacity:1}25%{opacity:.15}45%{opacity:1}70%,100%{opacity:0}}@keyframes aOn{0%{opacity:0}15%{opacity:1}25%{opacity:.1}40%{opacity:1}52%{opacity:.25}65%,100%{opacity:1}}
 @container app (min-width:601px){html.pink #garage.flip .mef .avImg.on.hwm,html:not(.pink) #garage.flip .mef .avImg.on.hwf{animation:aOff .4s steps(1,end) both!important}html.pink #garage.flip .mef .avImg.on.hwf,html:not(.pink) #garage.flip .mef .avImg.on.hwm{animation:aOn .55s steps(1,end) .4s backwards!important}}
+@container app (min-width:601px){#app.cMe #mePanel>*:not(header){transition:opacity .22s ease-out}#app.cMe #mePanel.hAnim>*:not(header){opacity:0!important;transition:none!important}}
 /* ♀ pink nav */
 html.pink .nvx{--bg:#FDF2FA;--tx:#4A0B3C;--t2:#B0158F;--ln:#F2CDE8;--ac:#B0158F;--ban:#7A0E63;--banS:#FFC2F0;--fill:#FBE4F5;--bar:#F5E0EF}
 html.pink .nvx[data-th=night]{--bg:#130F12;--pn:#1A1519;--tx:#FDE6F7;--t2:#C997B9;--ln:#3A2434;--ac:#FF4FE0;--ban:#2A1024;--banT:#FDE6F7;--banS:#C997B9;--fill:#281A24;--bar:#2F232B}
@@ -3578,7 +3579,7 @@ window.smDeskMsg=function(){const url=location.origin+location.pathname;gModal('
 /* PC: прозорецот „Моја гаража“ десно мазно ја менува висината при промена на сцена */
 (function(){const p=$("mePanel"),ap=$("app");if(!p||!ap)return;let lh=0,busy=0;
  const fit=()=>{if(innerWidth<=600||!ap.classList.contains("cMe")){lh=0;return}if(busy)return;p.style.transition="none";p.style.height="";const h1=p.offsetHeight;
-  if(lh&&h1&&Math.abs(h1-lh)>2){busy=1;p.style.height=lh+"px";p.style.overflow="hidden";void p.offsetHeight;p.style.transition="height .38s cubic-bezier(.4,0,.2,1)";p.style.height=h1+"px";clearTimeout(p._ht);p._ht=setTimeout(()=>{busy=0;lh=h1;p.style.overflow="";fit();},420);}else{p.style.transition="";lh=h1;}};
+  if(lh&&h1&&Math.abs(h1-lh)>2){busy=1;p.classList.add("hAnim");p.style.height=lh+"px";p.style.overflow="hidden";void p.offsetHeight;p.style.transition="height .38s cubic-bezier(.4,0,.2,1)";p.style.height=h1+"px";clearTimeout(p._ht);p._ht=setTimeout(()=>{busy=0;lh=h1;p.style.overflow="";fit();if(!busy)p.classList.remove("hAnim");},400);}else{p.style.transition="";lh=h1;}};
  new MutationObserver(fit).observe(p,{childList:true,subtree:true,characterData:true});new MutationObserver(fit).observe(ap,{attributes:true,attributeFilter:["class"]});})();
 /* v50: копче „Назад“ на телефонот – претходна сцена, двапати = излез */
 (function(){const HS=[];let cur=null,busy=0,armed=0,lastB=0,depth=0;
