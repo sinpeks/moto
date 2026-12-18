@@ -1962,10 +1962,7 @@ html.pink #garage.flip .wmap .wm,html:not(.pink) #garage.flip .wmap .wf{animatio
 #app.cMe .mePanel header{min-height:60px!important;height:60px;padding:0 18px!important;align-items:center!important;align-content:center!important;flex-wrap:nowrap!important;box-sizing:border-box}#app.cMe .mePanel header>*{margin-top:0!important;margin-bottom:0!important}#app.cMe .mePanel header .mfoto{margin-left:auto!important}}
 .dskm{text-align:center;display:grid;gap:10px;justify-items:center;padding:6px 4px}.dskm .dskI{font-size:40px}.dskm h3{margin:0;font:800 20px "Saira Condensed",sans-serif;text-transform:uppercase;color:var(--neonc)}.dskm p{margin:0;font-size:14px;line-height:1.45;color:#cfd8d2;max-width:420px}.dskm .dskQ{width:150px;height:150px;background:#fff;border-radius:10px;padding:6px}.dskm .dskQ svg{width:100%;height:100%;display:block}.dskm small{color:#9aa8a0}
 /* Моја гаража: платформата е дел од сцената (како во големата гаража), моторот само се појавува */
-#app.cMe #garage.meNoP :is(.sc-me,.mef) :is(.ped,.glow){opacity:1!important}
-#app.cMe #cube .ped{transform:translateX(-50%)!important;transition:none!important}
-#app.cMe .stage{transform:none!important;transition:opacity .25s!important}
-#app.cMe :is(.ped,.meLogo){transition:none!important}
+@container app (min-width:601px){#app.cMe #garage.meNoP :is(.sc-me,.mef) :is(.ped,.glow){opacity:1!important}#app.cMe #cube .ped{transform:translateX(-50%)!important;transition:none!important}#app.cMe .stage{transform:none!important;transition:opacity .25s!important}#app.cMe :is(.ped,.meLogo){transition:none!important}}
 /* ♀ pink nav */
 html.pink .nvx{--bg:#FDF2FA;--tx:#4A0B3C;--t2:#B0158F;--ln:#F2CDE8;--ac:#B0158F;--ban:#7A0E63;--banS:#FFC2F0;--fill:#FBE4F5;--bar:#F5E0EF}
 html.pink .nvx[data-th=night]{--bg:#130F12;--pn:#1A1519;--tx:#FDE6F7;--t2:#C997B9;--ln:#3A2434;--ac:#FF4FE0;--ban:#2A1024;--banT:#FDE6F7;--banS:#C997B9;--fill:#281A24;--bar:#2F232B}
@@ -3411,7 +3408,7 @@ function meRot(tab,instant){const g=$("garage");meFaces();
  if(g._mr===undefined){meReset();g._mr=2;}const cur=g._mr,lt=meRot.lt||0,d=(tab-lt+5)%5;if(!d)return;const st=d<=2?d:d-5,sg=st>0?1:-1;
  for(let i=1;i<=Math.abs(st);i++)mePlace((lt+i*sg+5)%5,cur-i*sg);
  const t=cur-st;g._mr=t;meRot.lt=tab;meAct(t);
- g.style.setProperty("--pan",t);g.classList.remove("mePan");void g.offsetWidth;g.classList.add("mePan","meNoP");clearTimeout(meRot.t);clearTimeout(meRot.p);meRot.t=setTimeout(()=>g.classList.remove("mePan"),1000);clearTimeout(meRot.s);g.classList.add("mePanS");meRot.s=setTimeout(()=>g.classList.remove("mePanS"),560);meRot.p=setTimeout(()=>g.classList.remove("meNoP"),tab===0?620:1000);try{swoosh()}catch(e){}}
+ g.style.setProperty("--pan",t);g.classList.remove("mePan");void g.offsetWidth;g.classList.add("mePan","meNoP");clearTimeout(meRot.t);clearTimeout(meRot.p);meRot.t=setTimeout(()=>g.classList.remove("mePan"),1000);clearTimeout(meRot.s);if(tab===0&&innerWidth<=600)g.classList.remove("mePanS");else{g.classList.add("mePanS");meRot.s=setTimeout(()=>g.classList.remove("mePanS"),innerWidth<=600?640:560);}meRot.p=setTimeout(()=>g.classList.remove("meNoP"),tab===0?620:1000);try{swoosh()}catch(e){}}
 function meGo(k){k=(k+5)%5;if(k===meTab||!ME)return;meTab=k;meRender();meRot(k);const t=Date.now();if(t-tabSnd>140){tabSnd=t;try{swClick(0)}catch(e){}}
  if(AW()<=600){$("app").classList.remove("meOpen");layout();}}
 document.querySelectorAll(".mtabs button,#meCatList .cat").forEach(b=>b.onclick=()=>meGo(+b.dataset.m));
