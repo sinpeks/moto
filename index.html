@@ -2151,18 +2151,21 @@ html.v3d #garage>:is(.nsH,.nsP)>.nw{display:none!important}
 html.v3d #garage:is(.boot,.off) #v3g{display:block;position:absolute;inset:0;z-index:2;pointer-events:none;mix-blend-mode:lighten}
 html.v3d #app.cMe #v3g{display:none!important}
 #v3g .nw{background-repeat:no-repeat;background-position:50% 50%;background-size:100% auto;-webkit-mask:var(--mk);mask:var(--mk)}
-#v3g .n1{--mk:linear-gradient(90deg,#000 49%,transparent 51%)}
-#v3g .n2{--mk:linear-gradient(90deg,transparent 49%,#000 51%,#000 81.5%,transparent 83.5%)}
-#v3g .n5{--mk:linear-gradient(90deg,transparent 81.5%,#000 83.5%)}
+#v3g .n1{--mk:linear-gradient(90deg,#000 47%,transparent 53%)}
+#v3g .n2{--mk:radial-gradient(ellipse 11.5cqw 11cqw at 91.15% calc(50% - 8.15cqw),transparent 45%,#000 100%),linear-gradient(90deg,transparent 47%,#000 53%);-webkit-mask-composite:source-in;mask-composite:intersect}
+#v3g .n5{--mk:radial-gradient(ellipse 11.5cqw 11cqw at 91.15% calc(50% - 8.15cqw),#000 55%,transparent 100%)}
 #garage.side #v3g .n1{--mk:linear-gradient(90deg,#000 31%,transparent 34%)}
-#garage.side #v3g .n2{--mk:linear-gradient(90deg,transparent 31%,#000 34%,#000 66%,transparent 69%)}
+#garage.side #v3g .n2{-webkit-mask-composite:source-over;mask-composite:add;--mk:linear-gradient(90deg,transparent 31%,#000 34%,#000 66%,transparent 69%)}
 #garage.side #v3g .n5{--mk:linear-gradient(90deg,transparent 66%,#000 69%)}
 /* натпис на платформата – лежи точно на 3D плочата и се врти со моторот */
 .v3disc{display:none}
-html.v3d .v3disc{display:block;position:absolute;left:50%;top:50%;width:50.44cqw;height:50.44cqw;margin:-25.22cqw 0 0 -25.22cqw;transform:perspective(50cqw) translateY(11.184cqw) rotateX(90deg) rotateZ(var(--a,0deg));border-radius:50%;pointer-events:none}
+html.v3d .v3disc{display:block;position:absolute;left:50%;top:50%;width:47.14cqw;height:47.14cqw;margin:-23.57cqw 0 0 -23.57cqw;transform:perspective(50cqw) translateY(15.027cqw) rotateX(90deg) rotateZ(var(--a,0deg));border-radius:50%;pointer-events:none}
 .v3disc svg{position:absolute;inset:0;width:100%;height:100%}
 .v3disc svg text{fill:#827c70!important}
 html.pink .v3disc g[stroke="#b9f46b"]{stroke:#ff4fe0}
+
+/* при гасење неонската светлина на ѕидот исчезнува заедно со последната неонка */
+html.v3d #garage.off .v3>.nn{animation:v3off .35s linear 1.35s both!important}@keyframes v3off{to{opacity:0}}
 </style></head>
 <body>
 <div id="bootL" aria-hidden="true"><div class="bl-in"><img class="bl-ic" src="icon-192.png" alt=""><img class="bl-lg" src="a/sm_white.b91d01e1.png" alt=""><div class="bl-bar"><i id="bootB"></i></div><div class="bl-t">Се пали гаражата…</div></div></div>
@@ -4226,7 +4229,7 @@ texts();build(false);refresh();
 <script>(function(){try{
  const Q=new URLSearchParams(location.search);if(Q.has("v1"))return;
  const G=document.getElementById("garage"),D=document.documentElement,A=document.getElementById("app");if(!G)return;
- const F={"gnnF": "v3/gnnF.266c4a47.webp", "gofF": "v3/gofF.f11adfb9.webp", "gglF": "v3/gglF.bab68803.webp", "gnnH": "v3/gnnH.4e266341.webp", "gofH": "v3/gofH.39f753c3.webp", "gglH": "v3/gglH.5d73178e.webp", "gnnP": "v3/gnnP.bc75dc03.webp", "gofP": "v3/gofP.c4ac1157.webp", "gglP": "v3/gglP.b442ef77.webp", "pnnF": "v3/pnnF.417c7b57.webp", "pofF": "v3/pofF.e368dd88.webp", "pglF": "v3/pglF.fd585fa5.webp", "pnnH": "v3/pnnH.b7cceae1.webp", "pofH": "v3/pofH.e7a02346.webp", "pglH": "v3/pglH.bb132fe1.webp", "pnnP": "v3/pnnP.aabbe2b9.webp", "pofP": "v3/pofP.bfafc717.webp", "pglP": "v3/pglP.caf281a4.webp"},faces={F:G.querySelector("#cube .face.room"),H:G.querySelector("#cube .sc-h"),P:G.querySelector("#cube .sc-p")};
+ const F={"gnnF": "v3/gnnF.3850f4a9.webp", "gofF": "v3/gofF.2b23b841.webp", "gglF": "v3/gglF.aea1e076.webp", "gnnH": "v3/gnnH.4e266341.webp", "gofH": "v3/gofH.39f753c3.webp", "gglH": "v3/gglH.8d95b789.webp", "gnnP": "v3/gnnP.bc75dc03.webp", "gofP": "v3/gofP.c4ac1157.webp", "gglP": "v3/gglP.213b0db3.webp", "pnnF": "v3/pnnF.92fee06e.webp", "pofF": "v3/pofF.ea059155.webp", "pglF": "v3/pglF.bd3fdba2.webp", "pnnH": "v3/pnnH.b7cceae1.webp", "pofH": "v3/pofH.e7a02346.webp", "pglH": "v3/pglH.2c34f774.webp", "pnnP": "v3/pnnP.aabbe2b9.webp", "pofP": "v3/pofP.bfafc717.webp", "pglP": "v3/pglP.095b9949.webp"},faces={F:G.querySelector("#cube .face.room"),H:G.querySelector("#cube .sc-h"),P:G.querySelector("#cube .sc-p")};
  const imgs=[];
  Object.keys(faces).forEach(k=>{const f=faces[k];if(!f)return;const d=document.createElement("div");d.className="v3";d.setAttribute("aria-hidden","true");
   ["g","p"].forEach(s=>["of","nn"].forEach(m=>{const i=document.createElement("img");i.className=s+" "+m;i.alt="";i.decoding="async";i.dataset.s=F[s+m+k];i.dataset.g=s;i.dataset.k=k;d.appendChild(i);imgs.push(i);}));f.insertBefore(d,f.firstChild);});
