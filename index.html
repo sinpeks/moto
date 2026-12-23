@@ -2127,7 +2127,43 @@ html.tlock,html.tlock body{overflow:hidden}
  #garage .sc-h .hw{transform-box:fill-box;transform-origin:50% 0;scale:.93;translate:0 -12px}
 }
 </style>
-</head>
+<style id="v3css">/* ===== ВЕРЗИЈА 2 – 3D гаража (само PC) ===== */
+.v3{display:none}
+html.v3d .v3{display:block;position:absolute;left:0;right:0;top:50%;height:73.96cqw;margin-top:-36.98cqw;z-index:0;background:#0b0e0d;pointer-events:none}
+.v3>img{position:absolute;left:0;top:50%;width:100%;height:auto;transform:translateY(-50%);opacity:0;display:block}
+html:not(.pink) .v3>.g.of,html.pink .v3>.p.of{opacity:1}
+html:not(.pink) #garage.on .v3>.g.nn,html.pink #garage.on .v3>.p.nn{opacity:1}
+html.v3d #garage.flip .v3>.nn{animation:v3fl .9s steps(1) 1}
+@keyframes v3fl{0%{opacity:0}10%{opacity:0}20%{opacity:1}30%{opacity:.1}45%{opacity:1}55%{opacity:.3}70%{opacity:1}}
+html.v3d #garage.flip .v3>.of,html.v3d #garage.flip .v3>.nn{transition:none}
+html:not(.pink) .v3>.p.nn,html.pink .v3>.g.nn{animation:none!important}
+/* старите рамни слоеви */
+html.v3d #cube .room>:is(.wall,.neon,.sw-l,.sw-r,.spill,.gtag,.floor,.glow,.ped,.nspill,.beam,.spotV),html.v3d #cube .room>.pipe>svg,html.v3d #cube .room>.back2{display:none!important}
+html.v3d #cube .room>.back{visibility:hidden}html.v3d #cube .room>.back *{visibility:hidden}html.v3d #cube .room .splash,html.v3d #cube .room .splash *{visibility:visible}
+html.v3d #cube :is(.sc-h,.sc-p)>:is(.beam,.spotV,.neonTop){display:none!important}
+html.v3d #cube .sc-h>svg:not(.manTop)>:not(.mH):not(.swp):not(defs){display:none!important}
+html.v3d #cube .sc-p>svg:not(.manTop)>:not(.bald):not(defs){display:none!important}
+html.v3d #cube :is(.room,.sc-h,.sc-p){overflow:visible}html.v3d #cube :is(.sc-h,.sc-p)>svg{position:absolute;inset:0;z-index:1}
+html.v3d #garage>.neonL{display:none!important}
+html.v3d #garage>:is(.nsH,.nsP)>.nw{display:none!important}
+/* светење на неоните додека е темно (палење / гасење) */
+#v3g{display:none}
+html.v3d #garage:is(.boot,.off) #v3g{display:block;position:absolute;inset:0;z-index:2;pointer-events:none;mix-blend-mode:lighten}
+html.v3d #app.cMe #v3g{display:none!important}
+#v3g .nw{background-repeat:no-repeat;background-position:50% 50%;background-size:100% auto;-webkit-mask:var(--mk);mask:var(--mk)}
+#v3g .n1{--mk:linear-gradient(90deg,#000 49%,transparent 51%)}
+#v3g .n2{--mk:linear-gradient(90deg,transparent 49%,#000 51%,#000 81.5%,transparent 83.5%)}
+#v3g .n5{--mk:linear-gradient(90deg,transparent 81.5%,#000 83.5%)}
+#garage.side #v3g .n1{--mk:linear-gradient(90deg,#000 31%,transparent 34%)}
+#garage.side #v3g .n2{--mk:linear-gradient(90deg,transparent 31%,#000 34%,#000 66%,transparent 69%)}
+#garage.side #v3g .n5{--mk:linear-gradient(90deg,transparent 66%,#000 69%)}
+/* натпис на платформата – лежи точно на 3D плочата и се врти со моторот */
+.v3disc{display:none}
+html.v3d .v3disc{display:block;position:absolute;left:50%;top:50%;width:50.44cqw;height:50.44cqw;margin:-25.22cqw 0 0 -25.22cqw;transform:perspective(50cqw) translateY(11.184cqw) rotateX(90deg) rotateZ(var(--a,0deg));border-radius:50%;pointer-events:none}
+.v3disc svg{position:absolute;inset:0;width:100%;height:100%}
+.v3disc svg text{fill:#827c70!important}
+html.pink .v3disc g[stroke="#b9f46b"]{stroke:#ff4fe0}
+</style></head>
 <body>
 <div id="bootL" aria-hidden="true"><div class="bl-in"><img class="bl-ic" src="icon-192.png" alt=""><img class="bl-lg" src="a/sm_white.b91d01e1.png" alt=""><div class="bl-bar"><i id="bootB"></i></div><div class="bl-t">Се пали гаражата…</div></div></div>
 <style>#bootL{position:fixed;inset:0;z-index:2147483600;background:radial-gradient(circle at 50% 45%,#141a16,#050706 70%);display:grid;place-items:center;transition:opacity .35s}#bootL.done{opacity:0;pointer-events:none}#bootL .bl-in{display:grid;justify-items:center;gap:18px;width:min(320px,70vw)}#bootL img{width:min(220px,50vw);opacity:.92}#bootL .bl-bar{width:100%;height:6px;border-radius:6px;background:#1c2420;overflow:hidden;box-shadow:inset 0 0 0 1px #26322b}#bootL i{display:block;height:100%;width:4%;border-radius:6px;background:#39ff14;box-shadow:0 0 10px #39ff14,0 0 22px rgba(57,255,20,.55);transition:width .35s ease-out}html.pink #bootL i{background:#ff3cc8;box-shadow:0 0 10px #ff3cc8,0 0 22px rgba(255,60,200,.55)}#bootL .bl-t{font:600 13px/1 system-ui,Arial,sans-serif;letter-spacing:.08em;color:#9fb3a6;text-transform:uppercase}</style>
@@ -4187,5 +4223,26 @@ texts();build(false);refresh();
 }
 
 </script>
-</body>
+<script>(function(){try{
+ const Q=new URLSearchParams(location.search);if(Q.has("v1"))return;
+ const G=document.getElementById("garage"),D=document.documentElement,A=document.getElementById("app");if(!G)return;
+ const F={"gnnF": "v3/gnnF.266c4a47.webp", "gofF": "v3/gofF.f11adfb9.webp", "gglF": "v3/gglF.bab68803.webp", "gnnH": "v3/gnnH.4e266341.webp", "gofH": "v3/gofH.39f753c3.webp", "gglH": "v3/gglH.5d73178e.webp", "gnnP": "v3/gnnP.bc75dc03.webp", "gofP": "v3/gofP.c4ac1157.webp", "gglP": "v3/gglP.b442ef77.webp", "pnnF": "v3/pnnF.417c7b57.webp", "pofF": "v3/pofF.e368dd88.webp", "pglF": "v3/pglF.fd585fa5.webp", "pnnH": "v3/pnnH.b7cceae1.webp", "pofH": "v3/pofH.e7a02346.webp", "pglH": "v3/pglH.bb132fe1.webp", "pnnP": "v3/pnnP.aabbe2b9.webp", "pofP": "v3/pofP.bfafc717.webp", "pglP": "v3/pglP.caf281a4.webp"},faces={F:G.querySelector("#cube .face.room"),H:G.querySelector("#cube .sc-h"),P:G.querySelector("#cube .sc-p")};
+ const imgs=[];
+ Object.keys(faces).forEach(k=>{const f=faces[k];if(!f)return;const d=document.createElement("div");d.className="v3";d.setAttribute("aria-hidden","true");
+  ["g","p"].forEach(s=>["of","nn"].forEach(m=>{const i=document.createElement("img");i.className=s+" "+m;i.alt="";i.decoding="async";i.dataset.s=F[s+m+k];i.dataset.g=s;i.dataset.k=k;d.appendChild(i);imgs.push(i);}));f.insertBefore(d,f.firstChild);});
+ const src=document.getElementById("disc"),dc=document.createElement("div");
+ if(src&&faces.F){dc.className="v3disc";const s=src.querySelector("svg").cloneNode(true);s.querySelectorAll("circle").forEach(c=>c.remove());s.querySelectorAll("[id]").forEach(e=>{if(e.id==="cp")e.id="v3cp";else e.removeAttribute("id")});const tp=s.querySelector("textPath");if(tp)tp.setAttribute("href","#v3cp");const tt=s.querySelector("text");if(tt){tt.setAttribute("font-family","Saira Condensed,Arial Narrow,Arial,sans-serif");[tt,tp].forEach(e=>{if(e){e.setAttribute("textLength","936");e.setAttribute("lengthAdjust","spacing")}})}
+  dc.appendChild(s);faces.F.querySelector(".v3").after(dc);const up=()=>{const a=src.style.getPropertyValue("--a");if(a)dc.style.setProperty("--a",a)};new MutationObserver(up).observe(src,{attributes:true,attributeFilter:["style"]});up();}
+ const gl=document.createElement("div");gl.id="v3g";gl.innerHTML='<div class="nw n1"></div><div class="nw n2"></div><div class="nw n5"></div>';const gd=document.getElementById("gdark");gd.after(gl);
+ const pk=()=>D.classList.contains("pink")?"p":"g",side=()=>G.classList.contains("sideH")?"H":G.classList.contains("sideP")?"P":"F";
+ let last="";const glow=()=>{const u=F[pk()+"gl"+side()];if(u===last||!D.classList.contains("v3d"))return;last=u;gl.querySelectorAll(".nw").forEach(e=>e.style.backgroundImage="url("+u+")")};
+ const load=l=>Promise.all(l.map(i=>{if(!i.src)i.src=i.dataset.s;return i.decode?i.decode().catch(()=>{}):0;}));
+ let started=0;const start=()=>{if(started)return;started=1;const g=pk();glow();
+  load(imgs.filter(i=>i.dataset.g===g&&i.dataset.k==="F")).then(()=>load(imgs.filter(i=>i.dataset.g===g))).then(()=>load(imgs.filter(i=>i.dataset.k==="F"))).then(()=>{["gl"].forEach(()=>["g","p"].forEach(s=>["F","H","P"].forEach(k=>{const i=new Image();i.src=F[s+"gl"+k]})));return load(imgs)});};
+ const fit=()=>{const w=G.offsetWidth,h=G.offsetHeight,on=w>900&&w/h>=1.6&&!D.classList.contains("mlite");D.classList.toggle("v3d",on);if(on)start();glow();};
+ fit();addEventListener("resize",()=>setTimeout(fit,60));setTimeout(fit,400);
+ new MutationObserver(()=>{const g=pk();if(started)load(imgs.filter(i=>i.dataset.g===g));glow();}).observe(D,{attributes:true,attributeFilter:["class"]});
+ new MutationObserver(glow).observe(G,{attributes:true,attributeFilter:["class"]});
+}catch(e){console.warn("v3",e)}})();
+</script></body>
 </html>
