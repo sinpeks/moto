@@ -2632,7 +2632,7 @@ html.v3d #garage.on.lit:not(.off) #cube .fdm{opacity:var(--fdo)}html.v3d #garage
 html.v3d #app #cube .pkScene .pkb{translate:0 1.771cqw}
 /* ===== влез и излез ===== */
 .v3gw{position:absolute;inset:0;z-index:2;pointer-events:none!important;transform-origin:50% 50%;backface-visibility:hidden;-webkit-backface-visibility:hidden;will-change:transform}.v3gw *{pointer-events:none!important}html.v3d #app #garage .v3gw .poster{opacity:1!important;transition:none!important}
-html.v3d #app #garage.v3rh:is(.panS,.mePanS)>.stage,html.v3d #app #garage.v3rh:is(.panS,.mePanS)>.poster{opacity:.002!important;transition:none!important}html.v3d #app #garage.v3rk:is(.panS,.mePanS,:not(.zz))>.stage,html.v3d #app:not(.cMe) #garage.v3rk:is(.panS,.mePanS,:not(.zz))>.poster{opacity:1!important;transition:none!important}
+html.v3d #app #garage.v3rh:is(.v3rh,.panS)>.stage,html.v3d #app #garage.v3rh:is(.v3rh,.panS)>.poster{opacity:.002!important;transition:none!important}html.v3d #app #garage.v3rk:is(.panS,.mePanS,:not(.zz))>.stage,html.v3d #app:not(.cMe) #garage.v3rk:is(.panS,.mePanS,:not(.zz))>.poster{opacity:1!important;transition:none!important}
 html.v3d #app #garage:not(.panS):not(.mePanS) :is(.smoke,#smoF){transition:opacity .7s ease}
 html.v3d #app:not(.cMe) #garage #kmHint{transition:translate .34s cubic-bezier(.5,0,.2,1),opacity .2s!important}html.v3d #app.mo:not(.cMe) #garage #kmHint{translate:0 47px!important;transition:translate .46s cubic-bezier(.2,1.25,.35,1),opacity .2s!important}
 .v3sat{position:absolute;left:31.7708%;top:42.6761%;width:0;height:0;z-index:2;pointer-events:none;filter:drop-shadow(.085cqw .115cqw .06cqw rgba(0,0,0,.42))}html:not(.v3d) .v3sat{display:none}.v3sat svg{position:absolute;left:-2.0833cqw;top:-2.0833cqw;width:4.1667cqw;height:4.1667cqw;overflow:visible;fill:#171a1c;transition:transform .5s linear}.v3sat svg:last-child{fill:#c3211b;transition:transform .2s cubic-bezier(.3,2.2,.55,.8);will-change:transform}.v3sat.st svg{transition:none}html:is([data-sv=nv],[data-sv=no]) .v3sat svg{fill:#0d0f10}html:is([data-sv=nv],[data-sv=no]) .v3sat svg:last-child{fill:#8e1712}@media(prefers-reduced-motion:reduce){.v3sat svg{transition:none!important}}
@@ -3803,7 +3803,7 @@ window.v3sat=(()=>{const X=610,Y=606,D=document.documentElement,W=[[22.2,3.9,5.4
   kaj();const mo=new MutationObserver(vid);[document.getElementById("app"),document.getElementById("garage")].forEach(q=>mo.observe(q,{attributes:true,attributeFilter:["class"]}));document.addEventListener("visibilitychange",vid);vid()};
  return{stavi,crtaj}})();
 /* ===== вртење меѓу ѕидовите: производот и плексигласите се вртат заедно со својот ѕид, не се појавуваат на крај ===== */
-window.v3rt=(()=>{const D=document.documentElement,G=$("garage"),ST=$("stage");let N=null,O=null,q=0,kr=0;
+window.v3rt=(()=>{const D=document.documentElement,G=$("garage"),ST=$("stage");let N=null,O=[],q=0,kr=0,kt=0;
  const can=()=>D.classList.contains("v3d")&&!D.classList.contains("mlite")&&innerWidth>600&&opened&&!$("app").classList.contains("walk")&&!matchMedia("(prefers-reduced-motion:reduce)").matches;
  const nov=()=>{const w=document.createElement("div");w.className="v3gw";w.setAttribute("aria-hidden","true");w.inert=true;return w};
  const gol=()=>{const r=G.getBoundingClientRect();return{r,k:G.offsetWidth/r.width||1}};
@@ -3816,19 +3816,19 @@ window.v3rt=(()=>{const D=document.documentElement,G=$("garage"),ST=$("stage");l
  const tabli=w=>{["postA","postB"].forEach(id=>{const p=$(id);if(!p)return;const S=getComputedStyle(p);if(S.display==="none"||p.style.visibility==="hidden")return;const c=p.cloneNode(true);c.removeAttribute("id");c.tabIndex=-1;c.querySelectorAll("[id]").forEach(e=>{e.className+=" "+e.id;e.removeAttribute("id")});w.appendChild(c)})};
  const imaP=()=>ST.style.visibility!=="hidden"&&!!imgs.length;
  const mat=a=>"perspective(50cqw) translateZ(50cqw) rotateY("+a+"deg) translateZ(-50cqw)";
- const agol=w=>{if(!w||!w.an)return 0;const p=w.an.effect.getComputedTiming().progress;return w.a0*(1-(p==null?1:p))};
- function pred(b){if(!can())return;++q;clearTimeout(kr);if(O){O.remove();O=null}
-  if(N){O=N;O.b0=agol(N);N=null}else if(b!==0&&imaP()){O=nov();proizvod(O);if(!ME)tabli(O);O.b0=0;G.appendChild(O)}else if(b===2&&!ME){O=nov();tabli(O);O.b0=0;G.appendChild(O)}
-  G.classList.add("v3rh")}
+ const agol=w=>{if(!w.an)return w.t||0;const p=w.an.effect.getComputedTiming().progress;return w.f+(w.t-w.f)*(p==null?1:p)};
+ /* пред вртење: старото останува залепено за својот ѕид и си оди со него; вистинскиот производ веднаш се крие */
+ function pred(b){if(!can())return;++q;clearTimeout(kr);clearTimeout(kt);G.classList.remove("v3rk");
+  if(N){O.push(N);N=null}if(!G.classList.contains("v3rh")&&b!==0&&(imaP()||b===2&&!ME)){const w=nov();if(b!==2||ME||imaP())proizvod(w);if(!ME)tabli(w);w.t=0;G.appendChild(w);O.push(w)}
+  O.forEach(w=>w.b0=agol(w));G.classList.add("v3rh");const me=q;kr=setTimeout(()=>kraj(me),window.__wk?6e4:3500)}
  function posle(ima){if(!G.classList.contains("v3rh"))return;const me=q;let n=0;const f=()=>{if(me!==q)return;const F=document.querySelector("#cube .face.act"),a=F&&F.getAnimations&&F.getAnimations().find(x=>x.transitionProperty==="rotate");if(!a&&n++<4)return requestAnimationFrame(f);if(!a)return kraj(me);
-   const K=a.effect.getKeyframes(),dg=s=>{const m=/(-?[\d.e-]+)deg/.exec(s||"");return m?+m[1]:0},a0=dg(K[0].rotate)-dg(K[K.length-1].rotate),T=a.effect.getTiming(),ez=T.easing&&T.easing!=="linear"?T.easing:K[0].easing||"linear",o={duration:+T.duration,easing:ez,fill:"both"};
-   window.v3drz&&v3drz(1);
-   if(ima&&imaP()){try{setImg($("imA"),0)}catch(e){}N=nov();N.a0=a0;proizvod(N);if(!ME)tabli(N);G.appendChild(N);N.an=N.animate([{transform:mat(a0)},{transform:mat(0)}],o)}
-   if(O){O.a0=0;O.an=O.animate([{transform:mat(O.b0)},{transform:mat(O.b0-a0)}],o)}
-   [N,O].forEach(w=>{if(w&&w.an)try{w.an.startTime=a.startTime}catch(e){}});
-   const e=(N||O);if(!e)return kraj(me);e.an.finished.then(()=>kraj(me)).catch(()=>{});kr=setTimeout(()=>kraj(me),+T.duration+(window.__wk?6e4:900))};requestAnimationFrame(()=>requestAnimationFrame(f))}
+   const K=a.effect.getKeyframes(),dg=s=>{const m=/(-?[\d.e-]+)deg/.exec(s||"");return m?+m[1]:0},a0=dg(K[0].rotate)-dg(K[K.length-1].rotate),T=a.effect.getTiming(),o={duration:+T.duration,easing:T.easing&&T.easing!=="linear"?T.easing:K[0].easing||"linear",fill:"both"},
+    pusti=(w,x,y)=>{w.f=x;w.t=y;const v=w.an;w.an=w.animate([{transform:mat(x)},{transform:mat(y)}],o);try{w.an.startTime=a.startTime}catch(e){}if(v)v.cancel()};
+   O=O.filter(w=>{const y=w.b0-a0;if(ima&&Math.abs(y)<1||Math.abs(y)>200){w.remove();return false}pusti(w,w.b0,y);return true});
+   window.v3drz&&v3drz(1);if(ima&&imaP()){try{setImg($("imA"),0)}catch(e){}N=nov();proizvod(N);if(!ME)tabli(N);G.appendChild(N);pusti(N,a0,0)}
+   const e=N||O[0];if(!e)return kraj(me);e.an.finished.then(()=>kraj(me)).catch(()=>{});clearTimeout(kr);kr=setTimeout(()=>kraj(me),+T.duration+(window.__wk?6e4:900))};requestAnimationFrame(f)}
  /* во истиот кадар: копијата исчезнува, вистинскиот останува на истото место */
- function kraj(me){if(me!==q)return;clearTimeout(kr);++q;const g=G.classList;if(N)g.add("v3rk");g.remove("v3rh");[N,O].forEach(w=>w&&w.remove());N=O=null;window.v3drz&&v3drz(0);const c=()=>{if(g.contains("panS")||g.contains("mePanS"))return setTimeout(c,60);setTimeout(()=>g.remove("v3rk"),80)};c()}
+ function kraj(me){if(me!==q)return;clearTimeout(kr);clearTimeout(kt);++q;const g=G.classList;if(N)g.add("v3rk");g.remove("v3rh");if(N)N.remove();O.forEach(w=>w.remove());N=null;O=[];window.v3drz&&v3drz(0);const c=()=>{kt=setTimeout(()=>{if(g.contains("panS")||g.contains("mePanS"))c();else g.remove("v3rk")},80)};if(g.contains("v3rk"))c()}
  const stop=()=>{if(!G.classList.contains("v3rh"))return;kraj(q)};
  return{pred,posle,stop}})();
 /* ===== влез и излез: одиме низ вистинската врата (WebGL, само компјутер) ===== */
